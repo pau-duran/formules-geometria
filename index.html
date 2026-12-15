@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fórmules de geometria</title>
+<meta name="claude:search" content="Eina d'estudi en català sobre perímetres, àrees i volums de figures planes i cossos geomètrics, per a 4t d'ESO. Inclou un formulari amb notació de llibre de text, exercicis d'associació, problemes aleatoris per apartats amb Pitàgores i trigonometria, i un examen amb solucionari. Aspecte sobri de llibre de text, serifa i fons blanc.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Source+Sans+3:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<style>
+:root{/* disseny: pàgina de llibre de text, una columna de 960px, filets fins, un sol color d'èmfasi */
+--bg:#fff;--ink:#17181a;--mut:#5c6068;--line:#cfd3d9;--rule:#1d3557;--box:#f3f4f6;--ok:#176b3a;--bad:#a61b1b;--hl:#fff6dd;--hi:#d9480f;--hp:#1c7ed6;--hv:#7048e8;--ha:#2f9e44;
+--fs:'Source Serif 4','Times New Roman',Georgia,serif;--fu:'Source Sans 3','Segoe UI',system-ui,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171c;--ink:#e8e9ec;--mut:#a0a5ae;--line:#323842;--rule:#8fb0e0;--box:#1c2129;--ok:#6fd19a;--bad:#ff9a9a;--hl:#2b2713;--hi:#ff9f5a;--hp:#74c0fc;--hv:#b197fc;--ha:#69db7c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14171c;--ink:#e8e9ec;--mut:#a0a5ae;--line:#323842;--rule:#8fb0e0;--box:#1c2129;--ok:#6fd19a;--bad:#ff9a9a;--hl:#2b2713;--hi:#ff9f5a;--hp:#74c0fc;--hv:#b197fc;--ha:#69db7c;color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:18px/1.55 var(--fs);-webkit-text-size-adjust:100%}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px 56px}
+header{padding:28px 0 6px;border-bottom:2px solid var(--rule)}
+.kick{font:600 12px var(--fu);letter-spacing:.12em;text-transform:uppercase;color:var(--rule);margin:0 0 6px}
+h1{font:700 clamp(28px,5vw,40px)/1.1 var(--fs);margin:0 0 10px;text-wrap:balance}
+.stamp{font:400 12px var(--fu);color:var(--mut);margin:0 0 10px}
+nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:0 0 auto;font:600 15px var(--fu);padding:13px 18px;border:0;border-bottom:3px solid transparent;background:none;color:var(--mut);cursor:pointer}
+nav button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--rule)}
+button,select,input{font-family:var(--fu)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--rule);outline-offset:2px}
+section.pane{display:none;padding-top:22px}
+section.pane.on{display:block}
+h2{font:700 24px/1.2 var(--fs);margin:30px 0 4px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+h2 .n{color:var(--rule);margin-right:10px}
+.lead{color:var(--mut);margin:0 0 16px;font-size:16px}
+.btn{font:600 15px var(--fu);padding:9px 18px;border:1px solid var(--rule);background:var(--rule);color:#fff;border-radius:2px;cursor:pointer;min-height:42px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn{color:#0e1620}}
+:root[data-theme="dark"] .btn{color:#0e1620}
+.btn.sec{background:transparent;color:var(--rule)}
+.btn:disabled{opacity:.4;cursor:default}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:0 0 16px;font:400 14px var(--fu);color:var(--mut)}
+.ctl label{display:flex;gap:8px;align-items:center}
+select,input[type=text]{font:400 16px var(--fu);padding:8px 10px;border:1px solid var(--line);border-radius:2px;background:var(--bg);color:var(--ink)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:2px;overflow:hidden}
+.seg button{border:0;background:var(--bg);color:var(--mut);padding:8px 14px;font:600 14px var(--fu);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--rule);color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .seg button[aria-pressed="true"]{color:#0e1620}}
+:root[data-theme="dark"] .seg button[aria-pressed="true"]{color:#0e1620}
+.note{font:400 13px var(--fu);color:var(--mut)}
+.box{border:1px solid var(--line);border-left:4px solid var(--rule);padding:16px 18px;background:var(--bg)}
+.fig svg{width:100%;height:auto;display:block}
+svg .ln{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+svg .fl{fill:var(--box);stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round}
+svg .ds{fill:none;stroke:var(--ink);stroke-width:1.1;stroke-dasharray:4 3;opacity:.75}
+svg .dm{fill:none;stroke:var(--rule);stroke-width:1.2;stroke-dasharray:5 3}
+svg .dl{fill:none;stroke:var(--rule);stroke-width:1.2}
+svg .lb{fill:var(--ink);font:italic 400 14px var(--fs)}
+svg .lb tspan{font-size:9px}
+svg .hs{fill:none;stroke:var(--hi);stroke-opacity:0;stroke-width:9;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;transition:stroke-opacity .15s,fill-opacity .15s}
+svg .hs.f{stroke:none;fill:var(--hi);fill-opacity:0}
+svg .hs.hl{stroke-opacity:.38}
+svg .hs.f.hl{fill-opacity:.28}
+svg .hs[data-s=P],svg .hs[data-s=Pb]{stroke:var(--hp)}
+svg .hs.f[data-s=A],svg .hs.f[data-s=Ab]{fill:var(--ha)}
+svg text.hl[data-s=Ab],svg text.hl[data-s=A]{fill:var(--ha)}
+.sy[data-s=P]:hover,.sy.hl[data-s=P],.sy.pin[data-s=P],.sy[data-s=Pb]:hover,.sy.hl[data-s=Pb],.sy.pin[data-s=Pb]{background:color-mix(in srgb,var(--hp) 16%,transparent);border-bottom-color:var(--hp)}
+.sy[data-s=A]:hover,.sy.hl[data-s=A],.sy.pin[data-s=A],.sy[data-s=Ab]:hover,.sy.hl[data-s=Ab],.sy.pin[data-s=Ab]{background:color-mix(in srgb,var(--ha) 16%,transparent);border-bottom-color:var(--ha)}
+svg .hs.f.e{stroke:var(--ha);stroke-opacity:0;stroke-width:5}
+svg .hs.f.e.hl{stroke-opacity:.6}
+svg .hs.f[data-s=AT]{fill:var(--ha)}
+svg .hs.f[data-s=V]{fill:var(--hv)}
+.sy[data-s=AT]:hover,.sy.hl[data-s=AT],.sy.pin[data-s=AT]{background:color-mix(in srgb,var(--ha) 16%,transparent);border-bottom-color:var(--ha)}
+.sy[data-s=V]:hover,.sy.hl[data-s=V],.sy.pin[data-s=V]{background:color-mix(in srgb,var(--hv) 16%,transparent);border-bottom-color:var(--hv)}
+svg text[data-s]{cursor:default}
+svg text.hl{fill:var(--hi);font-weight:600}
+.katex{font-size:1.08em}
+.katex-display{margin:.5em 0}
+.msg{margin-top:12px;padding:10px 14px;font:400 15px var(--fu);border-left:4px solid var(--line);background:var(--box)}
+.msg.ok{border-color:var(--ok)}.msg.ok b{color:var(--ok)}
+.msg.bad{border-color:var(--bad)}.msg.bad b{color:var(--bad)}
+.msg.hint{border-color:#b7791f;background:var(--hl)}
+
+#ps{display:none}
+@media print{
+ @page{size:A4;margin:11mm}
+ html:root:root:root{--bg:#fff;--ink:#000;--mut:#444;--line:#bbb;--rule:#1d3557;--box:#fff;--hl:#fff}
+ body.pr>*:not(#ps){display:none!important}
+ body.pr #ps{display:block;font-family:var(--fs);color:#000;background:#fff}
+ #ps .hs{display:none}
+ #ps .ph{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid #1d3557;margin-bottom:4mm}
+ #ps .ph h1{font:700 18pt var(--fs);margin:0}#ps .ph span{font:400 9pt var(--fu);color:#444}
+ #ps h2{font:700 11pt var(--fs);margin:3mm 0 2mm;column-span:all;border-bottom:1px solid #999}
+ #ps .cols{column-count:2;column-gap:9mm}
+ #ps .pf{break-inside:avoid;display:grid;grid-template-columns:30mm 1fr;gap:3mm;align-items:center;margin:0 0 3.5mm;padding-bottom:2.5mm;border-bottom:.5pt dotted #aaa}
+ #ps .pf h4{font:700 10pt var(--fs);margin:0 0 1mm}
+ #ps .pf svg{width:100%;height:auto}
+ #ps .pit{font:400 7.5pt var(--fu);color:#444;margin-top:1mm}
+ #ps .pit .katex{font-size:1.15em;color:#000;margin-left:2mm}
+ #ps .pr{break-inside:avoid;margin:0 0 2.5mm;font:400 8pt var(--fu)}#ps .pr b{display:block;font-weight:600;color:#444}
+ #ps .pr .katex{font-size:1.1em}
+ svg .fl{fill:#f1f2f4}
+}
+</style>
+<style>
+.frow{display:grid;grid-template-columns:300px minmax(0,1fr);gap:8px 28px;padding:22px 0;border-bottom:1px solid var(--line);align-items:center}
+@media (max-width:620px){.frow{grid-template-columns:1fr}.frow .fig{max-width:320px;margin:0 auto}}
+.frow h3{font:700 22px var(--fs);margin:0 0 2px}
+.frow .leg{display:flex;flex-wrap:wrap;gap:4px 16px;font:400 15px var(--fu);color:var(--mut);margin:0 0 10px}
+.sy{cursor:pointer;padding:1px 5px;border-radius:2px;border-bottom:1px dotted var(--mut)}
+.sy:hover,.sy.hl,.sy.pin{background:var(--hl);color:var(--ink);border-bottom-color:var(--hi)}
+.polyctl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:0 0 10px;font:400 14px var(--fu);color:var(--mut)}
+.nsel{display:flex;flex-wrap:wrap;gap:5px}
+.nsel button{min-width:40px;padding:7px 0;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px var(--fu);border-radius:2px;cursor:pointer}
+.nsel button:hover{border-color:var(--rule)}
+.nsel button[aria-pressed="true"]{background:var(--rule);color:#fff;border-color:var(--rule)}
+:root[data-theme="dark"] .nsel button[aria-pressed="true"]{color:#0e1620}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .nsel button[aria-pressed="true"]{color:#0e1620}}
+.polyctl input{flex:1 1 180px;max-width:300px;accent-color:var(--rule)}
+.polyctl output{font:600 15px var(--fu);color:var(--ink);min-width:150px}
+.frow .it{display:flex;gap:6px 16px;align-items:baseline;flex-wrap:wrap;padding:6px 0;border-top:1px dotted var(--line)}
+.frow .it:first-of-type{border-top:0}
+.frow .itn{font:600 13px var(--fu);color:var(--mut);min-width:150px;text-transform:none}
+.frow .itf{font-size:1.3em;overflow-x:auto;max-width:100%}
+.rel{margin:0;padding:0;list-style:none}
+.rel li{padding:12px 0;border-bottom:1px dotted var(--line);display:flex;gap:8px 20px;flex-wrap:wrap;align-items:baseline}
+.rel li b{font:600 14px var(--fu);min-width:210px;color:var(--mut)}
+.rel .k{font-size:1.2em}
+.pairs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 18px}
+.cell{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:8px 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:2px;cursor:pointer;min-height:56px;font:400 16px var(--fs)}
+.cell:hover{border-color:var(--rule)}
+.cell.sel{outline:2px solid var(--rule);outline-offset:-2px;background:var(--box)}
+.cell.done{border-color:var(--ok);background:var(--box);cursor:default}
+.cell.bad{border-color:var(--bad);animation:sh .3s}
+.cell.ok{border-color:var(--ok)}
+.cell .th{width:84px;flex:0 0 auto}
+.cell .tt{font-weight:600}
+@keyframes sh{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:14px}
+.ex{border:1px solid var(--line);padding:20px 22px;margin-bottom:16px}
+.exh{display:flex;justify-content:space-between;gap:10px;font:600 12px var(--fu);letter-spacing:.08em;text-transform:uppercase;color:var(--rule);margin-bottom:10px}
+.stm{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:10px 24px;align-items:center}
+@media (max-width:620px){.stm{grid-template-columns:1fr}.stm .fig{max-width:320px;margin:0 auto;order:-1}}
+.stm p{margin:0;font-size:19px}
+.part{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:10px 0;border-top:1px dotted var(--line);margin-top:6px}
+.part .pl{font-weight:700;min-width:22px}
+.part .pq{flex:1 1 220px}
+.part input{width:130px;font-size:17px}
+.part.dn{color:var(--mut)}
+.part.dn .v{color:var(--ok);font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.sol{margin-top:16px;border-top:2px solid var(--rule);padding-top:8px}
+.sol h4{font:700 12px var(--fu);letter-spacing:.1em;text-transform:uppercase;color:var(--rule);margin:0 0 4px}
+.stp{overflow-x:auto;padding:2px 0}
+.stp .katex-display{margin:.3em 0;text-align:left}
+.stp .katex-display>.katex{text-align:left}
+.grade{font:700 28px var(--fs);margin:0 0 4px}
+.timer{font:600 20px var(--fu)}
+</style>
+<div class="wrap">
+<header>
+<p class="kick">Geometria · Tema 2 · 4t d'ESO</p>
+<h1>Perímetres, àrees i volums</h1>
+</header>
+<nav role="tablist" aria-label="Seccions">
+<button role="tab" data-t="formulari">Formulari</button>
+<button role="tab" data-t="emparella">Repàs ràpid</button>
+<button role="tab" data-t="practica">Pràctica</button>
+<button role="tab" data-t="examen">Examen</button>
+</nav>
+<section class="pane" id="p-formulari"></section>
+<section class="pane" id="p-emparella"></section>
+<section class="pane" id="p-practica"></section>
+<section class="pane" id="p-examen"></section>
+</div>
+
+<script id="core">
+/* ===== Dades i generadors (sense DOM) ===== */
+const r=String.raw;
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const v=x=>String(Math.round(x*100)/100).replace('.',',');
+const f2=x=>(Math.round(x*100)/100).toFixed(2).replace('.',',');
+const tn=x=>v(x).replace(',','{,}');
+const t2=x=>f2(x).replace(',','{,}');
+const U={1:r`\text{cm}`,2:r`\text{cm}^{2}`,3:r`\text{cm}^{3}`};
+const UT={1:'cm',2:'cm²',3:'cm³'};
+const q1=(x,u)=>`${tn(x)}\\,${U[u]}`;
+const bx=(x,u)=>`\\boxed{${t2(x)}\\,${U[u]}}`;
+const rad=d=>d*Math.PI/180, sq=x=>x*x;
+const M={P:{n:'Perímetre',d:1},L:{n:'Longitud',d:1},A:{n:'Àrea',d:2},AL:{n:'Àrea lateral',d:2},AT:{n:'Àrea total',d:2},V:{n:'Volum',d:3}};
+const FIG=[
+{id:'quadrat',nom:'Quadrat',de:'del quadrat',g:'pla',leg:[["c",r`c`,"costat"]],items:[
+ {m:'P',f:r`P=4\cdot c`,h:'Quatre costats iguals.'},
+ {m:'A',f:r`A=c^{2}`,h:'Costat per costat.'}]},
+{id:'rectangle',nom:'Rectangle',de:'del rectangle',g:'pla',leg:[["b",r`b`,"base"],["h",r`h`,"altura"]],items:[
+ {m:'P',f:r`P=2\cdot b+2\cdot h`,h:'Dos costats llargs i dos de curts.'},
+ {m:'A',f:r`A=b\cdot h`,h:'Base per altura.'}]},
+{id:'triangle',nom:'Triangle',de:'del triangle',g:'pla',leg:[["a",r`a`,"costat"],["b",r`b`,"base"],["c",r`c`,"costat"],["h",r`h`,"altura corresponent a la base $b$"],["ang",r`\alpha,\beta,\gamma`,"angles interiors"]],extra:[{n:"Suma dels angles interiors",f:r`\alpha+\beta+\gamma=180^\circ`}],items:[
+ {m:'P',f:r`P=a+b+c`,h:'Suma dels tres costats.'},
+ {m:'A',f:r`A=\dfrac{b\cdot h}{2}`,h:'La meitat del rectangle de la mateixa base i altura.'}]},
+{id:'paral',nom:'Paral·lelogram',de:'del paral·lelogram',g:'pla',leg:[["b",r`b`,"base"],["c",r`c`,"costat obliqu"],["h",r`h`,"altura (perpendicular a la base)"]],items:[
+ {m:'P',f:r`P=2\cdot b+2\cdot c`,h:'Dos costats de la base i dos d\'obliqus.'},
+ {m:'A',f:r`A=b\cdot h`,h:'Base per altura, no pas pel costat obliqu.'}]},
+{id:'rombe',nom:'Rombe',de:'del rombe',g:'pla',leg:[["l",r`l`,"costat"],["D",r`D`,"diagonal major"],["d",r`d`,"diagonal menor"]],items:[
+ {m:'P',f:r`P=4\cdot l`,h:'Quatre costats iguals.'},
+ {m:'A',f:r`A=\dfrac{D\cdot d}{2}`,h:'Producte de les diagonals dividit per 2.'}]},
+{id:'trapezi',nom:'Trapezi',de:'del trapezi',g:'pla',leg:[["B",r`B`,"base major"],["b",r`b`,"base menor"],["c",r`c`,"costat no paral·lel"],["d",r`d`,"altre costat no paral·lel"],["h",r`h`,"altura"]],items:[
+ {m:'P',f:r`P=B+b+c+d`,h:'Suma dels quatre costats.'},
+ {m:'A',f:r`A=\dfrac{(B+b)\cdot h}{2}`,h:'Mitjana de les bases per l\'altura.'}]},
+{id:'cercle',nom:'Cercle',de:'del cercle',g:'pla',leg:[["r",r`r`,"radi"]],items:[
+ {m:'L',nom:'Longitud de la circumferència',f:r`L=2\cdot\pi\cdot r`,h:'Dos radis per π.'},
+ {m:'A',f:r`A=\pi\cdot r^{2}`,h:'π per el radi al quadrat.'}]},
+{id:'sector',nom:'Sector circular',de:'del sector circular',g:'pla',leg:[["r",r`r`,"radi"],["n",r`n^\circ`,"amplitud de l'angle central"],["L",r`L`,"longitud de l'arc"]],items:[
+ {m:'L',nom:'Longitud de l\'arc',f:r`L=\dfrac{2\cdot\pi\cdot r\cdot n^\circ}{360^\circ}`,h:'Fracció n/360 de la circumferència.'},
+ {m:'A',f:r`A=\dfrac{\pi\cdot r^{2}\cdot n^\circ}{360^\circ}`,h:'Fracció n/360 del cercle.'}]},
+{id:'poligon',nom:'Polígon regular',de:'del polígon regular',g:'pla',leg:[["n",r`n`,"nombre de costats"],["l",r`l`,"costat"],["ap",r`a_p`,"apotema"],["al",r`\alpha`,"angle central"],["P",r`P`,"perímetre"]],items:[
+ {m:'P',f:r`P=n\cdot l`,h:'Nombre de costats per la longitud d\'un costat.'},
+ {m:'A',f:r`A=\dfrac{P\cdot a_p}{2}`,h:'Perímetre per apotema, dividit per 2.'}]},
+{id:'cub',nom:'Cub',de:'del cub',g:'cos',leg:[["a",r`a`,"aresta"]],items:[
+ {m:'AT',f:r`A_T=6\cdot a^{2}`,h:'Sis cares quadrades.'},
+ {m:'V',f:r`V=a^{3}`,h:'Aresta al cub.'}]},
+{id:'ortoedre',nom:'Ortoedre',de:'de l\'ortoedre',g:'cos',leg:[["a",r`a`,"aresta llarga"],["b",r`b`,"aresta d'ample"],["c",r`c`,"aresta d'alçada"]],items:[
+ {m:'AT',f:r`A_T=2\cdot(a\cdot b+a\cdot c+b\cdot c)`,h:'Tres parells de cares rectangulars.'},
+ {m:'V',f:r`V=a\cdot b\cdot c`,h:'Llarg per ample per alt.'}]},
+{id:'prisma',nom:'Prisma',de:'del prisma',g:'cos',leg:[["Pb",r`P_b`,"perímetre de la base"],["Ab",r`A_b`,"àrea de la base"],["h",r`h`,"altura"]],items:[
+ {m:'AL',f:r`A_L=P_b\cdot h`,h:'Perímetre de la base per l\'altura.'},
+ {m:'AT',f:r`A_T=A_L+2\cdot A_b`,h:'Àrea lateral més les dues bases.'},
+ {m:'V',f:r`V=A_b\cdot h`,h:'Àrea de la base per l\'altura.'}]},
+{id:'piramide',nom:'Piràmide',de:'de la piràmide',g:'cos',leg:[["Pb",r`P_b`,"perímetre de la base"],["Ab",r`A_b`,"àrea de la base"],["ap",r`a_p`,"apotema de la piràmide (altura d'una cara lateral)"],["h",r`h`,"altura"]],items:[
+ {m:'AL',f:r`A_L=\dfrac{P_b\cdot a_p}{2}`,h:'Suma de triangles: perímetre de la base per apotema de la piràmide, dividit per 2.'},
+ {m:'AT',f:r`A_T=A_L+A_b`,h:'Àrea lateral més una sola base.'},
+ {m:'V',f:r`V=\dfrac{A_b\cdot h}{3}`,h:'Un terç del prisma de la mateixa base i altura.'}]},
+{id:'cilindre',nom:'Cilindre',de:'del cilindre',g:'cos',leg:[["r",r`r`,"radi de la base"],["h",r`h`,"altura"]],items:[
+ {m:'AL',f:r`A_L=2\cdot\pi\cdot r\cdot h`,h:'Rectangle: longitud de la base per l\'altura.'},
+ {m:'AT',f:r`A_T=2\cdot\pi\cdot r\cdot h+2\cdot\pi\cdot r^{2}`,h:'Àrea lateral més dos cercles.'},
+ {m:'V',f:r`V=\pi\cdot r^{2}\cdot h`,h:'Àrea del cercle per l\'altura.'}]},
+{id:'con',nom:'Con',de:'del con',g:'cos',leg:[["r",r`r`,"radi de la base"],["g",r`g`,"generatriu"],["h",r`h`,"altura"]],items:[
+ {m:'AL',f:r`A_L=\pi\cdot r\cdot g`,h:'π per el radi per la generatriu.'},
+ {m:'AT',f:r`A_T=\pi\cdot r\cdot g+\pi\cdot r^{2}`,h:'Àrea lateral més un cercle.'},
+ {m:'V',f:r`V=\dfrac{\pi\cdot r^{2}\cdot h}{3}`,h:'Un terç del cilindre de la mateixa base i altura.'}]},
+{id:'esfera',nom:'Esfera',de:'de l\'esfera',g:'cos',leg:[["r",r`r`,"radi"]],items:[
+ {m:'AT',nom:'Àrea de l\'esfera',f:r`A=4\cdot\pi\cdot r^{2}`,h:'Quatre cercles màxims.'},
+ {m:'V',f:r`V=\dfrac{4}{3}\cdot\pi\cdot r^{3}`,h:'Quatre terços de π per el radi al cub.'}]}
+];
+const FB=Object.fromEntries(FIG.map(f=>[f.id,f]));
+const iname=(fg,it)=>it.nom||(M[it.m].n+' '+fg.de);
+const ALLITEMS=FIG.flatMap(fg=>fg.items.map(it=>({fg,it,key:fg.id+'.'+it.m,name:iname(fg,it)})));
+const fcount={};ALLITEMS.forEach(x=>fcount[x.it.f]=(fcount[x.it.f]||0)+1);
+const UNIQ=ALLITEMS.filter(x=>fcount[x.it.f]===1);
+
+/* --- figures (dibuix tècnic) --- */
+const T=(x,y,t,a='middle',k)=>`<text class="lb"${k?` data-s="${k}"`:''} x="${x}" y="${y}" text-anchor="${a}">${t}</text>`;
+const sb=(a,b)=>`${a}<tspan dy="4">${b}</tspan>`;
+const Ln=(c,x1,y1,x2,y2)=>`<line class="${c}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
+const pg=(c,pts)=>`<polygon class="${c}" points="${pts}"/>`;
+const ra=(x,y,s=8,dx=1,dy=-1)=>`<path class="dl" d="M${x+dx*s},${y}L${x+dx*s},${y+dy*s}L${x},${y+dy*s}"/>`;
+const dimV=(x,y1,y2)=>Ln('dl',x,y1,x,y2)+Ln('dl',x-4,y1,x+4,y1)+Ln('dl',x-4,y2,x+4,y2);
+const H=(k,d)=>`<path class="hs" data-s="${k}" d="${d}"/>`;
+const HF=(k,pts)=>`<polygon class="hs f" data-s="${k}" points="${pts}"/>`;
+const pent=(cx,cy,rx,ry)=>[0,1,2,3,4].map(k=>{const a=(-90+72*k)*Math.PI/180;return[+(cx+rx*Math.cos(a)).toFixed(1),+(cy+ry*Math.sin(a)).toFixed(1)]});
+const P2=p=>p.map(q=>q.join(',')).join(' ');
+const PL=p=>'M'+p.map(q=>q.join(',')).join('L')+'Z';
+function prismSvg(){const b=pent(100,120,64,17),t=pent(100,46,64,17);
+ return `<path class="ds" d="M${b[4]}L${b[0]}L${b[1]}M${t[0]}L${b[0]}"/>`
+ +`<path class="ln" d="M${t[1]}L${b[1]}L${b[2]}L${b[3]}L${b[4]}L${t[4]}M${t[2]}L${b[2]}M${t[3]}L${b[3]}"/>`
+ +pg('fl',P2(t))+T(100,50,sb('A','b'),'middle','Ab')+dimV(b[1][0]+18,t[1][1],b[1][1])+T(b[1][0]+26,86,'h','start','h')
+ +H('Pb',PL(b))+HF('Ab',P2(t))+H('h',`M${b[1][0]+18},${t[1][1]}V${b[1][1]}`)
+ +HE('AT',PL(t)+[1,2,3].map(k=>`M${t[k]}L${t[k+1]}L${b[k+1]}L${b[k]}Z`).join(''))+HV('V',`M${t[4]}L${t[0]}L${t[1]}L${b[1]}L${b[2]}L${b[3]}L${b[4]}Z`)}
+function pyrSvg(){const b=pent(100,124,64,17),A=[100,12];
+ return `<path class="ds" d="M${b[4]}L${b[0]}L${b[1]}M${A}L${b[0]}M${A}L100,124"/>`
+ +`<path class="ln" d="M${A}L${b[1]}M${A}L${b[2]}M${A}L${b[3]}M${A}L${b[4]}M${b[1]}L${b[2]}L${b[3]}L${b[4]}"/>`
+ +`<path class="dm" d="M${A}L146,114"/>`+T(92,100,'h','end','h')+T(130,62,sb('a','p'),'start','ap')+`<circle cx="100" cy="124" r="1.8" fill="var(--ink)"/>`
+ +HF('Ab',P2(b))+H('Pb',PL(b))+H('ap','M100,12L146,114')+H('h','M100,12V124')
+ +HE('AT',PL(b)+[1,2,3].map(k=>`M${A}L${b[k]}L${b[k+1]}Z`).join(''))+HV('V',`M${A}L${b[1]}L${b[2]}L${b[3]}L${b[4]}Z`)}
+const POLYNAME={3:'Triangle equilàter',4:'Quadrat',5:'Pentàgon regular',6:'Hexàgon regular',7:'Heptàgon regular',8:'Octàgon regular',9:'Eneàgon regular',10:'Decàgon regular',11:'Endecàgon regular',12:'Dodecàgon regular'};
+function polySvg(n=6){n=Math.max(3,Math.min(12,n|0));const cx=100,cy=74,Rr=58,th=k=>(-90+180/n+360*k/n)*Math.PI/180;
+ const V=[...Array(n)].map((_,k)=>[+(cx+Rr*Math.cos(th(k))).toFixed(1),+(cy-Rr*Math.sin(th(k))).toFixed(1)]);
+ const ap=Rr*Math.cos(Math.PI/n),by=+(cy+ap).toFixed(1);
+ return pg('fl',P2(V))+`<path class="ds" d="M${cx},${cy}L${V[0]}M${cx},${cy}L${V[n-1]}"/>`+Ln('dm',cx,cy,cx,by)+`<circle cx="${cx}" cy="${cy}" r="2.4" fill="var(--ink)"/>`+ra(cx,by,7,-1)
+ +(()=>{const un=q=>{const dx=q[0]-cx,dy=q[1]-cy,l=Math.hypot(dx,dy);return[dx/l,dy/l]},u=un(V[0]),v=un(V[n-1]),r=+Math.min(26,ap*0.72).toFixed(1),p1=[+(cx+r*u[0]).toFixed(1),+(cy+r*u[1]).toFixed(1)],p2=[+(cx+r*v[0]).toFixed(1),+(cy+r*v[1]).toFixed(1)],sw=(u[0]*v[1]-u[1]*v[0])>0?1:0,d=`M${p1}A${r},${r} 0 0 ${sw} ${p2}`;
+  return `<path class="dl" d="${d}"/>`+T(cx,+(n<=5?cy+r*0.6+4:cy+r+12).toFixed(1),'α','middle','al').replace('<text ','<text style="paint-order:stroke;stroke:var(--bg);stroke-width:3px" ')+H('al',d)})()
+ +T(cx+6,+(cy+ap*0.8+4).toFixed(1),sb('a','p'),'start','ap')+T(cx,Math.min(by+17,148),'l','middle','l')
+ +H('l',`M${V[n-1]}L${V[0]}`)+H('P',PL(V))+H('ap',`M${cx},${cy}V${by}`)}
+const HA=(k,d)=>`<path class="hs f" data-s="${k}" d="${d}"/>`;
+const HE=(k,d)=>`<path class="hs f e" data-s="${k}" d="${d}"/>`;
+const HV=(k,d)=>`<path class="hs f" data-s="${k}" d="${d}"/>`;
+function triSvg(t){const f1=v=>+v.toFixed(1),un=(p,q)=>{const dx=q[0]-p[0],dy=q[1]-p[1],l=Math.hypot(dx,dy);return[dx/l,dy/l]};
+ const arc=(P,Q,R,r=18)=>{const u=un(P,Q),v=un(P,R),p1=[f1(P[0]+r*u[0]),f1(P[1]+r*u[1])],p2=[f1(P[0]+r*v[0]),f1(P[1]+r*v[1])],sw=(u[0]*v[1]-u[1]*v[0])>0?1:0;return `M${p1}A${r},${r} 0 0 ${sw} ${p2}`};
+ const lab=(P,Q,R,g,r=18,dx=0)=>{const u=un(P,Q),v=un(P,R),w=[u[0]+v[0],u[1]+v[1]],l=Math.hypot(...w);return T(f1(P[0]+dx+(r+10)*w[0]/l),f1(P[1]+(r+10)*w[1]/l+4),g,'middle','ang')};
+ let A,B,C,o='',al='',L='',Hh='';
+ if(t==='rect'){C=[35,126];A=[165,126];B=[35,26];al=arc(A,B,C)+arc(B,C,A)+'M35,117H44V126';
+  o=pg('fl',P2([A,B,C]))+`<path class="dl" d="${al}"/>`+lab(A,B,C,'α')+lab(B,C,A,'β')+T(100,144,'b','middle','b')+T(26,80,'a','end','a')+T(110,70,'c','start','c')
+   +H('a','M35,26V126')+H('b','M35,126H165')+H('c','M165,126L35,26')+H('ang',al)}
+ else if(t==='obtus'){A=[70,126];B=[175,126];C=[25,40];al=arc(A,B,C,16)+arc(B,C,A)+arc(C,A,B);
+  o=pg('fl',P2([A,B,C]))+`<path class="dl" d="${al}"/>`+lab(A,B,C,'α',16)+lab(B,C,A,'β')+lab(C,A,B,'γ')
+   +T(122,144,'b','middle','b')+T(42,106,'a','end','a')+T(108,74,'c','start','c')
+   +H('a','M70,126L25,40')+H('b','M70,126H175')+H('c','M175,126L25,40')+H('ang',al)}
+ else if(t==='iso'){A=[30,126];B=[170,126];C=[100,22];al=arc(A,B,C)+arc(B,C,A)+arc(C,A,B);
+  o=pg('fl',P2([A,B,C]))+Ln('dm',100,22,100,126)+ra(100,126,9,-1)+`<path class="dl" d="${al}"/>`+lab(A,B,C,'α')+lab(B,C,A,'β')+lab(C,A,B,'γ',18,9)
+   +T(100,144,'b','middle','b')+T(54,68,'c','end','c')+T(148,68,'c','start','c')+T(106,92,'h','start','h')
+   +H('b','M30,126H170')+H('c','M170,126L100,22')+H('h','M100,22V126')+H('ang',al)}
+ else{A=[35,126];B=[165,126];C=[100,13.4];al=arc(A,B,C)+arc(B,C,A)+arc(C,A,B);
+  o=pg('fl',P2([A,B,C]))+Ln('dm',100,13.4,100,126)+ra(100,126,9,-1)+`<path class="dl" d="${al}"/>`+lab(A,B,C,'α')+lab(B,C,A,'β')+lab(C,A,B,'γ',18,9)
+   +T(100,144,'l','middle','l')+T(56,62,'l','end','l')+T(106,92,'h','start','h')
+   +H('l','M35,126H165')+H('h','M100,13.4V126')+H('ang',al)}
+ return o+H('P',PL([A,B,C]))+HF('A',P2([A,B,C]))}
+const triFig=t=>`<svg viewBox="-14 -10 228 170" role="img" aria-label="Triangle">${triSvg(t)}</svg>`;
+const SV={
+quadrat:()=>pg('fl','50,22 150,22 150,122 50,122')+T(100,141,'c','middle','c')+T(163,78,'c','start','c')+H('c','M50,122H150'),
+rectangle:()=>pg('fl','30,30 170,30 170,120 30,120')+T(100,140,'b','middle','b')+T(178,80,'h','start','h')+ra(30,120,9)+ra(170,120,9,-1)+H('b','M30,120H170')+H('h','M170,30V120'),
+triangle:()=>pg('fl','25,126 175,126 120,26')+`<path class="dl" d="M43,126A18,18 0 0 0 37.4,112.9M157,126A18,18 0 0 1 166.3,110.2M107.6,39A18,18 0 0 0 128.7,41.8"/>`+T(54,120,'α','middle','ang')+T(147,116,'β','middle','ang')+T(114,63,'γ','middle','ang')+H('ang','M43,126A18,18 0 0 0 37.4,112.9M157,126A18,18 0 0 1 166.3,110.2M107.6,39A18,18 0 0 0 128.7,41.8')+Ln('dm',120,26,120,126)+ra(120,126,9,-1)+T(100,144,'b','middle','b')+T(126,84,'h','start','h')+T(60,70,'a','end','a')+T(158,70,'c','start','c')+H('a','M25,126L120,26')+H('c','M175,126L120,26')+H('b','M25,126H175')+H('h','M120,26V126'),
+paral:()=>pg('fl','30,126 140,126 178,40 68,40')+Ln('dm',68,40,68,126)+ra(68,126,9)+T(85,144,'b','middle','b')+T(62,88,'h','end','h')+T(170,92,'c','start','c')+H('b','M30,126H140')+H('c','M140,126L178,40')+H('h','M68,40V126'),
+rombe:()=>pg('fl','100,12 172,72 100,132 28,72')+Ln('dm',28,72,172,72)+Ln('dm',100,12,100,132)+ra(100,72,8,-1)+T(140,66,'D','middle','D')+T(106,36,'d','start','d')+T(148,34,'l','start','l')+H('l','M100,12L172,72')+H('D','M28,72H172')+H('d','M100,12V132'),
+trapezi:()=>pg('fl','22,126 178,126 146,36 62,36')+Ln('dm',62,36,62,126)+ra(62,126,9)+T(100,144,'B','middle','B')+T(104,28,'b','middle','b')+T(68,86,'h','start','h')+T(30,84,'c','end','c')+T(172,84,'d','start','d')+H('B','M22,126H178')+H('b','M62,36H146')+H('c','M22,126L62,36')+H('d','M178,126L146,36')+H('h','M62,36V126'),
+cercle:()=>`<circle class="fl" cx="100" cy="72" r="58"/>`+Ln('ln',100,72,158,72)+`<circle cx="100" cy="72" r="2.4" fill="var(--ink)"/>`+T(130,66,'r','middle','r')+H('r','M100,72H158'),
+sector:()=>`<path class="fl" d="M30,126L158,126A128,128 0 0 0 120.5,35.5Z"/>`+`<path class="dl" d="M62,126A32,32 0 0 0 52.6,103.4"/>`+T(72,115,'n°','start','n')+T(94,143,'r','middle','r')+T(160,76,'L','start','L')+H('r','M30,126H158M30,126L120.5,35.5')+H('n','M62,126A32,32 0 0 0 52.6,103.4')+H('L','M158,126A128,128 0 0 0 120.5,35.5'),
+poligon:n=>polySvg(n)+(()=>{n=Math.max(3,Math.min(12,n|0));const th=k=>(-90+180/n+360*k/n)*Math.PI/180;return HF('A',P2([...Array(n)].map((_,k)=>[+(100+58*Math.cos(th(k))).toFixed(1),+(74-58*Math.sin(th(k))).toFixed(1)])))})(),
+cub:()=>`<path class="ds" d="M80,100L40,136M80,100L80,20M80,100L160,100"/>`+pg('fl','40,56 80,20 160,20 120,56')+pg('fl','120,56 160,20 160,100 120,136')+pg('fl','40,56 120,56 120,136 40,136')+T(80,148,'a','middle','a')+T(172,84,'a','start','a')+H('a','M40,136H120'),
+ortoedre:()=>`<path class="ds" d="M75,96L25,136M75,96L75,22M75,96L175,96"/>`+pg('fl','25,62 75,22 175,22 125,62')+pg('fl','125,62 175,22 175,96 125,136')+pg('fl','25,62 125,62 125,136 25,136')+T(75,148,'a','middle','a')+T(164,128,'b','start','b')+T(16,104,'c','end','c')+H('a','M25,136H125')+H('b','M125,136L175,96')+H('c','M25,62V136'),
+prisma:prismSvg,piramide:pyrSvg,
+cilindre:()=>`<path class="ds" d="M45,120A55,15 0 0 1 155,120"/>`+`<path class="fl" d="M45,38V120A55,15 0 0 0 155,120V38Z"/>`+`<ellipse class="fl" cx="100" cy="38" rx="55" ry="15"/>`+Ln('ln',100,38,155,38)+`<circle cx="100" cy="38" r="2.2" fill="var(--ink)"/>`+T(128,54,'r','middle','r')+dimV(176,38,120)+T(182,84,'h','start','h')+H('r','M100,38H155')+H('h','M176,38V120'),
+con:()=>`<path class="ds" d="M45,120A55,15 0 0 1 155,120"/>`+`<path class="fl" d="M100,12L45,120A55,15 0 0 0 155,120Z"/>`+Ln('dm',100,12,100,120)+Ln('dm',100,120,155,120)+ra(100,120,8,1,-1)+T(94,72,'h','end','h')+T(128,114,'r','middle','r')+T(138,62,'g','start','g')+H('r','M100,120H155')+H('g','M100,12L155,120')+H('h','M100,12V120'),
+esfera:()=>`<circle class="fl" cx="100" cy="75" r="58"/>`+`<path class="ds" d="M42,75A58,16 0 0 1 158,75"/>`+`<path class="ln" d="M42,75A58,16 0 0 0 158,75"/>`+Ln('dm',100,75,158,75)+`<circle cx="100" cy="75" r="2.4" fill="var(--ink)"/>`+T(130,69,'r','middle','r')+H('r','M100,75H158')
+};
+{const CS={cub:['M40,56L80,20H160L120,56ZM120,56L160,20V100L120,136ZM40,56H120V136H40Z','M40,56L80,20H160V100L120,136H40Z'],
+ ortoedre:['M25,62L75,22H175L125,62ZM125,62L175,22V96L125,136ZM25,62H125V136H25Z','M25,62L75,22H175V96L125,136H25Z'],
+ cilindre:['M45,38V120A55,15 0 0 0 155,120V38ZM45,38A55,15 0 1 0 155,38A55,15 0 1 0 45,38Z','M45,38V120A55,15 0 0 0 155,120V38ZM45,38A55,15 0 1 0 155,38A55,15 0 1 0 45,38Z'],
+ con:['M100,12L45,120A55,15 0 0 0 155,120Z','M100,12L45,120A55,15 0 0 0 155,120Z'],
+ esfera:['M42,75A58,58 0 1 0 158,75A58,58 0 1 0 42,75Z','M42,75A58,58 0 1 0 158,75A58,58 0 1 0 42,75Z']};
+ for(const id in CS){const f=SV[id],[a,v]=CS[id];SV[id]=(n)=>f(n)+HE('AT',a)+HV('V',v)}
+ FIG.forEach(f=>{if(f.g==='cos'){f.leg.push(["AT",r`A_T`,"àrea total"],["V",r`V`,"volum"])}})}
+{const PA={quadrat:['M50,22H150V122H50Z','50,22 150,22 150,122 50,122'],rectangle:['M30,30H170V120H30Z','30,30 170,30 170,120 30,120'],triangle:['M25,126H175L120,26Z','25,126 175,126 120,26'],
+ paral:['M30,126H140L178,40H68Z','30,126 140,126 178,40 68,40'],rombe:['M100,12L172,72L100,132L28,72Z','100,12 172,72 100,132 28,72'],trapezi:['M22,126H178L146,36H62Z','22,126 178,126 146,36 62,36'],
+ cercle:['M42,72A58,58 0 1 0 158,72A58,58 0 1 0 42,72Z','M42,72A58,58 0 1 0 158,72A58,58 0 1 0 42,72Z'],sector:['M30,126H158A128,128 0 0 0 120.5,35.5Z','M30,126H158A128,128 0 0 0 120.5,35.5Z']};
+ for(const id in PA){const f=SV[id],[p,a]=PA[id];SV[id]=(n)=>f(n)+H('P',p)+(a.includes(',')&&!/[A-Za-z]/.test(a)?HF('A',a):HA('A',a))}
+ FIG.forEach(f=>{if(f.g==='pla'){if(!f.leg.some(l=>l[0]==='P'))f.leg.push(["P",r`P`,"perímetre"]);f.leg.push(["A",r`A`,"àrea"])}})}
+
+const svg=(id,n)=>`<svg viewBox="-14 -10 228 170" role="img" aria-label="${FB[id].nom}">${SV[id](n)}</svg>`;
+
+/* --- generadors d'exercicis (passos en TeX) --- */
+const S=(s,q,val,u)=>({s,q,val,u});
+function mk(fid,m,q,ans,steps,rel){const fg=FB[fid],it=fg.items.find(i=>i.m===m);
+ steps=steps.map(s=>typeof s==='string'?{s}:s);const L=steps[steps.length-1];L.val=ans;L.u=M[m].d;L.final=true;L.q=L.q||'Resultat final';
+ const nn=fid==='poligon'?+Object.keys(NP).find(k=>q.includes(NP[k])):undefined;
+ return {fid,n:nn,m,q,ans,u:M[m].d,h1:`Magnitud demanada: <b>${iname(fg,it)}</b>. ${it.h}`,h2:it.f,rel:rel||'',steps};}
+const AP=(n,l)=>l/(2*Math.tan(Math.PI/n));
+const NP={5:'pentàgon',6:'hexàgon',8:'octàgon',10:'decàgon'};
+const RP={5:'pentagonal',6:'hexagonal',8:'octogonal',10:'decagonal'};
+const nm=x=>String(x).replace('.',',');
+const L1=[
+()=>{const c=R(3,15),m=pick(['A','P']);return mk('quadrat',m,`Un quadrat té ${c} cm de costat. Calcula'n ${m=='A'?"l'àrea":"el perímetre"}.`,m=='A'?c*c:4*c,[m=='A'?r`A=c^{2}=${c}^{2}=${bx(c*c,2)}`:r`P=4\cdot c=4\cdot ${c}=${bx(4*c,1)}`])},
+()=>{const b=R(4,18),h=R(3,12),m=pick(['A','P']);return mk('rectangle',m,`Un rectangle fa ${b} cm de base i ${h} cm d'altura. Calcula'n ${m=='A'?"l'àrea":"el perímetre"}.`,m=='A'?b*h:2*b+2*h,[m=='A'?r`A=b\cdot h=${b}\cdot ${h}=${bx(b*h,2)}`:r`P=2\cdot b+2\cdot h=2\cdot ${b}+2\cdot ${h}=${bx(2*b+2*h,1)}`])},
+()=>{const b=R(4,20),h=R(3,14);return mk('triangle','A',`Un triangle té una base de ${b} cm i una altura de ${h} cm. Calcula'n l'àrea.`,b*h/2,[r`A=\dfrac{b\cdot h}{2}=\dfrac{${b}\cdot ${h}}{2}=${bx(b*h/2,2)}`])},
+()=>{const b=R(5,18),h=R(3,10),c=h+R(1,5);return mk('paral','A',`Un paral·lelogram té una base de ${b} cm, un costat obliqu de ${c} cm i una altura de ${h} cm. Calcula'n l'àrea.`,b*h,[r`A=b\cdot h=${b}\cdot ${h}=${bx(b*h,2)}`],`L'àrea es calcula amb l'altura, no amb el costat obliqu.`)},
+()=>{const Dg=R(6,20),d=R(4,14);return mk('rombe','A',`Un rombe té diagonals de ${Dg} cm i ${d} cm. Calcula'n l'àrea.`,Dg*d/2,[r`A=\dfrac{D\cdot d}{2}=\dfrac{${Dg}\cdot ${d}}{2}=${bx(Dg*d/2,2)}`])},
+()=>{const B=R(9,18),b=R(3,8),h=R(3,9);return mk('trapezi','A',`Un trapezi té bases de ${B} cm i ${b} cm, i una altura de ${h} cm. Calcula'n l'àrea.`,(B+b)*h/2,[r`A=\dfrac{(B+b)\cdot h}{2}=\dfrac{(${B}+${b})\cdot ${h}}{2}=${bx((B+b)*h/2,2)}`])},
+()=>{const rr=R(2,12),m=pick(['A','L']);return mk('cercle',m,`Un cercle té ${rr} cm de radi. Calcula'n ${m=='A'?"l'àrea":"la longitud de la circumferència"}.`,m=='A'?Math.PI*rr*rr:2*Math.PI*rr,[m=='A'?r`A=\pi\cdot r^{2}=\pi\cdot ${rr}^{2}=${bx(Math.PI*rr*rr,2)}`:r`L=2\cdot\pi\cdot r=2\cdot\pi\cdot ${rr}=${bx(2*Math.PI*rr,1)}`])},
+()=>{const rr=R(3,12),n=pick([30,45,60,90,120,135,240]),m=pick(['A','L']);return mk('sector',m,`Un sector circular té ${rr} cm de radi i ${n}° d'amplitud. Calcula'n ${m=='A'?"l'àrea":"la longitud de l'arc"}.`,m=='A'?Math.PI*rr*rr*n/360:2*Math.PI*rr*n/360,[m=='A'?r`A=\dfrac{\pi\cdot r^{2}\cdot n^\circ}{360^\circ}=\dfrac{\pi\cdot ${rr}^{2}\cdot ${n}}{360}=${bx(Math.PI*rr*rr*n/360,2)}`:r`L=\dfrac{2\cdot\pi\cdot r\cdot n^\circ}{360^\circ}=\dfrac{2\cdot\pi\cdot ${rr}\cdot ${n}}{360}=${bx(2*Math.PI*rr*n/360,1)}`])},
+()=>{const n=pick([5,6,8]),l=R(3,10),ap=Math.round(AP(n,l)*100)/100;return mk('poligon','A',`Un ${NP[n]} regular té ${l} cm de costat i ${v(ap)} cm d'apotema. Calcula'n l'àrea.`,n*l*ap/2,[S(r`P=n\cdot l=${n}\cdot ${l}=${n*l}\,\text{cm}`,`Calcula el perímetre $P$.`,n*l,1),r`A=\dfrac{P\cdot a_p}{2}=\dfrac{${n*l}\cdot ${tn(ap)}}{2}=${bx(n*l*ap/2,2)}`])}
+];
+const L1C=[
+()=>{const a=R(2,12),m=pick(['V','AT']);return mk('cub',m,`Un cub té ${a} cm d'aresta. Calcula'n ${m=='V'?"el volum":"l'àrea total"}.`,m=='V'?a**3:6*a*a,[m=='V'?r`V=a^{3}=${a}^{3}=${bx(a**3,3)}`:r`A_T=6\cdot a^{2}=6\cdot ${a}^{2}=${bx(6*a*a,2)}`])},
+()=>{const a=R(3,14),b=R(2,10),c=R(2,9),m=pick(['V','AT']);return mk('ortoedre',m,`Un ortoedre té arestes de ${a} cm, ${b} cm i ${c} cm. Calcula'n ${m=='V'?"el volum":"l'àrea total"}.`,m=='V'?a*b*c:2*(a*b+a*c+b*c),[m=='V'?r`V=a\cdot b\cdot c=${a}\cdot ${b}\cdot ${c}=${bx(a*b*c,3)}`:r`A_T=2\cdot(a\cdot b+a\cdot c+b\cdot c)=2\cdot(${a*b}+${a*c}+${b*c})=${bx(2*(a*b+a*c+b*c),2)}`])},
+()=>{const Ab=R(10,40),Pb=R(12,30),h=R(4,12),m=pick(['AL','AT','V']);const ans={AL:Pb*h,AT:Pb*h+2*Ab,V:Ab*h}[m];
+ const txt=m=='V'?"el volum":m=='AL'?"l'àrea lateral":"l'àrea total";
+ const steps=m=='V'?[r`V=A_b\cdot h=${Ab}\cdot ${h}=${bx(ans,3)}`]:m=='AL'?[r`A_L=P_b\cdot h=${Pb}\cdot ${h}=${bx(ans,2)}`]:[S(r`A_L=P_b\cdot h=${Pb}\cdot ${h}=${Pb*h}\,\text{cm}^{2}`,`Calcula l'àrea lateral $A_L$.`,Pb*h,2),r`A_T=A_L+2\cdot A_b=${Pb*h}+2\cdot ${Ab}=${bx(ans,2)}`];
+ return mk('prisma',m,`Un prisma té una base d'àrea ${Ab} cm² i perímetre ${Pb} cm, i una altura de ${h} cm. Calcula'n ${txt}.`,ans,steps)},
+()=>{const k=pick([1,2,3]),c=6*k,h=4*k,ap=5*k,m=pick(['AL','AT','V']);const AL=2*c*ap,ans={AL,AT:AL+c*c,V:c*c*h/3}[m];
+ const steps=m=='V'?[S(r`A_b=c^{2}=${c}^{2}=${c*c}\,\text{cm}^{2}`,`Calcula l'àrea de la base $A_b$.`,c*c,2),r`V=\dfrac{A_b\cdot h}{3}=\dfrac{${c*c}\cdot ${h}}{3}=${bx(ans,3)}`]
+  :m=='AL'?[r`P_b=4\cdot ${c}=${4*c}\,\text{cm}`,r`A_L=\dfrac{P_b\cdot a_p}{2}=\dfrac{${4*c}\cdot ${ap}}{2}=${bx(ans,2)}`]
+  :[S(r`A_L=\dfrac{P_b\cdot a_p}{2}=\dfrac{${4*c}\cdot ${ap}}{2}=${AL}\,\text{cm}^{2}`,`Calcula l'àrea lateral $A_L$.`,AL,2),r`A_T=A_L+A_b=${AL}+${c}^{2}=${bx(ans,2)}`];
+ return mk('piramide',m,`Una piràmide regular de base quadrada té ${c} cm de costat de la base, ${h} cm d'altura i ${ap} cm d'apotema. Calcula'n ${m=='V'?"el volum":m=='AL'?"l'àrea lateral":"l'àrea total"}.`,ans,steps)},
+()=>{const rr=R(2,9),h=R(3,14),m=pick(['V','AL','AT']);const ans={V:Math.PI*rr*rr*h,AL:2*Math.PI*rr*h,AT:2*Math.PI*rr*h+2*Math.PI*rr*rr}[m];
+ const steps=m=='V'?[r`V=\pi\cdot r^{2}\cdot h=\pi\cdot ${rr}^{2}\cdot ${h}=${bx(ans,3)}`]:m=='AL'?[r`A_L=2\cdot\pi\cdot r\cdot h=2\cdot\pi\cdot ${rr}\cdot ${h}=${bx(ans,2)}`]:[S(r`A_L=2\cdot\pi\cdot r\cdot h=2\cdot\pi\cdot ${rr}\cdot ${h}=${tn(2*Math.PI*rr*h)}\,\text{cm}^{2}`,`Calcula l'àrea lateral $A_L$.`,2*Math.PI*rr*h,2),r`A_T=A_L+2\cdot\pi\cdot r^{2}=${tn(2*Math.PI*rr*h)}+2\cdot\pi\cdot ${rr}^{2}=${bx(ans,2)}`];
+ return mk('cilindre',m,`Un cilindre té ${rr} cm de radi i ${h} cm d'altura. Calcula'n ${m=='V'?"el volum":m=='AL'?"l'àrea lateral":"l'àrea total"}.`,ans,steps)},
+()=>{const [rr,h,g]=pick([[3,4,5],[5,12,13],[8,6,10],[6,8,10]]),m=pick(['V','AL','AT']);const ans={V:Math.PI*rr*rr*h/3,AL:Math.PI*rr*g,AT:Math.PI*rr*g+Math.PI*rr*rr}[m];
+ const steps=m=='V'?[r`V=\dfrac{\pi\cdot r^{2}\cdot h}{3}=\dfrac{\pi\cdot ${rr}^{2}\cdot ${h}}{3}=${bx(ans,3)}`]:m=='AL'?[r`A_L=\pi\cdot r\cdot g=\pi\cdot ${rr}\cdot ${g}=${bx(ans,2)}`]:[S(r`A_L=\pi\cdot r\cdot g=\pi\cdot ${rr}\cdot ${g}=${tn(Math.PI*rr*g)}\,\text{cm}^{2}`,`Calcula l'àrea lateral $A_L$.`,Math.PI*rr*g,2),r`A_T=A_L+\pi\cdot r^{2}=${tn(Math.PI*rr*g)}+\pi\cdot ${rr}^{2}=${bx(ans,2)}`];
+ return mk('con',m,`Un con té ${rr} cm de radi de la base, ${h} cm d'altura i ${g} cm de generatriu. Calcula'n ${m=='V'?"el volum":m=='AL'?"l'àrea lateral":"l'àrea total"}.`,ans,steps)},
+()=>{const rr=R(2,10),m=pick(['A','V']);const ans=m=='A'?4*Math.PI*rr*rr:4/3*Math.PI*rr**3;return mk('esfera',m==='A'?'AT':'V',`Una esfera té ${rr} cm de radi. Calcula'n ${m=='V'?"el volum":"l'àrea"}.`,ans,[m=='A'?r`A=4\cdot\pi\cdot r^{2}=4\cdot\pi\cdot ${rr}^{2}=${bx(ans,2)}`:r`V=\dfrac{4}{3}\cdot\pi\cdot r^{3}=\dfrac{4}{3}\cdot\pi\cdot ${rr}^{3}=${bx(ans,3)}`])}
+];
+const TG=r`\operatorname{tg}`;
+const L2=[
+()=>{const b=R(5,12),d=b+R(3,8),h=Math.sqrt(d*d-b*b);return {...mk('rectangle','A',`Un rectangle té una base de ${b} cm i una diagonal de ${d} cm. Calcula'n l'àrea.`,b*h,[S(r`h=\sqrt{d^{2}-b^{2}}=\sqrt{${d}^{2}-${b}^{2}}=${q1(h,1)}`,`Troba l'altura $h$ amb el teorema de Pitàgores.`,h,1),r`A=b\cdot h=${b}\cdot ${tn(h)}=${bx(b*h,2)}`],`Pitàgores: la diagonal és la hipotenusa, $d^2=b^2+h^2$.`),tag:'pla'}},
+()=>{const Dg=R(8,16),l=R(Math.ceil(Dg/2)+1,Math.ceil(Dg/2)+6),d=2*Math.sqrt(l*l-sq(Dg/2));return {...mk('rombe','A',`Un rombe té una diagonal de ${Dg} cm i els costats de ${l} cm. Calcula'n l'àrea.`,Dg*d/2,[S(r`\dfrac{d}{2}=\sqrt{l^{2}-\left(\dfrac{D}{2}\right)^{2}}=\sqrt{${l}^{2}-${tn(Dg/2)}^{2}}=${q1(d/2,1)}\;\Rightarrow\; d=${q1(d,1)}`,`Troba la diagonal menor $d$.`,d,1),r`A=\dfrac{D\cdot d}{2}=\dfrac{${Dg}\cdot ${tn(d)}}{2}=${bx(Dg*d/2,2)}`],`Les diagonals formen triangles rectangles de catets $D/2$ i $d/2$ i hipotenusa $l$.`),tag:'pla'}},
+()=>{const B=R(12,20),b=R(4,9),x=(B-b)/2,c=R(Math.ceil(x)+1,Math.ceil(x)+5),h=Math.sqrt(c*c-x*x);return {...mk('trapezi','A',`Un trapezi isòsceles té bases de ${B} cm i ${b} cm, i els costats no paral·lels de ${c} cm. Calcula'n l'àrea.`,(B+b)*h/2,[S(r`h=\sqrt{c^{2}-\left(\dfrac{B-b}{2}\right)^{2}}=\sqrt{${c}^{2}-${tn(x)}^{2}}=${q1(h,1)}`,`Troba l'altura $h$.`,h,1),r`A=\dfrac{(B+b)\cdot h}{2}=\dfrac{(${B}+${b})\cdot ${tn(h)}}{2}=${bx((B+b)*h/2,2)}`],`Cada costat obliqu forma un triangle rectangle amb catet $(B-b)/2$.`),tag:'pla'}},
+()=>{const b=2*R(3,8),c=R(b/2+2,b/2+8),h=Math.sqrt(c*c-sq(b/2));return {...mk('triangle','A',`Un triangle isòsceles té una base de ${b} cm i els costats iguals de ${c} cm. Calcula'n l'àrea.`,b*h/2,[S(r`h=\sqrt{c^{2}-\left(\dfrac{b}{2}\right)^{2}}=\sqrt{${c}^{2}-${b/2}^{2}}=${q1(h,1)}`,`Troba l'altura $h$.`,h,1),r`A=\dfrac{b\cdot h}{2}=\dfrac{${b}\cdot ${tn(h)}}{2}=${bx(b*h/2,2)}`],`L'altura divideix la base en dos trossos iguals.`),tag:'pla'}},
+()=>{const L=R(12,60),rr=L/(2*Math.PI);return {...mk('cercle','A',`La circumferència d'una pista rodona fa ${L} cm de longitud. Calcula l'àrea del cercle.`,Math.PI*rr*rr,[S(r`r=\dfrac{L}{2\cdot\pi}=\dfrac{${L}}{2\cdot\pi}=${q1(rr,1)}`,`Troba el radi $r$.`,rr,1),r`A=\pi\cdot r^{2}=\pi\cdot ${tn(rr)}^{2}=${bx(Math.PI*rr*rr,2)}`],`Primer aïlla el radi de $L=2\\pi r$.`),tag:'pla'}},
+()=>{const Dd=2*R(2,10),m=pick(['L','A']),rr=Dd/2,ans=m=='A'?Math.PI*rr*rr:Math.PI*Dd;return {...mk('cercle',m,`Una taula rodona té ${Dd} cm de diàmetre. Calcula'n ${m=='A'?"l'àrea":"la longitud de la vora"}.`,ans,[S(r`r=\dfrac{D}{2}=\dfrac{${Dd}}{2}=${q1(rr,1)}`,`Troba el radi $r$.`,rr,1),m=='A'?r`A=\pi\cdot r^{2}=\pi\cdot ${rr}^{2}=${bx(ans,2)}`:r`L=2\cdot\pi\cdot r=2\cdot\pi\cdot ${rr}=${bx(ans,1)}`],`El radi és la meitat del diàmetre.`),tag:'pla'}},
+()=>{const rr=R(3,9),g=rr+R(2,7),h=Math.sqrt(g*g-rr*rr),ans=Math.PI*rr*rr*h/3;return {...mk('con','V',`Un con té ${rr} cm de radi i ${g} cm de generatriu. Calcula'n el volum.`,ans,[S(r`h=\sqrt{g^{2}-r^{2}}=\sqrt{${g}^{2}-${rr}^{2}}=${q1(h,1)}`,`Troba l'altura $h$.`,h,1),r`V=\dfrac{\pi\cdot r^{2}\cdot h}{3}=\dfrac{\pi\cdot ${rr}^{2}\cdot ${tn(h)}}{3}=${bx(ans,3)}`],`Pitàgores: $g^2=r^2+h^2$.`),tag:'cos'}},
+()=>{const rr=R(3,9),h=R(4,12),g=Math.sqrt(rr*rr+h*h),ans=Math.PI*rr*g+Math.PI*rr*rr;return {...mk('con','AT',`Un con té ${rr} cm de radi i ${h} cm d'altura. Calcula'n l'àrea total.`,ans,[S(r`g=\sqrt{r^{2}+h^{2}}=\sqrt{${rr}^{2}+${h}^{2}}=${q1(g,1)}`,`Troba la generatriu $g$.`,g,1),r`A_T=\pi\cdot r\cdot g+\pi\cdot r^{2}=\pi\cdot ${rr}\cdot ${tn(g)}+\pi\cdot ${rr}^{2}=${bx(ans,2)}`],`Pitàgores: $g^2=r^2+h^2$.`),tag:'cos'}},
+()=>{const c=2*R(3,8),h=R(4,12),ap=Math.sqrt(h*h+sq(c/2)),ans=c*c+2*c*ap;return {...mk('piramide','AT',`Una piràmide regular de base quadrada té ${c} cm de costat i ${h} cm d'altura. Calcula'n l'àrea total.`,ans,[S(r`a_p=\sqrt{h^{2}+\left(\dfrac{c}{2}\right)^{2}}=\sqrt{${h}^{2}+${c/2}^{2}}=${q1(ap,1)}`,`Troba l'apotema $a_p$ de la piràmide.`,ap,1),S(r`A_L=\dfrac{P_b\cdot a_p}{2}=\dfrac{${4*c}\cdot ${tn(ap)}}{2}=${tn(2*c*ap)}\,\text{cm}^{2}`,`Calcula l'àrea lateral $A_L$.`,2*c*ap,2),r`A_T=A_L+A_b=${tn(2*c*ap)}+${c}^{2}=${bx(ans,2)}`],`L'altura, l'apotema i la meitat del costat formen un triangle rectangle.`),tag:'cos'}},
+()=>{const c=2*R(3,8),e=c+R(1,6),ap=Math.sqrt(e*e-sq(c/2)),ans=2*c*ap;return {...mk('piramide','AL',`Una piràmide regular de base quadrada té ${c} cm de costat de la base i arestes laterals de ${e} cm. Calcula'n l'àrea lateral.`,ans,[S(r`a_p=\sqrt{e^{2}-\left(\dfrac{c}{2}\right)^{2}}=\sqrt{${e}^{2}-${c/2}^{2}}=${q1(ap,1)}`,`Troba l'apotema $a_p$ de la piràmide.`,ap,1),r`A_L=\dfrac{P_b\cdot a_p}{2}=\dfrac{${4*c}\cdot ${tn(ap)}}{2}=${bx(ans,2)}`],`Cada cara lateral és un triangle isòsceles de costat igual $e$ i base $c$.`),tag:'cos'}},
+()=>{const c=R(4,10),e=c+R(1,6),h=Math.sqrt(e*e-c*c/2),ans=c*c*h/3;return {...mk('piramide','V',`Una piràmide regular de base quadrada té ${c} cm de costat de la base i arestes laterals de ${e} cm. Calcula'n el volum.`,ans,[S(r`h=\sqrt{e^{2}-\left(\dfrac{c\sqrt{2}}{2}\right)^{2}}=\sqrt{${e}^{2}-${tn(c*c/2)}}=${q1(h,1)}`,`Troba l'altura $h$.`,h,1),r`V=\dfrac{A_b\cdot h}{3}=\dfrac{${c}^{2}\cdot ${tn(h)}}{3}=${bx(ans,3)}`],`L'aresta, l'altura i la meitat de la diagonal de la base ($c\\sqrt2/2$) formen un triangle rectangle.`),tag:'cos'}},
+()=>{const Dd=2*R(2,8),h=R(4,14),rr=Dd/2,ans=Math.PI*rr*rr*h;return {...mk('cilindre','V',`Una llauna cilíndrica té ${Dd} cm de diàmetre i ${h} cm d'alçada. Calcula'n el volum.`,ans,[S(r`r=\dfrac{D}{2}=\dfrac{${Dd}}{2}=${q1(rr,1)}`,`Troba el radi $r$.`,rr,1),r`V=\pi\cdot r^{2}\cdot h=\pi\cdot ${rr}^{2}\cdot ${h}=${bx(ans,3)}`],`El radi és la meitat del diàmetre.`),tag:'cos'}},
+()=>{const a=R(2,9),V=a**3;return {...mk('cub','AT',`Un cub té un volum de ${V} cm³. Calcula'n l'àrea total.`,6*a*a,[S(r`a=\sqrt[3]{V}=\sqrt[3]{${V}}=${q1(a,1)}`,`Troba l'aresta $a$.`,a,1),r`A_T=6\cdot a^{2}=6\cdot ${a}^{2}=${bx(6*a*a,2)}`],`Primer troba l'aresta amb $V=a^3$.`),tag:'cos'}}
+];
+const L3=[
+()=>{const n=pick([5,6,8,10]),l=R(3,10),ap=AP(n,l),ans=n*l*ap/2,ang=180/n;return {...mk('poligon','A',`Un ${NP[n]} regular té ${l} cm de costat. Calcula'n l'àrea.`,ans,[S(r`${TG}\dfrac{180^\circ}{n}=\dfrac{l/2}{a_p}\;\Rightarrow\; a_p=\dfrac{${tn(l/2)}}{${TG}\,${tn(ang)}^\circ}=${q1(ap,1)}`,`Troba l'apotema $a_p$ amb trigonometria.`,ap,1),r`A=\dfrac{P\cdot a_p}{2}=\dfrac{${n}\cdot ${l}\cdot ${tn(ap)}}{2}=${bx(ans,2)}`],`L'apotema i la meitat del costat formen un triangle rectangle amb angle $180^\\circ/n$ al centre.`),tag:'pla'}},
+()=>{const n=pick([5,6,8,10]),Rr=R(4,12),ang=180/n,l=2*Rr*Math.sin(rad(ang)),ap=Rr*Math.cos(rad(ang)),ans=n*l*ap/2;return {...mk('poligon','A',`Un ${NP[n]} regular està inscrit en una circumferència de ${Rr} cm de radi. Calcula'n l'àrea.`,ans,[S(r`l=2\cdot ${Rr}\cdot\sin ${tn(ang)}^\circ=${q1(l,1)}`,`Troba el costat $l$.`,l,1),S(r`a_p=${Rr}\cdot\cos ${tn(ang)}^\circ=${q1(ap,1)}`,`Troba l'apotema $a_p$.`,ap,1),r`A=\dfrac{n\cdot l\cdot a_p}{2}=\dfrac{${n}\cdot ${tn(l)}\cdot ${tn(ap)}}{2}=${bx(ans,2)}`],`$\\sin(180^\\circ/n)=\\dfrac{l/2}{R}$ i $\\cos(180^\\circ/n)=\\dfrac{a_p}{R}$.`),tag:'pla'}},
+()=>{const b=R(6,16),c=R(4,12),a=pick([30,40,45,50,60,70]),h=c*Math.sin(rad(a)),ans=b*h/2;return {...mk('triangle','A',`Un triangle té dos costats de ${b} cm i ${c} cm que formen un angle de ${a}°. Calcula'n l'àrea.`,ans,[S(r`h=c\cdot\sin ${a}^\circ=${c}\cdot ${tn(Math.sin(rad(a)))}=${q1(h,1)}`,`Troba l'altura $h$ sobre el costat de ${b} cm.`,h,1),r`A=\dfrac{b\cdot h}{2}=\dfrac{${b}\cdot ${tn(h)}}{2}=${bx(ans,2)}`],`Dibuixa l'altura sobre un dels dos costats: $h=c\\cdot\\sin\\alpha$.`),tag:'pla'}},
+()=>{const b=R(6,16),c=R(4,10),a=pick([30,40,45,50,60,70,80]),h=c*Math.sin(rad(a)),ans=b*h;return {...mk('paral','A',`Un paral·lelogram té costats de ${b} cm i ${c} cm que formen un angle de ${a}°. Calcula'n l'àrea.`,ans,[S(r`h=c\cdot\sin ${a}^\circ=${c}\cdot ${tn(Math.sin(rad(a)))}=${q1(h,1)}`,`Troba l'altura $h$.`,h,1),r`A=b\cdot h=${b}\cdot ${tn(h)}=${bx(ans,2)}`],`$h=c\\cdot\\sin\\alpha$.`),tag:'pla'}},
+()=>{const l=R(4,14),h=l*Math.sin(rad(60)),ans=l*h/2;return {...mk('triangle','A',`Calcula l'àrea d'un triangle equilàter de ${l} cm de costat sense fer servir el teorema de Pitàgores.`,ans,[S(r`h=l\cdot\sin 60^\circ=${l}\cdot ${tn(Math.sin(rad(60)))}=${q1(h,1)}`,`Troba l'altura $h$.`,h,1),r`A=\dfrac{b\cdot h}{2}=\dfrac{${l}\cdot ${tn(h)}}{2}=${bx(ans,2)}`],`L'altura forma un triangle rectangle amb un angle de $60^\\circ$.`),tag:'pla'}},
+()=>{const l=R(4,12),a=pick([30,40,50,60,70]),h=l*Math.sin(rad(a)),ans=l*h;return {...mk('rombe','A',`Un rombe té ${l} cm de costat i un angle de ${a}°. Calcula'n l'àrea.`,ans,[S(r`h=l\cdot\sin ${a}^\circ=${l}\cdot ${tn(Math.sin(rad(a)))}=${q1(h,1)}`,`Troba l'altura $h$.`,h,1),r`A=b\cdot h=${l}\cdot ${tn(h)}=${bx(ans,2)}`],`Un rombe és un paral·lelogram de costats iguals.`),tag:'pla'}},
+()=>{const n=pick([5,6,8]),l=R(3,8),h=R(4,12),ap=AP(n,l),Ab=n*l*ap/2,ans=Ab*h;return {...mk('prisma','V',`Un prisma regular ${RP[n]} té ${l} cm d'aresta de la base i ${h} cm d'altura. Calcula'n el volum.`,ans,[S(r`a_p=\dfrac{l/2}{${TG}(180^\circ/${n})}=\dfrac{${tn(l/2)}}{${TG}\,${tn(180/n)}^\circ}=${q1(ap,1)}`,`Troba l'apotema $a_p$ de la base.`,ap,1),S(r`A_b=\dfrac{n\cdot l\cdot a_p}{2}=\dfrac{${n}\cdot ${l}\cdot ${tn(ap)}}{2}=${tn(Ab)}\,\text{cm}^{2}`,`Calcula l'àrea de la base $A_b$.`,Ab,2),r`V=A_b\cdot h=${tn(Ab)}\cdot ${h}=${bx(ans,3)}`],`$a_p=\\dfrac{l/2}{\\operatorname{tg}(180^\\circ/n)}$.`),tag:'cos'}},
+()=>{const n=pick([5,6,8]),l=R(3,8),h=R(4,12),ap=AP(n,l),Ab=n*l*ap/2,AL=n*l*h,ans=AL+2*Ab;return {...mk('prisma','AT',`Un prisma regular ${RP[n]} té ${l} cm d'aresta de la base i ${h} cm d'altura. Calcula'n l'àrea total.`,ans,[S(r`a_p=\dfrac{l/2}{${TG}(180^\circ/${n})}=${q1(ap,1)}`,`Troba l'apotema $a_p$ de la base.`,ap,1),S(r`A_b=\dfrac{n\cdot l\cdot a_p}{2}=${tn(Ab)}\,\text{cm}^{2}`,`Calcula l'àrea de la base $A_b$.`,Ab,2),r`A_L=P_b\cdot h=${n*l}\cdot ${h}=${AL}\,\text{cm}^{2}`,r`A_T=A_L+2\cdot A_b=${AL}+2\cdot ${tn(Ab)}=${bx(ans,2)}`],`$a_p=\\dfrac{l/2}{\\operatorname{tg}(180^\\circ/n)}$.`),tag:'cos'}},
+()=>{const n=pick([5,6,8]),l=R(3,8),h=R(5,14),ap=AP(n,l),Ab=n*l*ap/2,ans=Ab*h/3;return {...mk('piramide','V',`Una piràmide regular ${RP[n]} té ${l} cm d'aresta de la base i ${h} cm d'altura. Calcula'n el volum.`,ans,[S(r`a_p=\dfrac{l/2}{${TG}(180^\circ/${n})}=${q1(ap,1)}`,`Troba l'apotema $a_p$ de la base.`,ap,1),S(r`A_b=\dfrac{n\cdot l\cdot a_p}{2}=${tn(Ab)}\,\text{cm}^{2}`,`Calcula l'àrea de la base $A_b$.`,Ab,2),r`V=\dfrac{A_b\cdot h}{3}=\dfrac{${tn(Ab)}\cdot ${h}}{3}=${bx(ans,3)}`],`L'apotema de la base surt del triangle rectangle de catet $l/2$ i angle $180^\\circ/n$.`),tag:'cos'}},
+()=>{const g=R(8,18),b=pick([30,40,50,60,70]),rr=g*Math.cos(rad(b)),h=g*Math.sin(rad(b)),ans=Math.PI*rr*rr*h/3;return {...mk('con','V',`Un con té una generatriu de ${g} cm que forma un angle de ${b}° amb la base. Calcula'n el volum.`,ans,[S(r`r=g\cdot\cos ${b}^\circ=${g}\cdot ${tn(Math.cos(rad(b)))}=${q1(rr,1)}`,`Troba el radi $r$.`,rr,1),S(r`h=g\cdot\sin ${b}^\circ=${g}\cdot ${tn(Math.sin(rad(b)))}=${q1(h,1)}`,`Troba l'altura $h$.`,h,1),r`V=\dfrac{\pi\cdot r^{2}\cdot h}{3}=\dfrac{\pi\cdot ${tn(rr)}^{2}\cdot ${tn(h)}}{3}=${bx(ans,3)}`],`El radi i l'altura són els catets del triangle rectangle de hipotenusa $g$.`),tag:'cos'}},
+()=>{const c=2*R(3,8),f=pick([50,55,60,65]),h=(c/2)*Math.tan(rad(f)),ans=c*c*h/3;return {...mk('piramide','V',`Una piràmide regular de base quadrada té ${c} cm de costat de la base. Les cares laterals formen un angle de ${f}° amb la base. Calcula'n el volum.`,ans,[S(r`h=\dfrac{c}{2}\cdot ${TG}\,${f}^\circ=${tn(c/2)}\cdot ${tn(Math.tan(rad(f)))}=${q1(h,1)}`,`Troba l'altura $h$.`,h,1),r`V=\dfrac{A_b\cdot h}{3}=\dfrac{${c}^{2}\cdot ${tn(h)}}{3}=${bx(ans,3)}`],`$\\operatorname{tg}\\varphi=\\dfrac{h}{c/2}$.`),tag:'cos'}},
+()=>{const l=R(3,8),e=l+R(2,6),h=Math.sqrt(e*e-l*l),ap=l*Math.cos(rad(30)),Ab=6*l*ap/2,ans=Ab*h/3;return {...mk('piramide','V',`Una piràmide regular hexagonal té ${l} cm d'aresta de la base i ${e} cm d'aresta lateral. Calcula'n el volum.`,ans,[S(r`h=\sqrt{e^{2}-l^{2}}=\sqrt{${e}^{2}-${l}^{2}}=${q1(h,1)}`,`Troba l'altura $h$ (el radi de l'hexàgon val $l$).`,h,1),S(r`a_p=l\cdot\cos 30^\circ=${l}\cdot ${tn(Math.cos(rad(30)))}=${q1(ap,1)}`,`Troba l'apotema $a_p$ de la base.`,ap,1),S(r`A_b=\dfrac{6\cdot l\cdot a_p}{2}=\dfrac{6\cdot ${l}\cdot ${tn(ap)}}{2}=${tn(Ab)}\,\text{cm}^{2}`,`Calcula l'àrea de la base $A_b$.`,Ab,2),r`V=\dfrac{A_b\cdot h}{3}=\dfrac{${tn(Ab)}\cdot ${tn(h)}}{3}=${bx(ans,3)}`],`En un hexàgon regular el radi és igual al costat.`),tag:'cos'}}
+];
+const GENS=[];
+L1.forEach(f=>GENS.push({niv:1,tag:'pla',f}));L1C.forEach(f=>GENS.push({niv:1,tag:'cos',f}));
+L2.forEach(f=>GENS.push({niv:2,tag:null,f}));L3.forEach(f=>GENS.push({niv:3,tag:null,f}));
+function nextEx(niv,amb){let pool=GENS.filter(g=>(niv==0||g.niv===niv));
+ if(amb!=='tot')pool=pool.filter(g=>g.tag?g.tag===amb:true);
+ for(let i=0;i<14;i++){const g=pick(pool),o=g.f();o.tag=o.tag||g.tag;o.niv=g.niv;if(amb==='tot'||o.tag===amb)return o}
+ const g=pick(pool),o=g.f();o.tag=o.tag||g.tag;o.niv=g.niv;return o}
+const parseNum=s=>{s=String(s).trim().replace(/\s/g,'').replace(',','.');if(!/^-?\d*\.?\d+$/.test(s))return NaN;return parseFloat(s)};
+const close=(x,a)=>Math.abs(x-a)<=Math.max(0.02,Math.abs(a)*0.01);
+const near=(x,a)=>Math.abs(x-a)<=Math.max(0.05,Math.abs(a)*0.06);
+if(typeof module!=='undefined')module.exports={GENS,nextEx,FIG,UNIQ,ALLITEMS,close,SV,FB};
+</script>
+<script id="ui">
+/* ===== Interfície ===== */
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const K=(t,d)=>{try{if(window.katex)return katex.renderToString(t,{displayMode:!!d,throwOnError:false,strict:false})}catch(e){}return `<code>${esc(t)}</code>`};
+const tx=s=>s.replace(/\$([^$]+)\$/g,(_,m)=>K(m));
+const store={get(k,d){try{const x=localStorage.getItem('fg_'+k);return x==null?d:JSON.parse(x)}catch(e){return d}},set(k,x){try{localStorage.setItem('fg_'+k,JSON.stringify(x))}catch(e){}}};
+const GRP=g=>`<label>Figures <select id="${g}"><option value="tot">Planes i cossos</option><option value="pla">Planes</option><option value="cos">Cossos</option></select></label>`;
+const inGrp=(x,g)=>g==='tot'||x.fg.g===g;
+const unitSel=id=>`<select id="${id}" aria-label="Unitat"><option value="">unitat</option><option value="1">cm</option><option value="2">cm²</option><option value="3">cm³</option></select>`;
+const TABS=['formulari','emparella','practica','examen'];const inited={};
+function show(t){if(!TABS.includes(t))t='formulari';
+ $$('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));
+ $$('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+t));
+ if(!inited[t]){inited[t]=1;({formulari:initForm,emparella:initEmp,practica:initPrac,examen:initExam})[t]()}
+ if(location.hash!=='#'+t)history.replaceState(null,'','#'+t)}
+$$('nav button').forEach(b=>b.onclick=()=>show(b.dataset.t));
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+
+/* ---------- FORMULARI ---------- */
+function initForm(){const p=$('#p-formulari');
+ const legH=f=>`<div class="leg">${f.leg.map(([k,t,d])=>`<span class="sy" data-s="${k}" tabindex="0">${K(t)}<span>: ${tx(d)}</span></span>`).join('')}</div>`;
+ const itemsH=its=>its.map(it=>`<div class="it"><span class="itn">${it.n}</span><span class="itf">${K(it.f)}</span></div>`).join('');
+ const rows=g=>FIG.filter(f=>f.g===g).map(f=>f.id==='poligon'?`<div class="frow" id="poly-row"></div>`:f.id==='triangle'?`<div class="frow" id="tri-row"></div>`:`<div class="frow"><div class="fig">${svg(f.id)}</div><div><h3>${f.nom}</h3>${legH(f)}${itemsH(f.items.map(it=>({n:iname(f,it),f:it.f})).concat(f.extra||[]))}</div></div>`).join('');
+ const UN=[['Longitud',r`1\ \text{m}=100\ \text{cm}\quad 1\ \text{cm}=10\ \text{mm}\quad 1\ \text{km}=1000\ \text{m}`],['Superfície',r`1\ \text{m}^2=10\,000\ \text{cm}^2\quad 1\ \text{dm}^2=100\ \text{cm}^2\quad 1\ \text{ha}=10\,000\ \text{m}^2`],['Volum',r`1\ \text{m}^3=10^6\ \text{cm}^3\quad 1\ \text{dm}^3=1000\ \text{cm}^3`],['Capacitat',r`1\ \text{L}=1\ \text{dm}^3=1000\ \text{cm}^3\quad 1\ \text{m}^3=1000\ \text{L}`]];
+ const rel=[['Teorema de Pitàgores',r`c^{2}=a^{2}+b^{2}`],['Raons trigonomètriques',r`\sin\alpha=\dfrac{\text{oposat}}{\text{hipotenusa}}\quad\cos\alpha=\dfrac{\text{adjacent}}{\text{hipotenusa}}\quad\operatorname{tg}\alpha=\dfrac{\text{oposat}}{\text{adjacent}}`],['Relacions fonamentals',r`\sin^{2}\alpha+\cos^{2}\alpha=1\qquad\operatorname{tg}\alpha=\dfrac{\sin\alpha}{\cos\alpha}`],['Graus i radiants',r`180^\circ=\pi\ \text{rad}\qquad 360^\circ=2\pi\ \text{rad}`]];
+ p.innerHTML=`<p class="lead" style="margin-top:0">Totes les magnituds es donen en centímetres. Les àrees s'expressen en cm² i els volums en cm³.</p><div class="row" style="margin:0 0 8px"><button class="btn" id="f-print">Imprimeix el formulari (A4)</button></div>
+ <h2><span class="n">1</span>Figures planes</h2>${rows('pla')}
+ <h2><span class="n">2</span>Cossos geomètrics</h2>${rows('cos')}
+ <h2><span class="n">3</span>Relacions per trobar dades que falten</h2><ul class="rel">${rel.map(([a,f])=>{const st=/^(Raons|Relacions)/.test(a);return `<li><b>${tx(a)}</b><span class="k">${f.split(/\\q?quad/).map(z=>`<span style="display:${st?'block':'inline-block'};margin:${st?'0 0 14px':'0 1.2em 4px 0'}">${K(z)}</span>`).join('')}</span></li>`}).join('')}</ul>
+ <h2><span class="n">4</span>Unitats i conversions</h2><ul class="rel">${UN.map(([a,f])=>`<li><b>${tx(a)}</b><span class="k">${f.split(/\\q?quad/).map(z=>`<span style="display:inline-block;margin:0 1.2em 4px 0">${K(z)}</span>`).join('')}</span></li>`).join('')}</ul>
+ <p class="lead">${tx(String.raw`Si les longituds es multipliquen per $k$, les àrees es multipliquen per $k^2$ i els volums per $k^3$. Per això $1\ \text{m}^2=100^2\ \text{cm}^2$ i $1\ \text{m}^3=100^3\ \text{cm}^3$.`)}</p>`;
+ const pf=FB.poligon,t3=x=>String(Math.round(x*1000)/1000).replace('.','{,}');
+ function polyItems(n){const tg=Math.tan(Math.PI/n),ang=180/n,ai=Number.isInteger(ang),at=ai?`${ang}^\\circ`:`\\dfrac{180^\\circ}{${n}}`;
+  return [{n:'Perímetre del polígon regular',f:`P=${n}\\cdot l`},{n:'Àrea del polígon regular',f:r`A=\dfrac{P\cdot a_p}{2}`},
+   {n:'Angle central',f:`\\alpha=\\dfrac{360^\\circ}{${n}}=${t3(360/n)}^\\circ`}]}
+ function drawPoly(n){const row=$('#poly-row');
+  row.innerHTML=`<div class="fig">${svg('poligon',n)}</div><div><h3>Polígon regular</h3><div class="polyctl"><span>Nombre de costats</span><div class="nsel" role="group" aria-label="Nombre de costats">${[3,4,5,6,7,8,9,10,11,12].map(k=>`<button data-n="${k}" aria-pressed="${k===n}">${k}</button>`).join('')}</div><output>${POLYNAME[n]}</output></div>${legH(pf)}${itemsH(polyItems(n))}</div>`;
+  $$('[data-n]',row).forEach(b=>b.onclick=()=>drawPoly(+b.dataset.n))}
+ const TRI={
+  equi:{nom:'Equilàter',d:'Tres costats iguals i tres angles de $60^\\circ$.',leg:[["l",r`l`,"costat"],["h",r`h`,"altura"],["ang",r`\alpha,\beta,\gamma`,"angles interiors"],["P",r`P`,"perímetre"],["A",r`A`,"àrea"]],
+   it:[{n:'Perímetre del triangle equilàter',f:r`P=3\cdot l`},{n:'Àrea del triangle equilàter',f:r`A=\dfrac{l\cdot h}{2}`},{n:'Angles',f:r`\alpha=\beta=\gamma=60^\circ`}]},
+  iso:{nom:'Isòsceles',d:'Dos costats iguals ($c$) i dos angles iguals a la base. L\'altura talla la base pel mig.',leg:[["b",r`b`,"base"],["c",r`c`,"costat igual"],["h",r`h`,"altura sobre la base"],["ang",r`\alpha,\beta,\gamma`,"angles interiors"],["P",r`P`,"perímetre"],["A",r`A`,"àrea"]],
+   it:[{n:'Perímetre del triangle isòsceles',f:r`P=b+2\cdot c`},{n:'Àrea del triangle isòsceles',f:r`A=\dfrac{b\cdot h}{2}`},{n:'Angles de la base',f:r`\alpha=\beta`}]},
+  obtus:{nom:'Obtusangle',d:'Té un angle més gran de $90^\\circ$ ($\\alpha$).',leg:[["a",r`a`,"costat"],["b",r`b`,"base"],["c",r`c`,"costat oposat a l'angle obtús"],["ang",r`\alpha,\beta,\gamma`,"angles interiors"],["P",r`P`,"perímetre"],["A",r`A`,"àrea"]],
+   it:[{n:'Perímetre del triangle',f:r`P=a+b+c`},{n:'Àrea del triangle',f:r`A=\dfrac{b\cdot h}{2}`}]},
+  rect:{nom:'Rectangle',d:'Té un angle de $90^\\circ$. Els costats que el formen són els catets ($a$, $b$) i el costat oposat és la hipotenusa ($c$).',leg:[["a",r`a`,"catet (oposat a $\\alpha$)"],["b",r`b`,"catet (adjacent a $\\alpha$)"],["c",r`c`,"hipotenusa"],["ang",r`\alpha,\beta`,"angles aguts"],["P",r`P`,"perímetre"],["A",r`A`,"àrea"]],
+   it:[{n:'Perímetre del triangle rectangle',f:r`P=a+b+c`},{n:'Àrea (un catet és l\'altura)',f:r`A=\dfrac{a\cdot b}{2}`},{n:'Sinus de α',f:r`\sin\alpha=\dfrac{a}{c}`},{n:'Cosinus de α',f:r`\cos\alpha=\dfrac{b}{c}`},{n:'Tangent de α',f:r`\operatorname{tg}\alpha=\dfrac{a}{b}`},{n:'Angles aguts',f:r`\alpha+\beta=90^\circ`}]}};
+ const SUMA={n:'Suma dels angles interiors',f:r`\alpha+\beta+\gamma=180^\circ`};
+ function buildPrint(){let ps=$('#ps');if(!ps){ps=document.createElement('div');ps.id='ps';document.body.appendChild(ps)}
+  const its=a=>a.map(it=>`<div class="pit">${it.n}${K(it.f)}</div>`).join('');
+  const blk=(svgS,nom,a)=>`<div class="pf"><div>${svgS}</div><div><h4>${nom}</h4>${its(a)}</div></div>`;
+  const std=f=>blk(svg(f.id),f.nom,f.items.map(it=>({n:iname(f,it),f:it.f})).concat(f.extra||[]));
+  const tri=Object.keys(TRI).map(k=>blk(triFig(k),'Triangle '+TRI[k].nom.toLowerCase(),TRI[k].it.concat(k==='rect'?[{n:'Suma dels angles interiors',f:r`\alpha+\beta+90^\circ=180^\circ`}]:[SUMA]))).join('');
+  const pol=blk(svg('poligon',6),'Polígon regular de n costats',[{n:'Perímetre',f:r`P=n\cdot l`},{n:'Àrea',f:r`A=\dfrac{P\cdot a_p}{2}`},{n:'Angle central',f:r`\alpha=\dfrac{360^\circ}{n}`}]);
+  const pla=FIG.filter(f=>f.g==='pla'&&f.id!=='triangle'&&f.id!=='poligon').map(std).join('');
+  const cos=FIG.filter(f=>f.g==='cos').map(std).join('');
+  const rl=a=>a.map(([n,f])=>`<div class="pr"><b>${n}</b>${f.split(/\\q?quad/).map(z=>`<div style="margin-bottom:1mm">${K(z)}</div>`).join('')}</div>`).join('');
+  ps.innerHTML=`<div class="ph"><h1>Perímetres, àrees i volums</h1><span>Geometria · 4t d'ESO · mides en cm, cm² i cm³</span></div>
+   <h2>Figures planes</h2><div class="cols">${tri}${pla.replace(/(<div class="pf">)/,'$1')}${pol}</div>
+   <h2>Cossos geomètrics</h2><div class="cols">${cos}</div>
+   <h2>Relacions i unitats</h2><div class="cols">${rl(rel)}${rl(UN)}</div>`}
+ $('#f-print').onclick=()=>{buildPrint();document.body.classList.add('pr');try{window.print()}catch(e){}setTimeout(()=>document.body.classList.remove('pr'),500)};
+ window.addEventListener('beforeprint',()=>{const f=$('#p-formulari');if(f&&f.offsetParent!==null){buildPrint();document.body.classList.add('pr')}});
+ window.addEventListener('afterprint',()=>document.body.classList.remove('pr'));
+ function drawTri(t){const row=$('#tri-row'),T0=TRI[t];
+  row.innerHTML=`<div class="fig">${triFig(t)}</div><div><h3>Triangle ${T0.nom.toLowerCase()}</h3><div class="polyctl"><span class="seg" role="group" aria-label="Tipus de triangle">${Object.keys(TRI).map(k=>`<button data-tt="${k}" aria-pressed="${k===t}">${TRI[k].nom}</button>`).join('')}</span></div><p class="note" style="margin:0 0 6px">${tx(T0.d)}</p>${legH({leg:T0.leg})}${itemsH(T0.it.concat(t==='rect'?[{n:'Suma dels angles interiors',f:r`\alpha+\beta+90^\circ=180^\circ`}]:[SUMA]))}</div>`;
+  $$('[data-tt]',row).forEach(b=>b.onclick=()=>drawTri(b.dataset.tt))}
+ drawTri('equi');
+ drawPoly(6)}
+/* ressaltat de magnituds: passar el ratolí per sobre d'un símbol de la llegenda o d'una lletra del dibuix */
+(function(){const scopeOf=t=>t.closest('.frow')||t.closest('.fig')||document.body;
+ const refresh=(sc,hov)=>{const act=new Set(hov?[hov]:[]);sc.querySelectorAll('.sy.pin').forEach(e=>act.add(e.dataset.s));sc.querySelectorAll('[data-s]').forEach(e=>e.classList.toggle('hl',act.has(e.dataset.s)))};
+ const tgt=e=>e.target.closest&&e.target.closest('.sy,svg text[data-s]');
+ document.addEventListener('mouseover',e=>{const t=tgt(e);if(t)refresh(scopeOf(t),t.dataset.s)});
+ document.addEventListener('mouseout',e=>{const t=tgt(e);if(t)refresh(scopeOf(t),null)});
+ document.addEventListener('focusin',e=>{const t=tgt(e);if(t)refresh(scopeOf(t),t.dataset.s)});
+ document.addEventListener('focusout',e=>{const t=tgt(e);if(t)refresh(scopeOf(t),null)});
+ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('.sy');if(!t)return;const sc=scopeOf(t),was=t.classList.contains('pin');sc.querySelectorAll('.sy.pin').forEach(x=>x.classList.remove('pin'));if(!was)t.classList.add('pin');refresh(sc,t.dataset.s)});
+ document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('sy')){e.preventDefault();e.target.click()}})})();
+
+/* ---------- ASSOCIACIÓ ---------- */
+function initEmp(){const p=$('#p-emparella');
+ p.innerHTML=`<div class="ctl"><span class="seg"><button id="em-a" aria-pressed="true">Figura i fórmula</button><button id="em-b" aria-pressed="false">Magnitud i unitats</button><button id="em-c2" aria-pressed="false">Conversió d'unitats</button><button id="em-d" aria-pressed="false">Relacions fonamentals</button></span><span id="em-gw">${GRP('em-g')}</span></div><div id="em-c"></div>`;
+ let mode='a',S={};
+ function newPairs(){const g=$('#em-g').value,pool=shuffle(UNIQ.filter(x=>inGrp(x,g))),sel=[],used=new Set();
+  for(const x of pool){if(used.has(x.fg.id))continue;used.add(x.fg.id);sel.push(x);if(sel.length==5)break}
+  S={L:sel,Rr:shuffle(sel),sel:null,done:new Set(),err:0};drawA()}
+ function drawA(){const c=$('#em-c'),fin=S.done.size===S.L.length;
+  c.innerHTML=`<p class="lead">Selecciona una figura i després la fórmula que li correspon. Errors: ${S.err}.</p><div class="pairs"><div style="display:grid;gap:10px">${S.L.map(x=>`<button class="cell ${S.done.has(x.key)?'done':''} ${S.sel===x.key?'sel':''}" data-l="${x.key}"><span class="th">${svg(x.fg.id)}</span><span class="tt">${x.name}</span></button>`).join('')}</div><div style="display:grid;gap:10px">${S.Rr.map(x=>`<button class="cell ${S.done.has(x.key)?'done':''}" data-r="${x.key}"><span style="font-size:1.1em;overflow-x:auto;max-width:100%">${K(x.it.f)}</span></button>`).join('')}</div></div>${fin?`<div class="msg ok"><b>Ronda completada</b> amb ${S.err} errors.</div><div class="row"><button class="btn" id="em-n">Nova ronda</button></div>`:''}`;
+  $$('[data-l]',c).forEach(b=>b.onclick=()=>{if(S.done.has(b.dataset.l))return;S.sel=b.dataset.l;drawA()});
+  $$('[data-r]',c).forEach(b=>b.onclick=()=>{if(S.done.has(b.dataset.r)||!S.sel)return;
+   if(S.sel===b.dataset.r){S.done.add(S.sel);S.sel=null;drawA()}else{S.err++;b.classList.add('bad');const e=S.err;setTimeout(()=>{if(S.err===e)drawA()},450)}});
+  const n=$('#em-n');if(n)n.onclick=newPairs}
+ function newCls(){const g=$('#em-g').value;S={x:pick(UNIQ.filter(y=>inGrp(y,g))),m:null,u:null,done:false,ok:S.ok||0,tot:S.tot||0};drawB()}
+ function drawB(){const c=$('#em-c'),x=S.x,d=M[x.it.m].d;
+  const expl={1:'Només intervenen longituds que se sumen o es multipliquen per un nombre: el resultat és una longitud.',2:'Es multipliquen dues longituds: el resultat és una àrea.',3:'Es multipliquen tres longituds: el resultat és un volum.'}[d];
+  c.innerHTML=`<p class="note">Encerts: ${S.ok} de ${S.tot}</p><div class="box"><div class="stm"><div><p class="lead" style="margin:0">${x.fg.nom}</p><div style="font-size:1.5em;padding:8px 0;overflow-x:auto">${K(x.it.f)}</div><p style="margin:0">Quina magnitud expressa aquesta fórmula i en quines unitats?</p></div><div class="fig">${svg(x.fg.id)}</div></div></div>
+  <p class="note" style="margin:14px 0 6px">Magnitud</p>
+  <div class="opts" style="margin-top:0;grid-template-columns:repeat(3,1fr)">${[[1,'Longitud'],[2,'Àrea'],[3,'Volum']].map(([k,t])=>`<button class="cell ${S.done?(k===d?'ok':k===S.m?'bad':''):(S.m===k?'sel':'')}" data-m="${k}" ${S.done?'disabled':''}>${t}</button>`).join('')}</div>
+  <p class="note" style="margin:14px 0 6px">Unitats</p>
+  <div class="opts" style="margin-top:0;grid-template-columns:repeat(3,1fr)">${[[1,'cm'],[2,'cm²'],[3,'cm³']].map(([k,t])=>`<button class="cell ${S.done?(k===d?'ok':k===S.u?'bad':''):(S.u===k?'sel':'')}" data-u="${k}" ${S.done?'disabled':''}>${t}</button>`).join('')}</div>
+  ${S.done?'':`<div class="row" style="margin-top:12px"><button class="btn" id="em-chk" ${S.m&&S.u?'':'disabled'}>Comprova</button></div>`}
+  ${S.done?`<div class="msg ${S.m===d&&S.u===d?'ok':'bad'}"><b>${S.m===d&&S.u===d?'Correcte.':'Incorrecte.'}</b> ${S.m!==d?'La magnitud és '+['','longitud','àrea','volum'][d]+'. ':''}${S.u!==d?'Les unitats són '+['','cm','cm²','cm³'][d]+'. ':''}${x.name}: ${expl}</div><div class="row"><button class="btn" id="em-nx">Següent</button></div>`:''}`;
+  $$('[data-m]',c).forEach(b=>b.onclick=()=>{S.m=+b.dataset.m;drawB()});
+  $$('[data-u]',c).forEach(b=>b.onclick=()=>{S.u=+b.dataset.u;drawB()});
+  const ck=$('#em-chk');if(ck)ck.onclick=()=>{S.done=true;S.tot++;if(S.m===d&&S.u===d)S.ok++;drawB()};
+  const n=$('#em-nx');if(n)n.onclick=()=>newCls()}
+ const fmtN=n=>{const t=String(+Number(n).toPrecision(12)).split('.');t[0]=t[0].replace(/\B(?=(\d{3})+(?!\d))/g,'\u202f');return t.join(',')};
+ const CV=[[1,'m','cm',100,100],[1,'cm','mm',10,10],[1,'km','m',1000,1000],[1,'dm','cm',10,10],[1,'m','mm',1000,1000],
+  [2,'m²','cm²',1e4,100],[2,'dm²','cm²',100,10],[2,'cm²','mm²',100,10],[2,'m²','dm²',100,10],[2,'km²','m²',1e6,1000],[2,'ha','m²',1e4,0],
+  [3,'m³','cm³',1e6,100],[3,'dm³','cm³',1000,10],[3,'cm³','mm³',1000,10],[3,'m³','dm³',1000,10],[3,'L','cm³',1000,0],[3,'dm³','L',1,0],[3,'m³','L',1000,0]];
+ const NV=[2,3,5,0.5,1.5,2.5,4,7,12,0.25,8,20];
+ function newConv(){const c=pick(CV),fw=Math.random()<.65,x=pick(NV),[d,a,b,f,k]=c;
+  S={c,fw,x,ans:null,ok:S.ok||0,tot:S.tot||0,given:fw?x:+(x*f).toPrecision(12),res:fw?+(x*f).toPrecision(12):x};drawC()}
+ function convWhy(){const [d,a,b,f,k]=S.c,la=a.replace(/[²³]/,''),lb=b.replace(/[²³]/,'');
+  if(k)return `Com que 1 ${la} = ${k} ${lb}, ${d===1?'es multiplica per':d===2?'les àrees es multipliquen per '+k+'² =':'els volums es multipliquen per '+k+'³ ='} ${fmtN(f)} en passar de ${a} a ${b}.`;
+  return {'ha':'1 ha = 1 hm² = 10\u202f000 m².','L':'1 L = 1 dm³ = 1000 cm³.','dm³':'1 L = 1 dm³: el nombre no canvia.','m³':'1 m³ = 1000 dm³ = 1000 L.'}[a]+` Factor ${fmtN(f)} en passar de ${a} a ${b}.`}
+ function drawC(){const c=$('#em-c'),[d,a,b,f]=S.c,from=S.fw?a:b,to=S.fw?b:a;
+  c.innerHTML=`<p class="note">Encerts: ${S.ok} de ${S.tot}</p><div class="box"><p class="lead" style="margin:0 0 8px">Conversió d'unitats</p><p style="font-size:19px;margin:0">Expressa <b>${fmtN(S.given)} ${from}</b> en <b>${to}</b>.</p>
+  <div class="row" style="margin-top:12px"><input type="text" id="cv-in" inputmode="decimal" autocomplete="off" placeholder="resultat" ${S.ans!==null?'disabled':''} style="width:160px"> <b>${to}</b> <button class="btn" id="cv-ok" ${S.ans!==null?'disabled':''}>Comprova</button></div></div>
+  ${S.ans!==null?`<div class="msg ${S.good?'ok':'bad'}"><b>${S.good?'Correcte.':'Incorrecte.'}</b> ${fmtN(S.given)} ${from} = ${fmtN(S.res)} ${to}. ${convWhy()}</div><div class="row"><button class="btn" id="em-nx">Següent</button></div>`:''}`;
+  const ok=()=>{const v=parseNum($('#cv-in').value);if(isNaN(v))return;S.ans=v;S.good=Math.abs(v-S.res)<=Math.abs(S.res)*1e-6;S.tot++;if(S.good)S.ok++;drawC()};
+  const bt=$('#cv-ok');if(bt){bt.onclick=ok;$('#cv-in').onkeydown=e=>{if(e.key==='Enter')ok()};$('#cv-in').focus()}
+  const n=$('#em-nx');if(n)n.onclick=()=>newConv()}
+ const TR=[[3,4,5],[5,12,13],[8,15,17],[7,24,25],[20,21,29]];
+ const frT=(n,m)=>`\\dfrac{${n}}{${m}}`;
+ function newRel(){const [p,q,h]=pick(TR),sw=Math.random()<.5,o=sw?q:p,ad=sw?p:q,t=pick([1,2,3]);
+  const sin=[o,h],cos=[ad,h],tg=[o,ad];let given,ask,res,steps;
+  if(t===1){given=`\\sin\\alpha=${frT(...sin)}`;ask='\\cos\\alpha';res=cos;
+   steps=[`\\cos^{2}\\alpha=1-\\sin^{2}\\alpha=1-\\left(${frT(...sin)}\\right)^{2}=\\dfrac{${h*h-o*o}}{${h*h}}`,`\\cos\\alpha=\\sqrt{\\dfrac{${ad*ad}}{${h*h}}}=${frT(...cos)}`]}
+  else if(t===2){given=`\\cos\\alpha=${frT(...cos)}`;ask='\\sin\\alpha';res=sin;
+   steps=[`\\sin^{2}\\alpha=1-\\cos^{2}\\alpha=1-\\left(${frT(...cos)}\\right)^{2}=\\dfrac{${h*h-ad*ad}}{${h*h}}`,`\\sin\\alpha=\\sqrt{\\dfrac{${o*o}}{${h*h}}}=${frT(...sin)}`]}
+  else{given=`\\sin\\alpha=${frT(...sin)}\\quad\\cos\\alpha=${frT(...cos)}`;ask='\\operatorname{tg}\\alpha';res=tg;
+   steps=[`\\operatorname{tg}\\alpha=\\dfrac{\\sin\\alpha}{\\cos\\alpha}=\\dfrac{${o}/${h}}{${ad}/${h}}=${frT(...tg)}`]}
+  S={given,ask,val:res[0]/res[1],txt:`${res[0]}/${res[1]}`,steps,ans:null,ok:S.ok||0,tot:S.tot||0};drawD()}
+ function parseFr(s){s=String(s).trim().replace(/\s/g,'');if(s.includes('/')){const [a,b]=s.split('/');const x=parseNum(a),y=parseNum(b);return y?x/y:NaN}return parseNum(s)}
+ function drawD(){const c=$('#em-c');
+  c.innerHTML=`<p class="note">Encerts: ${S.ok} de ${S.tot}</p><div class="box"><p class="lead" style="margin:0 0 6px">Relacions fonamentals</p><div style="font-size:1.4em;padding:6px 0;overflow-x:auto">${K(S.given)}</div><p style="margin:0">${tx("L'angle $\\alpha$ és agut. Calcula $"+S.ask+"$ (en fracció, per exemple 3/5, o en decimal).")}</p>
+  <div class="row" style="margin-top:12px"><input type="text" id="rl-in" autocomplete="off" placeholder="resultat" ${S.ans!==null?'disabled':''} style="width:160px"> <button class="btn" id="rl-ok" ${S.ans!==null?'disabled':''}>Comprova</button></div></div>
+  ${S.ans!==null?`<div class="msg ${S.good?'ok':'bad'}"><b>${S.good?'Correcte.':'Incorrecte.'}</b> Resposta: ${K(S.ask+'='+S.txt.replace(/(\d+)\/(\d+)/,'\\dfrac{$1}{$2}'))}<div style="margin-top:6px">${S.steps.map(t=>`<div style="overflow-x:auto">${K(t)}</div>`).join('')}</div></div><div class="row"><button class="btn" id="em-nx">Següent</button></div>`:''}`;
+  const ok=()=>{const v=parseFr($('#rl-in').value);if(isNaN(v))return;S.ans=v;S.good=close(v,S.val);S.tot++;if(S.good)S.ok++;drawD()};
+  const bt=$('#rl-ok');if(bt){bt.onclick=ok;$('#rl-in').onkeydown=e=>{if(e.key==='Enter')ok()};$('#rl-in').focus()}
+  const n=$('#em-nx');if(n)n.onclick=()=>newRel()}
+ const go=()=>({a:newPairs,b:newCls,c:newConv,d:newRel}[mode])();
+ const IDS={a:'em-a',b:'em-b',c:'em-c2',d:'em-d'};
+ const sw=m=>{mode=m;for(const k in IDS)$('#'+IDS[k]).setAttribute('aria-pressed',k===m);$('#em-gw').style.display=(m==='a'||m==='b')?'':'none';S={};go()};
+ $('#em-a').onclick=()=>sw('a');$('#em-b').onclick=()=>sw('b');$('#em-c2').onclick=()=>sw('c');$('#em-d').onclick=()=>sw('d');$('#em-g').onchange=()=>{S={};go()};go()}
+
+/* ---------- PRÀCTICA ---------- */
+const stmt=o=>`<div class="stm"><p>${esc(o.q)}</p><div class="fig">${svg(o.fid,o.n)}</div></div>`;
+const solBlock=o=>`<div class="sol"><h4>Solució</h4>${o.steps.map(s=>`<div class="stp">${K(s.s,true)}</div>`).join('')}</div>`;
+const cmp=(txt,val,u)=>{const x=parseNum(txt);return isNaN(x)?{e:'nan'}:close(x,val)?{ok:1}:{e:near(x,val)?'near':'no'}};
+function checkAns(inp,sel,part){const x=parseNum(inp),u=sel;
+ if(isNaN(x))return{ok:false,msg:'Escriu un nombre (pots fer servir la coma decimal).'};
+ if(!close(x,part.val))return{ok:false,msg:near(x,part.val)?'El valor s\'hi acosta. Revisa els arrodoniments.':'El valor no és correcte. Revisa el càlcul o demana una pista.'};
+ if(u!==String(part.u))return{ok:false,msg:u===''?'Falta triar la unitat.':'El valor és correcte, però la unitat no.'};
+ return{ok:true}}
+function initPrac(){const p=$('#p-practica');
+ p.innerHTML=`<div class="ctl"><label>Nivell <select id="pr-n"><option value="0">Tots</option><option value="1">1 · Fórmula directa</option><option value="2">2 · Amb Pitàgores</option><option value="3">3 · Amb trigonometria</option></select></label>${GRP('pr-g')}<span class="seg"><button id="pr-m1" aria-pressed="true">Per apartats</button><button id="pr-m2" aria-pressed="false">Només el resultat</button></span></div><p class="note" id="pr-st"></p><article class="ex" id="pr-card"></article>`;
+ const ST=store.get('prac',{a:0,b:0});let o,mode='ap',pi,hint,helped,state,fb,vals;
+ const stl=()=>{$('#pr-st').textContent=`Problemes resolts sense ajuda: ${ST.a} · amb ajuda: ${ST.b}`;store.set('prac',ST)};
+ const parts=()=>{const all=o.steps.map((s,i)=>({...s,i}));return mode==='ap'?all.filter(s=>s.val!==undefined):[all[all.length-1]]};
+ function nx(){o=nextEx(+$('#pr-n').value,$('#pr-g').value);pi=0;hint=0;helped=false;state='open';fb='';vals=[];draw()}
+ function hintText(){const P=parts(),cur=P[pi],last=pi===P.length-1&&cur.final;const out=[];
+  if(hint>=1)out.push(`<b>Pista 1.</b> ${last?(mode==='ap'||!o.rel?o.h1:o.h1+' '+tx(o.rel)):tx(o.rel||'Dibuixa el triangle rectangle que apareix i identifica catets i hipotenusa.')}`);
+  if(hint>=2)out.push(`<b>Pista 2.</b> ${last?K(o.h2)+(o.rel&&mode!=='ap'?'<br>'+tx(o.rel):''):K(cur.s.split('=').slice(0,2).join('='))}`);
+  if(hint>=3)out.push(`<b>Pista 3.</b> ${K(mode==='ap'||!o.steps.some(s=>s.val!==undefined&&!s.final)?cur.s:o.steps.find(s=>s.val!==undefined).s)}`);
+  return out.length?`<div class="msg hint">${out.join('<br>')}</div>`:''}
+ function draw(){const c=$('#pr-card'),P=parts();const L=i=>mode==='ap'&&P.length>1?String.fromCharCode(97+i)+')':'';
+  let h=`<div class="exh"><span>Problema · Nivell ${o.niv}</span><span>${o.tag==='pla'?'Figura plana':'Cos geomètric'}</span></div>${stmt(o)}`;
+  const done=P.slice(0,state==='open'?pi:P.length);
+  h+=done.map((s,i)=>`<div class="part dn"><span class="pl">${L(i)}</span><span class="pq">${tx(s.q)}</span><span class="v">${state==='shown'&&vals[i]===undefined?'':K((vals[i]!==undefined?vals[i]:'')+'\\,'+U[s.u])}</span></div>`).join('');
+  if(state==='open'){const s=P[pi];
+   h+=`<div class="part"><span class="pl">${L(pi)}</span><span class="pq">${tx(mode==='ap'?s.q:'Calcula el resultat final.')}</span><input id="pr-i" type="text" inputmode="decimal" autocomplete="off" aria-label="Resposta" placeholder="resposta">${unitSel('pr-u')}<button class="btn" id="pr-ok">Comprova</button></div><p class="note" style="margin:4px 0 0">Arrodoneix a 2 decimals. S'admet un marge de l'1 %.</p>`+hintText()+(fb?`<div class="msg bad"><b>Incorrecte.</b> ${fb}</div>`:'')
+   +`<div class="row"><button class="btn sec" id="pr-h" ${hint>=3?'disabled':''}>Pista (${hint}/3)</button><button class="btn sec" id="pr-s">Mostra la solució</button></div>`}
+  else{h+=`<div class="msg ${state==='done'?'ok':'bad'}"><b>${state==='done'?'Resolt'+(helped?' amb ajuda':' sense ajuda')+'.':'Solució mostrada.'}</b> Resultat final: ${K(t2(o.ans)+'\\,'+U[o.u])}</div>`+solBlock(o)+`<div class="row"><button class="btn" id="pr-nx">Nou problema</button></div>`}
+  c.innerHTML=h;
+  const inp=$('#pr-i');if(inp){inp.onkeydown=e=>{if(e.key==='Enter')chk()};}
+  const b=id=>$(id);if(b('#pr-ok'))b('#pr-ok').onclick=chk;
+  if(b('#pr-h'))b('#pr-h').onclick=()=>{hint++;helped=true;fb='';draw();$('#pr-i')&&$('#pr-i').focus()};
+  if(b('#pr-s'))b('#pr-s').onclick=()=>{state='shown';draw()};
+  if(b('#pr-nx'))b('#pr-nx').onclick=nx}
+ function chk(){const P=parts(),s=P[pi],r=checkAns($('#pr-i').value,$('#pr-u').value,s);
+  if(!r.ok){fb=r.msg;draw();$('#pr-i')&&$('#pr-i').focus();return}
+  vals[pi]=t2(s.val);pi++;hint=0;fb='';
+  if(pi>=P.length){state='done';if(helped)ST.b++;else ST.a++;stl()}
+  draw();$('#pr-i')&&$('#pr-i').focus()}
+ $('#pr-n').onchange=nx;$('#pr-g').onchange=nx;
+ const sw=m=>{mode=m;$('#pr-m1').setAttribute('aria-pressed',m==='ap');$('#pr-m2').setAttribute('aria-pressed',m==='re');nx()};
+ $('#pr-m1').onclick=()=>sw('ap');$('#pr-m2').onclick=()=>sw('re');stl();nx()}
+
+/* ---------- EXAMEN ---------- */
+function initExam(){const p=$('#p-examen');p.innerHTML=`<div id="ex-c"></div>`;
+ let Q,tm,left,fin;const fmt=s=>Math.floor(s/3600)?Math.floor(s/3600)+':'+String(Math.floor(s/60)%60).padStart(2,'0')+':'+String(s%60).padStart(2,'0'):Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+ function home(){clearInterval(tm);$('#ex-c').innerHTML=`<div class="box"><p style="margin-top:0"><b>Examen de problemes.</b> Barreja problemes de fórmula directa (3/8), amb Pitàgores (3/8) i amb trigonometria (2/8). No hi ha pistes. Cal indicar el valor i la unitat. En acabar, veuràs la nota i la solució de cada problema.</p><div class="ctl"><label>Nombre de problemes <select id="ex-k">${[4,6,8,10,12,16].map(k=>`<option value="${k}" ${k===8?'selected':''}>${k}</option>`).join('')}</select></label><label>Temps <select id="ex-t"><option value="0">Sense límit</option>${[5,10,15,20,25,30,40,45,60,90].map(m=>`<option value="${m*60}">${m} minuts</option>`).join('')}<option value="c">Personalitzat…</option></select></label><label id="ex-cw" hidden>Minuts <input id="ex-cm" type="number" min="1" max="240" value="20" style="width:80px"></label></div><button class="btn" id="ex-go">Comença</button></div>`;
+  $('#ex-t').onchange=()=>{$('#ex-cw').hidden=$('#ex-t').value!=='c'};$('#ex-go').onclick=start}
+ function start(){const N=+$('#ex-k').value,n1=Math.round(N*3/8),n3=Math.round(N*2/8),n2=N-n1-n3;const sel=(n,k)=>Array.from({length:k},()=>nextEx(n,'tot'));Q=[...sel(1,n1),...sel(2,n2),...sel(3,n3)];
+  const tv=$('#ex-t').value;left=tv==='c'?Math.max(1,Math.min(240,Math.round(+$('#ex-cm').value||20)))*60:+tv;fin=false;draw();
+  if(left)tm=setInterval(()=>{left--;const e=$('#ex-tm');if(e)e.textContent=fmt(left);if(left<=0)submit()},1000)}
+ function draw(){$('#ex-c').innerHTML=`<div class="row" style="justify-content:space-between;margin:0 0 14px"><span class="note">Examen · ${Q.length} problemes</span>${left?`<span class="timer" id="ex-tm">${fmt(left)}</span>`:''}</div>`+Q.map((o,i)=>`<article class="ex" id="eq${i}"><div class="exh"><span>Problema ${i+1}</span><span>Nivell ${o.niv}</span></div>${stmt(o)}<div class="part"><span class="pq">Resultat final</span><input type="text" inputmode="decimal" autocomplete="off" id="ei${i}" aria-label="Resposta del problema ${i+1}" placeholder="resposta">${unitSel('eu'+i)}</div></article>`).join('')+`<button class="btn" id="ex-fi">Entrega l'examen</button>`;$('#ex-fi').onclick=submit}
+ function submit(){if(fin)return;fin=true;clearInterval(tm);let ok=0;
+  Q.forEach((o,i)=>{const inp=$('#ei'+i),u=$('#eu'+i).value,L=o.steps[o.steps.length-1];const r=inp.value.trim()===''?{ok:false,msg:'Sense resposta.'}:checkAns(inp.value,u,L);if(r.ok)ok++;
+   inp.disabled=true;$('#eu'+i).disabled=true;$('#eq'+i).insertAdjacentHTML('beforeend',`<div class="msg ${r.ok?'ok':'bad'}"><b>${r.ok?'Correcte.':'Incorrecte.'}</b> ${r.ok?'':esc(r.msg)+' '}Resultat: ${K(t2(o.ans)+'\\,'+U[o.u])}</div>`+solBlock(o))});
+  const note=ok/Q.length*10;$('#ex-fi').outerHTML=`<div class="box"><p class="grade">Nota: ${note.toFixed(1).replace('.',',')} / 10</p><p style="margin:0 0 10px">${ok} de ${Q.length} problemes correctes.</p><button class="btn" id="ex-re">Nou examen</button></div>`;$('#ex-re').onclick=home;scrollTo({top:0,behavior:'smooth'})}
+ home()}
+show(location.hash.slice(1)||'formulari');
+</script>
+</body>
+</html>
