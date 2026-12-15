@@ -11,10 +11,10 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <style>
 :root{/* disseny: pàgina de llibre de text, una columna de 960px, filets fins, un sol color d'èmfasi */
---bg:#fff;--ink:#17181a;--mut:#5c6068;--line:#cfd3d9;--rule:#1d3557;--box:#f3f4f6;--ok:#176b3a;--bad:#a61b1b;--hl:#fff6dd;--hi:#d9480f;--hp:#1c7ed6;--hv:#7048e8;--ha:#2f9e44;
+--bg:#fff;--ink:#17181a;--mut:#5c6068;--line:#cfd3d9;--rule:#1d3557;--box:#f3f4f6;--ok:#176b3a;--bad:#a61b1b;--hl:#fff6dd;--hi:#d9480f;--rowh:#f7f8fa;--hp:#1c7ed6;--hv:#7048e8;--ha:#2f9e44;
 --fs:'Source Serif 4','Times New Roman',Georgia,serif;--fu:'Source Sans 3','Segoe UI',system-ui,sans-serif;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171c;--ink:#e8e9ec;--mut:#a0a5ae;--line:#323842;--rule:#8fb0e0;--box:#1c2129;--ok:#6fd19a;--bad:#ff9a9a;--hl:#2b2713;--hi:#ff9f5a;--hp:#74c0fc;--hv:#b197fc;--ha:#69db7c;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#14171c;--ink:#e8e9ec;--mut:#a0a5ae;--line:#323842;--rule:#8fb0e0;--box:#1c2129;--ok:#6fd19a;--bad:#ff9a9a;--hl:#2b2713;--hi:#ff9f5a;--hp:#74c0fc;--hv:#b197fc;--ha:#69db7c;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171c;--ink:#e8e9ec;--mut:#a0a5ae;--line:#323842;--rule:#8fb0e0;--box:#1c2129;--ok:#6fd19a;--bad:#ff9a9a;--hl:#2b2713;--hi:#ff9f5a;--rowh:#191d24;--fig:#1f2631;--hp:#74c0fc;--hv:#b197fc;--ha:#69db7c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14171c;--ink:#e8e9ec;--mut:#a0a5ae;--line:#323842;--rule:#8fb0e0;--box:#1c2129;--ok:#6fd19a;--bad:#ff9a9a;--hl:#2b2713;--hi:#ff9f5a;--rowh:#191d24;--fig:#1f2631;--hp:#74c0fc;--hv:#b197fc;--ha:#69db7c;color-scheme:dark}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -43,6 +43,9 @@ h2 .n{color:var(--rule);margin-right:10px}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn{color:#0e1620}}
 :root[data-theme="dark"] .btn{color:#0e1620}
 .btn.sec{background:transparent;color:var(--rule)}
+:root[data-theme="dark"] .btn.sec{color:var(--rule)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn.sec{color:var(--rule)}}
+.btn.sec:disabled{opacity:.45;cursor:default}
 .btn:disabled{opacity:.4;cursor:default}
 .ctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:0 0 16px;font:400 14px var(--fu);color:var(--mut)}
 .ctl label{display:flex;gap:8px;align-items:center}
@@ -56,7 +59,7 @@ select,input[type=text]{font:400 16px var(--fu);padding:8px 10px;border:1px soli
 .box{border:1px solid var(--line);border-left:4px solid var(--rule);padding:16px 18px;background:var(--bg)}
 .fig svg{width:100%;height:auto;display:block}
 svg .ln{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
-svg .fl{fill:var(--box);stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round}
+svg .fl{fill:var(--fig,var(--box));stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round}
 svg .ds{fill:none;stroke:var(--ink);stroke-width:1.1;stroke-dasharray:4 3;opacity:.75}
 svg .dm{fill:none;stroke:var(--rule);stroke-width:1.2;stroke-dasharray:5 3}
 svg .dl{fill:none;stroke:var(--rule);stroke-width:1.2}
@@ -86,7 +89,16 @@ svg text.hl{fill:var(--hi);font-weight:600}
 .msg.bad{border-color:var(--bad)}.msg.bad b{color:var(--bad)}
 .msg.hint{border-color:#b7791f;background:var(--hl)}
 
-#ps{display:none}
+ #ps{display:none}
+.fnav{position:sticky;top:var(--nh,46px);z-index:4;background:var(--bg);display:flex;gap:4px 18px;padding:8px 0;border-bottom:1px solid var(--line);margin:0 0 10px;overflow-x:auto;scrollbar-width:none}
+.fnav::-webkit-scrollbar{display:none}
+.fnav a{flex:0 0 auto;font:600 13px var(--fu);color:var(--mut);text-decoration:none;padding:4px 0;border-bottom:2px solid transparent}
+.fnav a:hover{color:var(--ink)}
+.fnav a.on{color:var(--ink);border-bottom-color:var(--rule)}
+h2[id^=sec-]{scroll-margin-top:calc(var(--nh,46px) + 52px)}
+@media (hover:hover){.frow{transition:background .25s,box-shadow .25s}.frow:hover{background:var(--rowh);box-shadow:-16px 0 0 var(--rowh),16px 0 0 var(--rowh)}}
+.plink{font:500 13px var(--fu);color:var(--mut);background:none;border:0;padding:4px 0;cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}
+.plink:hover,.plink:focus-visible{color:var(--ink)}
 @media print{
  @page{size:A4;margin:11mm}
  html:root:root:root{--bg:#fff;--ink:#000;--mut:#444;--line:#bbb;--rule:#1d3557;--box:#fff;--hl:#fff}
@@ -142,11 +154,13 @@ svg text.hl{fill:var(--hi);font-weight:600}
 .cell .tt{font-weight:600}
 @keyframes sh{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:14px}
-.ex{border:1px solid var(--line);padding:20px 22px;margin-bottom:16px}
+.ex{border:1px solid var(--line);padding:24px 26px;margin-bottom:20px}
+@media (max-width:620px){.ex{padding:18px 16px}}
 .exh{display:flex;justify-content:space-between;gap:10px;font:600 12px var(--fu);letter-spacing:.08em;text-transform:uppercase;color:var(--rule);margin-bottom:10px}
-.stm{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:10px 24px;align-items:center}
-@media (max-width:620px){.stm{grid-template-columns:1fr}.stm .fig{max-width:320px;margin:0 auto;order:-1}}
-.stm p{margin:0;font-size:19px}
+.stm{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px 28px;align-items:center}
+@media (max-width:620px){.stm{grid-template-columns:1fr}.stm .fig{max-width:320px;margin:0 auto 4px;order:-1}}
+.stm p{margin:0;font-size:19px;line-height:1.55}
+.ex .row{margin-top:20px}.ex .msg{margin-top:18px}.exh{margin-bottom:14px}
 .part{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:10px 0;border-top:1px dotted var(--line);margin-top:6px}
 .part .pl{font-weight:700;min-width:22px}
 .part .pq{flex:1 1 220px}
@@ -453,11 +467,11 @@ function initForm(){const p=$('#p-formulari');
  const rows=g=>FIG.filter(f=>f.g===g).map(f=>f.id==='poligon'?`<div class="frow" id="poly-row"></div>`:f.id==='triangle'?`<div class="frow" id="tri-row"></div>`:`<div class="frow"><div class="fig">${svg(f.id)}</div><div><h3>${f.nom}</h3>${legH(f)}${itemsH(f.items.map(it=>({n:iname(f,it),f:it.f})).concat(f.extra||[]))}</div></div>`).join('');
  const UN=[['Longitud',r`1\ \text{m}=100\ \text{cm}\quad 1\ \text{cm}=10\ \text{mm}\quad 1\ \text{km}=1000\ \text{m}`],['Superfície',r`1\ \text{m}^2=10\,000\ \text{cm}^2\quad 1\ \text{dm}^2=100\ \text{cm}^2\quad 1\ \text{ha}=10\,000\ \text{m}^2`],['Volum',r`1\ \text{m}^3=10^6\ \text{cm}^3\quad 1\ \text{dm}^3=1000\ \text{cm}^3`],['Capacitat',r`1\ \text{L}=1\ \text{dm}^3=1000\ \text{cm}^3\quad 1\ \text{m}^3=1000\ \text{L}`]];
  const rel=[['Teorema de Pitàgores',r`c^{2}=a^{2}+b^{2}`],['Raons trigonomètriques',r`\sin\alpha=\dfrac{\text{oposat}}{\text{hipotenusa}}\quad\cos\alpha=\dfrac{\text{adjacent}}{\text{hipotenusa}}\quad\operatorname{tg}\alpha=\dfrac{\text{oposat}}{\text{adjacent}}`],['Relacions fonamentals',r`\sin^{2}\alpha+\cos^{2}\alpha=1\qquad\operatorname{tg}\alpha=\dfrac{\sin\alpha}{\cos\alpha}`],['Graus i radiants',r`180^\circ=\pi\ \text{rad}\qquad 360^\circ=2\pi\ \text{rad}`]];
- p.innerHTML=`<p class="lead" style="margin-top:0">Totes les magnituds es donen en centímetres. Les àrees s'expressen en cm² i els volums en cm³.</p><div class="row" style="margin:0 0 8px"><button class="btn" id="f-print">Imprimeix el formulari (A4)</button></div>
- <h2><span class="n">1</span>Figures planes</h2>${rows('pla')}
- <h2><span class="n">2</span>Cossos geomètrics</h2>${rows('cos')}
- <h2><span class="n">3</span>Relacions per trobar dades que falten</h2><ul class="rel">${rel.map(([a,f])=>{const st=/^(Raons|Relacions)/.test(a);return `<li><b>${tx(a)}</b><span class="k">${f.split(/\\q?quad/).map(z=>`<span style="display:${st?'block':'inline-block'};margin:${st?'0 0 14px':'0 1.2em 4px 0'}">${K(z)}</span>`).join('')}</span></li>`}).join('')}</ul>
- <h2><span class="n">4</span>Unitats i conversions</h2><ul class="rel">${UN.map(([a,f])=>`<li><b>${tx(a)}</b><span class="k">${f.split(/\\q?quad/).map(z=>`<span style="display:inline-block;margin:0 1.2em 4px 0">${K(z)}</span>`).join('')}</span></li>`).join('')}</ul>
+ p.innerHTML=`<div style="text-align:left;margin:0 0 6px"><button class="plink" id="f-print" type="button" title="Full A4 per imprimir">⎙ Imprimeix el formulari</button></div><div class="fnav" id="fnav" role="navigation" aria-label="Seccions del formulari"><a href="#sec-pla" data-sec="sec-pla">Figures planes</a><a href="#sec-cos" data-sec="sec-cos">Cossos</a><a href="#sec-rel" data-sec="sec-rel">Relacions</a><a href="#sec-uni" data-sec="sec-uni">Unitats</a></div><p class="lead" style="margin-top:0">Totes les magnituds es donen en centímetres. Les àrees s'expressen en cm² i els volums en cm³.</p>
+ <h2 id="sec-pla"><span class="n">1</span>Figures planes</h2>${rows('pla')}
+ <h2 id="sec-cos"><span class="n">2</span>Cossos geomètrics</h2>${rows('cos')}
+ <h2 id="sec-rel"><span class="n">3</span>Relacions per trobar dades que falten</h2><ul class="rel">${rel.map(([a,f])=>{const st=/^(Raons|Relacions)/.test(a);return `<li><b>${tx(a)}</b><span class="k">${f.split(/\\q?quad/).map(z=>`<span style="display:${st?'block':'inline-block'};margin:${st?'0 0 14px':'0 1.2em 4px 0'}">${K(z)}</span>`).join('')}</span></li>`}).join('')}</ul>
+ <h2 id="sec-uni"><span class="n">4</span>Unitats i conversions</h2><ul class="rel">${UN.map(([a,f])=>`<li><b>${tx(a)}</b><span class="k">${f.split(/\\q?quad/).map(z=>`<span style="display:inline-block;margin:0 1.2em 4px 0">${K(z)}</span>`).join('')}</span></li>`).join('')}</ul>
  <p class="lead">${tx(String.raw`Si les longituds es multipliquen per $k$, les àrees es multipliquen per $k^2$ i els volums per $k^3$. Per això $1\ \text{m}^2=100^2\ \text{cm}^2$ i $1\ \text{m}^3=100^3\ \text{cm}^3$.`)}</p>`;
  const pf=FB.poligon,t3=x=>String(Math.round(x*1000)/1000).replace('.','{,}');
  function polyItems(n){const tg=Math.tan(Math.PI/n),ang=180/n,ai=Number.isInteger(ang),at=ai?`${ang}^\\circ`:`\\dfrac{180^\\circ}{${n}}`;
@@ -489,6 +503,11 @@ function initForm(){const p=$('#p-formulari');
    <h2>Figures planes</h2><div class="cols">${tri}${pla.replace(/(<div class="pf">)/,'$1')}${pol}</div>
    <h2>Cossos geomètrics</h2><div class="cols">${cos}</div>
    <h2>Relacions i unitats</h2><div class="cols">${rl(rel)}${rl(UN)}</div>`}
+ {const fn=$('#fnav'),ids=['sec-pla','sec-cos','sec-rel','sec-uni'],nv=document.querySelector('nav');
+  const setH=()=>document.documentElement.style.setProperty('--nh',(nv?nv.offsetHeight:46)+'px');setH();window.addEventListener('resize',setH);
+  fn.addEventListener('click',e=>{const a=e.target.closest('a[data-sec]');if(!a)return;e.preventDefault();const t=document.getElementById(a.dataset.sec);t&&t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})});
+  const spy=()=>{if(!fn.offsetParent)return;const lim=(nv?nv.offsetHeight:46)+fn.offsetHeight+30;let cur=ids[0];ids.forEach(i=>{const el=document.getElementById(i);if(el&&el.getBoundingClientRect().top<=lim)cur=i});fn.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.dataset.sec===cur))};
+  window.addEventListener('scroll',spy,{passive:true});spy()}
  $('#f-print').onclick=()=>{buildPrint();document.body.classList.add('pr');try{window.print()}catch(e){}setTimeout(()=>document.body.classList.remove('pr'),500)};
  window.addEventListener('beforeprint',()=>{const f=$('#p-formulari');if(f&&f.offsetParent!==null){buildPrint();document.body.classList.add('pr')}});
  window.addEventListener('afterprint',()=>document.body.classList.remove('pr'));
