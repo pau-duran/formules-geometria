@@ -27,7 +27,9 @@ body{background:var(--bg);color:var(--ink);font:18px/1.55 var(--fs);-webkit-text
 .wrap{max-width:960px;margin:0 auto;padding:0 20px 56px}
 header{padding:22px 0 6px;border-bottom:2px solid var(--rule)}
 .kickrow{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 6px}
-.kickrow .kick{margin:0}
+.kickrow .sub{font:400 17px/1.5 var(--fs);color:var(--mut);margin:0 0 16px;max-width:64ch}
+.tabinfo{font:400 15px/1.5 var(--fs);color:var(--mut);margin:16px 0 0;max-width:68ch}
+.kick{margin:0}
 .tools{display:flex;gap:6px}
 .tb{width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);background:var(--bg);color:var(--mut);border-radius:2px;cursor:pointer;padding:0}
 .tb:hover,.tb:focus-visible{color:var(--ink);border-color:var(--mut)}
@@ -189,6 +191,7 @@ h2[id^=sec-]{scroll-margin-top:calc(var(--nh,46px) + 52px)}
 <header>
 <div class="kickrow"><p class="kick">Geometria · Tema 2 · 4t d'ESO</p><div class="tools"><button class="tb" id="f-print" type="button" title="Imprimeix el formulari (A4)" aria-label="Imprimeix el formulari"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3h10v6"/><rect x="4" y="9" width="16" height="8" rx="1.5"/><path d="M7 14h10v7H7z"/></svg></button><button class="tb" id="th-tg" type="button" title="Mode fosc" aria-label="Canvia entre mode clar i fosc"></button></div></div>
 <h1>Perímetres, àrees i volums</h1>
+<p class="sub">Eina d'estudi per aprendre i repassar les fórmules de les figures planes i dels cossos geomètrics, i per saber-les aplicar amb Pitàgores i trigonometria.</p>
 </header>
 <nav role="tablist" aria-label="Seccions">
 <button role="tab" data-t="formulari">Formulari</button>
@@ -197,6 +200,7 @@ h2[id^=sec-]{scroll-margin-top:calc(var(--nh,46px) + 52px)}
 <button role="tab" data-t="practica">Problemes</button>
 <button role="tab" data-t="examen">Examen</button>
 </nav>
+<p class="tabinfo" id="tabinfo"></p>
 <section class="pane" id="p-formulari"></section>
 <section class="pane" id="p-emparella"></section>
 <section class="pane" id="p-calcul"></section>
@@ -463,7 +467,12 @@ const GRP=g=>`<label>Figures <select id="${g}"><option value="tot">Planes i coss
 const inGrp=(x,g)=>g==='tot'||x.fg.g===g;
 const unitSel=id=>`<select id="${id}" aria-label="Unitat"><option value="">unitat</option><option value="1">cm</option><option value="2">cm²</option><option value="3">cm³</option></select>`;
 const TABS=['formulari','emparella','calcul','practica','examen'];const inited={};
-function show(t){if(!TABS.includes(t))t='formulari';
+const TI={formulari:"Totes les fórmules amb el seu dibuix. Passa el ratolí per sobre d'una lletra de la llegenda (o toca-la) per veure quin element de la figura representa.",
+ emparella:"Entrena la memòria: relaciona cada figura amb la seva fórmula i digues de quina magnitud i en quines unitats és. Amb el mode difícil s'amaguen les lletres P, A, V…",
+ calcul:"Exercicis curts d'un sol pas: canvis d'unitats de longitud, àrea i volum, i relacions entre sinus, cosinus i tangent.",
+ practica:"Problemes aleatoris de tres nivells, amb pistes i solució pas a pas. Repeteix-los fins que et surtin sense ajuda.",
+ examen:"Simula un examen: tria el contingut, el nombre de problemes i el temps, i obtén la nota sobre 10."};
+function show(t){if(!TABS.includes(t))t='formulari';$('#tabinfo').textContent=TI[t];
  $$('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));
  $$('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+t));
  if(!inited[t]){inited[t]=1;({formulari:initForm,emparella:()=>initEmp('p-emparella',['a','b']),calcul:()=>initEmp('p-calcul',['c','d']),practica:initPrac,examen:initExam})[t]()}
@@ -555,7 +564,7 @@ function initEmp(pid,modes){const p=document.getElementById(pid);const $=(q,r)=>
   for(const x of pool){if(used.has(x.fg.id))continue;used.add(x.fg.id);sel.push(x);if(sel.length==5)break}
   S={L:sel,Rr:shuffle(sel),sel:null,done:new Set(),err:0};drawA()}
  function drawA(){const c=$('#em-c'),fin=S.done.size===S.L.length;
-  c.innerHTML=`<p class="lead">Selecciona una figura i després la fórmula que li correspon.${hard?' Mode difícil: la lletra de la magnitud (P, A, V…) està amagada.':''} Errors: ${S.err}.</p><div class="pairs"><div style="display:grid;gap:10px">${S.L.map(x=>`<button class="cell ${S.done.has(x.key)?'done':''} ${S.sel===x.key?'sel':''}" data-l="${x.key}"><span class="th">${svg(x.fg.id)}</span><span class="tt">${x.name}</span></button>`).join('')}</div><div style="display:grid;gap:10px">${S.Rr.map(x=>`<button class="cell ${S.done.has(x.key)?'done':''}" data-r="${x.key}"><span style="font-size:1.1em;overflow-x:auto;max-width:100%">${K(hid(x.it.f))}</span></button>`).join('')}</div></div>${fin?`<div class="msg ok"><b>Ronda completada</b> amb ${S.err} errors.</div><div class="row"><button class="btn" id="em-n">Nova ronda</button></div>`:''}`;
+  c.innerHTML=`<div class="pairs"><div style="display:grid;gap:10px">${S.L.map(x=>`<button class="cell ${S.done.has(x.key)?'done':''} ${S.sel===x.key?'sel':''}" data-l="${x.key}"><span class="th">${svg(x.fg.id)}</span><span class="tt">${x.name}</span></button>`).join('')}</div><div style="display:grid;gap:10px">${S.Rr.map(x=>`<button class="cell ${S.done.has(x.key)?'done':''}" data-r="${x.key}"><span style="font-size:1.1em;overflow-x:auto;max-width:100%">${K(hid(x.it.f))}</span></button>`).join('')}</div></div>${fin?`<div class="msg ok"><b>Ronda completada.</b></div><div class="row"><button class="btn" id="em-n">Nova ronda</button></div>`:''}`;
   $$('[data-l]',c).forEach(b=>b.onclick=()=>{if(S.done.has(b.dataset.l))return;S.sel=b.dataset.l;drawA()});
   $$('[data-r]',c).forEach(b=>b.onclick=()=>{if(S.done.has(b.dataset.r)||!S.sel)return;
    if(S.sel===b.dataset.r){S.done.add(S.sel);S.sel=null;drawA()}else{S.err++;b.classList.add('bad');const e=S.err;setTimeout(()=>{if(S.err===e)drawA()},450)}});
@@ -563,7 +572,7 @@ function initEmp(pid,modes){const p=document.getElementById(pid);const $=(q,r)=>
  function newCls(){const g=$('#em-g').value;S={x:pick(UNIQ.filter(y=>inGrp(y,g))),m:null,u:null,done:false,ok:S.ok||0,tot:S.tot||0};drawB()}
  function drawB(){const c=$('#em-c'),x=S.x,d=M[x.it.m].d;
   const expl={1:'Només intervenen longituds que se sumen o es multipliquen per un nombre: el resultat és una longitud.',2:'Es multipliquen dues longituds: el resultat és una àrea.',3:'Es multipliquen tres longituds: el resultat és un volum.'}[d];
-  c.innerHTML=`<p class="note">Encerts: ${S.ok} de ${S.tot}</p><div class="box"><div class="stm"><div><p class="lead" style="margin:0">${x.fg.nom}</p><div style="font-size:1.5em;padding:8px 0;overflow-x:auto">${K(S.done?x.it.f:hid(x.it.f))}</div><p style="margin:0">Quina magnitud expressa aquesta fórmula i en quines unitats?</p></div><div class="fig">${svg(x.fg.id)}</div></div></div>
+  c.innerHTML=`<div class="box"><div class="stm"><div><p class="lead" style="margin:0">${x.fg.nom}</p><div style="font-size:1.5em;padding:8px 0;overflow-x:auto">${K(S.done?x.it.f:hid(x.it.f))}</div><p style="margin:0">Quina magnitud expressa aquesta fórmula i en quines unitats?</p></div><div class="fig">${svg(x.fg.id)}</div></div></div>
   <p class="note" style="margin:14px 0 6px">Magnitud</p>
   <div class="opts" style="margin-top:0;grid-template-columns:repeat(3,1fr)">${[[1,'Longitud'],[2,'Àrea'],[3,'Volum']].map(([k,t])=>`<button class="cell ${S.done?(k===d?'ok':k===S.m?'bad':''):(S.m===k?'sel':'')}" data-m="${k}" ${S.done?'disabled':''}>${t}</button>`).join('')}</div>
   <p class="note" style="margin:14px 0 6px">Unitats</p>
@@ -585,7 +594,7 @@ function initEmp(pid,modes){const p=document.getElementById(pid);const $=(q,r)=>
   if(k)return `Com que 1 ${la} = ${k} ${lb}, ${d===1?'es multiplica per':d===2?'les àrees es multipliquen per '+k+'² =':'els volums es multipliquen per '+k+'³ ='} ${fmtN(f)} en passar de ${a} a ${b}.`;
   return {'ha':'1 ha = 1 hm² = 10\u202f000 m².','L':'1 L = 1 dm³ = 1000 cm³.','dm³':'1 L = 1 dm³: el nombre no canvia.','m³':'1 m³ = 1000 dm³ = 1000 L.'}[a]+` Factor ${fmtN(f)} en passar de ${a} a ${b}.`}
  function drawC(){const c=$('#em-c'),[d,a,b,f]=S.c,from=S.fw?a:b,to=S.fw?b:a;
-  c.innerHTML=`<p class="note">Encerts: ${S.ok} de ${S.tot}</p><div class="box"><p class="lead" style="margin:0 0 8px">Conversió d'unitats</p><p style="font-size:19px;margin:0">Expressa <b>${fmtN(S.given)} ${from}</b> en <b>${to}</b>.</p>
+  c.innerHTML=`<div class="box"><p class="lead" style="margin:0 0 8px">Conversió d'unitats</p><p style="font-size:19px;margin:0">Expressa <b>${fmtN(S.given)} ${from}</b> en <b>${to}</b>.</p>
   <div class="row" style="margin-top:12px"><input type="text" id="cv-in" inputmode="decimal" autocomplete="off" placeholder="resultat" ${S.ans!==null?'disabled':''} style="width:160px"> <b>${to}</b> <button class="btn" id="cv-ok" ${S.ans!==null?'disabled':''}>Comprova</button></div></div>
   ${S.ans!==null?`<div class="msg ${S.good?'ok':'bad'}"><b>${S.good?'Correcte.':'Incorrecte.'}</b> ${fmtN(S.given)} ${from} = ${fmtN(S.res)} ${to}. ${convWhy()}</div><div class="row"><button class="btn" id="em-nx">Següent</button></div>`:''}`;
   const ok=()=>{const v=parseNum($('#cv-in').value);if(isNaN(v))return;S.ans=v;S.good=Math.abs(v-S.res)<=Math.abs(S.res)*1e-6;S.tot++;if(S.good)S.ok++;drawC()};
@@ -604,7 +613,7 @@ function initEmp(pid,modes){const p=document.getElementById(pid);const $=(q,r)=>
   S={given,ask,val:res[0]/res[1],txt:`${res[0]}/${res[1]}`,steps,ans:null,ok:S.ok||0,tot:S.tot||0};drawD()}
  function parseFr(s){s=String(s).trim().replace(/\s/g,'');if(s.includes('/')){const [a,b]=s.split('/');const x=parseNum(a),y=parseNum(b);return y?x/y:NaN}return parseNum(s)}
  function drawD(){const c=$('#em-c');
-  c.innerHTML=`<p class="note">Encerts: ${S.ok} de ${S.tot}</p><div class="box"><p class="lead" style="margin:0 0 6px">Relacions fonamentals</p><div style="font-size:1.4em;padding:6px 0;overflow-x:auto">${K(S.given)}</div><p style="margin:0">${tx("L'angle $\\alpha$ és agut. Calcula $"+S.ask+"$ (en fracció, per exemple 3/5, o en decimal).")}</p>
+  c.innerHTML=`<div class="box"><p class="lead" style="margin:0 0 6px">Relacions fonamentals</p><div style="font-size:1.4em;padding:6px 0;overflow-x:auto">${K(S.given)}</div><p style="margin:0">${tx("L'angle $\\alpha$ és agut. Calcula $"+S.ask+"$ (en fracció, per exemple 3/5, o en decimal).")}</p>
   <div class="row" style="margin-top:12px"><input type="text" id="rl-in" autocomplete="off" placeholder="resultat" ${S.ans!==null?'disabled':''} style="width:160px"> <button class="btn" id="rl-ok" ${S.ans!==null?'disabled':''}>Comprova</button></div></div>
   ${S.ans!==null?`<div class="msg ${S.good?'ok':'bad'}"><b>${S.good?'Correcte.':'Incorrecte.'}</b> Resposta: ${K(S.ask+'='+S.txt.replace(/(\d+)\/(\d+)/,'\\dfrac{$1}{$2}'))}<div style="margin-top:6px">${S.steps.map(t=>`<div style="overflow-x:auto">${K(t)}</div>`).join('')}</div></div><div class="row"><button class="btn" id="em-nx">Següent</button></div>`:''}`;
   const ok=()=>{const v=parseFr($('#rl-in').value);if(isNaN(v))return;S.ans=v;S.good=close(v,S.val);S.tot++;if(S.good)S.ok++;drawD()};
@@ -625,9 +634,9 @@ function checkAns(inp,sel,part){const x=parseNum(inp),u=sel;
  if(u!==String(part.u))return{ok:false,msg:u===''?'Falta triar la unitat.':'El valor és correcte, però la unitat no.'};
  return{ok:true}}
 function initPrac(){const p=$('#p-practica');
- p.innerHTML=`<div class="ctl"><label>Nivell <select id="pr-n"><option value="0">Tots</option><option value="1">1 · Fórmula directa</option><option value="2">2 · Amb Pitàgores</option><option value="3">3 · Amb trigonometria</option></select></label>${GRP('pr-g')}<span class="seg"><button id="pr-m1" aria-pressed="true">Per apartats</button><button id="pr-m2" aria-pressed="false">Només el resultat</button></span></div><p class="note" id="pr-st"></p><article class="ex" id="pr-card"></article>`;
+ p.innerHTML=`<div class="ctl"><label>Nivell <select id="pr-n"><option value="0">Tots</option><option value="1">1 · Fórmula directa</option><option value="2">2 · Amb Pitàgores</option><option value="3">3 · Amb trigonometria</option></select></label>${GRP('pr-g')}<span class="seg"><button id="pr-m1" aria-pressed="true">Per apartats</button><button id="pr-m2" aria-pressed="false">Només el resultat</button></span></div><article class="ex" id="pr-card"></article>`;
  const ST=store.get('prac',{a:0,b:0});let o,mode='ap',pi,hint,helped,state,fb,vals;
- const stl=()=>{$('#pr-st').textContent=`Problemes resolts sense ajuda: ${ST.a} · amb ajuda: ${ST.b}`;store.set('prac',ST)};
+ const stl=()=>{store.set('prac',ST)};
  const parts=()=>{const all=o.steps.map((s,i)=>({...s,i}));return mode==='ap'?all.filter(s=>s.val!==undefined):[all[all.length-1]]};
  function nx(){o=nextEx(+$('#pr-n').value,$('#pr-g').value);pi=0;hint=0;helped=false;state='open';fb='';vals=[];draw()}
  function hintText(){const P=parts(),cur=P[pi],last=pi===P.length-1&&cur.final;const out=[];
@@ -664,8 +673,8 @@ function initExam(){const p=$('#p-examen');p.innerHTML=`<div id="ex-c"></div>`;
  const PRE={bal:['Equilibrat (fórmules, Pitàgores i trigonometria)',null],f:['Només fórmules directes',[1,0,0]],p:['Només amb Pitàgores',[0,1,0]],t:['Només amb trigonometria',[0,0,1]],fp:['Fórmules i Pitàgores (sense trigonometria)',[1,1,0]],c:['Personalitzat…',null]};
  const mix=(pre,N)=>{if(pre==='bal'){const n1=Math.round(N*3/8),n3=Math.round(N*2/8);return[n1,N-n1-n3,n3]}const w=PRE[pre][1],t=w[0]+w[1]+w[2],r=w.map(x=>Math.floor(N*x/t));r[w.findIndex(x=>x)]+=N-r[0]-r[1]-r[2];return r};
  let opt={nom:''};
- function home(){clearInterval(tm);$('#ex-c').innerHTML=`<div class="box"><p style="margin-top:0"><b>Examen de problemes.</b> No hi ha pistes. Cal indicar el valor i la unitat de cada resposta. En acabar, veuràs la nota.</p>
-  <div class="ctl"><label style="flex:1 1 220px">Nom (opcional) <input id="ex-n" type="text" maxlength="40" value="${esc(opt.nom)}" style="flex:1;min-width:0"></label></div>
+ function home(){clearInterval(tm);$('#ex-c').innerHTML=`<div class="box"><p style="margin-top:0"><b>Examen de problemes.</b> Els problemes són sense context: només dades i figura. No hi ha pistes. Cal indicar el valor i la unitat de cada resposta. En acabar, veuràs la nota.</p>
+  
   <div class="ctl"><label>Figures <select id="ex-f"><option value="tot">Totes</option><option value="pla">Només planes</option><option value="cos">Només cossos</option></select></label>
   <label>Contingut <select id="ex-m">${Object.entries(PRE).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('')}</select></label></div>
   <div class="ctl" id="ex-cust" hidden><label>Fórmules directes <input id="ex-c1" type="number" min="0" max="16" value="3" style="width:64px"></label><label>Amb Pitàgores <input id="ex-c2" type="number" min="0" max="16" value="3" style="width:64px"></label><label>Amb trigonometria <input id="ex-c3" type="number" min="0" max="16" value="2" style="width:64px"></label></div>
@@ -676,7 +685,7 @@ function initExam(){const p=$('#p-examen');p.innerHTML=`<div id="ex-c"></div>`;
   const tl=()=>{const v=$('#ex-t').value;return v==='0'?'sense límit de temps':(v==='c'?Math.max(1,Math.round(+$('#ex-cm').value||20)):+v/60)+' minuts'};
   const sum=()=>{const c=$('#ex-m').value==='c';$('#ex-cust').hidden=!c;$('#ex-kw').hidden=c;$('#ex-cw').hidden=$('#ex-t').value!=='c';const n=total();$('#ex-sum').textContent=`${n} problem${n===1?'a':'es'} · ${tl()} · ${{tot:'totes les figures',pla:'figures planes',cos:'cossos'}[$('#ex-f').value]} · nota sobre 10`;$('#ex-go').disabled=n<1};
   $$('#ex-c select,#ex-c input').forEach(e=>{e.oninput=sum;e.onchange=sum});sum();$('#ex-go').onclick=start}
- function start(){opt.nom=$('#ex-n').value.trim();const amb=$('#ex-f').value,pre=$('#ex-m').value;opt.sol=$('#ex-s').checked;
+ function start(){const amb=$('#ex-f').value,pre=$('#ex-m').value;opt.sol=$('#ex-s').checked;
   const cnt=pre==='c'?[1,2,3].map(i=>Math.max(0,Math.min(16,Math.round(+$('#ex-c'+i).value||0)))):mix(pre,+$('#ex-k').value);
   const sel=(n,k)=>Array.from({length:k},()=>nextEx(n,amb));Q=[...sel(1,cnt[0]),...sel(2,cnt[1]),...sel(3,cnt[2])];
   if($('#ex-r').checked)Q.sort(()=>Math.random()-.5);
@@ -686,7 +695,7 @@ function initExam(){const p=$('#p-examen');p.innerHTML=`<div id="ex-c"></div>`;
  function submit(){if(fin)return;fin=true;clearInterval(tm);let ok=0;
   Q.forEach((o,i)=>{const inp=$('#ei'+i),u=$('#eu'+i).value,L=o.steps[o.steps.length-1];const r=inp.value.trim()===''?{ok:false,msg:'Sense resposta.'}:checkAns(inp.value,u,L);if(r.ok)ok++;
    inp.disabled=true;$('#eu'+i).disabled=true;$('#eq'+i).insertAdjacentHTML('beforeend',`<div class="msg ${r.ok?'ok':'bad'}"><b>${r.ok?'Correcte.':'Incorrecte.'}</b> ${r.ok?'':esc(r.msg)+' '}${opt.sol?'Resultat: '+K(t2(o.ans)+'\\,'+U[o.u]):''}</div>`+(opt.sol?solBlock(o):''))});
-  const note=ok/Q.length*10;$('#ex-fi').outerHTML=`<div class="box">${opt.nom?`<p class="note" style="margin:0 0 4px">${esc(opt.nom)}</p>`:''}<p class="grade">Nota: ${note.toFixed(1).replace('.',',')} / 10</p><p style="margin:0 0 10px">${ok} de ${Q.length} problemes correctes.</p><button class="btn" id="ex-re">Nou examen</button></div>`;$('#ex-re').onclick=home;scrollTo({top:0,behavior:'smooth'})}
+  const note=ok/Q.length*10;$('#ex-fi').outerHTML=`<div class="box"><p class="grade">Nota: ${note.toFixed(1).replace('.',',')} / 10</p><button class="btn" id="ex-re">Nou examen</button></div>`;$('#ex-re').onclick=home;scrollTo({top:0,behavior:'smooth'})}
  home()}
 show(location.hash.slice(1)||'formulari');
 </script>
