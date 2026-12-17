@@ -11,10 +11,10 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <style>
 :root{/* disseny: pàgina de llibre de text, una columna de 960px, filets fins, un sol color d'èmfasi */
---bg:#fff;--ink:#17181a;--mut:#5c6068;--line:#cfd3d9;--rule:#1d3557;--box:#f3f4f6;--ok:#176b3a;--bad:#a61b1b;--hl:#fff6dd;--hi:#d9480f;--rowh:#f7f8fa;--hp:#1c7ed6;--hv:#7048e8;--ha:#2f9e44;
+--bg:#fff;--ink:#17181a;--mut:#5c6068;--line:#cfd3d9;--rule:#1d3557;--box:#f3f4f6;--ok:#176b3a;--bad:#a61b1b;--hl:#fff6dd;--hi:#d9480f;--rowh:#f7f8fa;--hp:#1c7ed6;--hv:#7048e8;--ha:#2f9e44;--fig:#fff;--panel:#f3f6fb;--tp:#eaf3fd;--ta:#e9f6ec;--tv:#f0ecfd;
 --fs:'Source Serif 4','Times New Roman',Georgia,serif;--fu:'Source Sans 3','Segoe UI',system-ui,sans-serif;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171c;--ink:#e8e9ec;--mut:#a0a5ae;--line:#323842;--rule:#8fb0e0;--box:#1c2129;--ok:#6fd19a;--bad:#ff9a9a;--hl:#2b2713;--hi:#ff9f5a;--rowh:#191d24;--fig:#1f2631;--hp:#74c0fc;--hv:#b197fc;--ha:#69db7c;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#14171c;--ink:#e8e9ec;--mut:#a0a5ae;--line:#323842;--rule:#8fb0e0;--box:#1c2129;--ok:#6fd19a;--bad:#ff9a9a;--hl:#2b2713;--hi:#ff9f5a;--rowh:#191d24;--fig:#1f2631;--hp:#74c0fc;--hv:#b197fc;--ha:#69db7c;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171c;--ink:#e8e9ec;--mut:#a0a5ae;--line:#323842;--rule:#8fb0e0;--box:#1c2129;--ok:#6fd19a;--bad:#ff9a9a;--hl:#2b2713;--hi:#ff9f5a;--rowh:#191d24;--fig:#1f2631;--hp:#74c0fc;--hv:#b197fc;--ha:#69db7c;--panel:#181d26;--tp:#17263a;--ta:#16291e;--tv:#221e38;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14171c;--ink:#e8e9ec;--mut:#a0a5ae;--line:#323842;--rule:#8fb0e0;--box:#1c2129;--ok:#6fd19a;--bad:#ff9a9a;--hl:#2b2713;--hi:#ff9f5a;--rowh:#191d24;--fig:#1f2631;--hp:#74c0fc;--hv:#b197fc;--ha:#69db7c;--panel:#181d26;--tp:#17263a;--ta:#16291e;--tv:#221e38;color-scheme:dark}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -25,7 +25,8 @@
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:18px/1.55 var(--fs);-webkit-text-size-adjust:100%}
 .wrap{max-width:960px;margin:0 auto;padding:0 20px 56px}
-header{padding:22px 0 6px;border-bottom:2px solid var(--rule)}
+header{padding:22px 0 6px;border-bottom:0;position:relative}
+header::after{content:'';display:block;height:4px;margin-top:10px;border-radius:2px;background:linear-gradient(90deg,var(--hp) 0 33.3%,var(--ha) 33.3% 66.6%,var(--hv) 66.6%)}
 .kickrow{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 6px}
 .kickrow .sub{font:400 17px/1.5 var(--fs);color:var(--mut);margin:0 0 16px;max-width:64ch}
 .tabinfo{font:400 15px/1.5 var(--fs);color:var(--mut);margin:16px 0 0;max-width:68ch}
@@ -133,6 +134,7 @@ h2[id^=sec-]{scroll-margin-top:calc(var(--nh,46px) + 52px)}
 <style>
 .frow{display:grid;grid-template-columns:300px minmax(0,1fr);gap:8px 28px;padding:22px 0;border-bottom:1px solid var(--line);align-items:center}
 @media (max-width:620px){.frow{grid-template-columns:1fr}.frow .fig{max-width:320px;margin:0 auto}}
+.frow .fig{background:var(--panel);border-radius:8px;padding:6px}
 .frow h3{font:700 22px var(--fs);margin:0 0 2px}
 .frow .leg{display:flex;flex-wrap:wrap;gap:4px 16px;font:400 15px var(--fu);color:var(--mut);margin:0 0 10px}
 .sy{cursor:pointer;padding:1px 5px;border-radius:2px;border-bottom:1px dotted var(--mut)}
@@ -150,6 +152,17 @@ h2[id^=sec-]{scroll-margin-top:calc(var(--nh,46px) + 52px)}
 .frow .it:first-of-type{border-top:0}
 .frow .itn{font:600 13px var(--fu);color:var(--mut);min-width:150px;text-transform:none}
 .frow .itf{font-size:1.3em;overflow-x:auto;max-width:100%}
+.frow .it.kp,.frow .it.ka,.frow .it.kv{border-left:4px solid var(--kc);padding-left:12px;margin-left:-16px;border-radius:2px;background:linear-gradient(90deg,var(--kt),transparent 70%)}
+.frow .it.kp{--kc:var(--hp);--kt:var(--tp)}.frow .it.ka{--kc:var(--ha);--kt:var(--ta)}.frow .it.kv{--kc:var(--hv);--kt:var(--tv)}
+.frow .it.kp .itn,.frow .it.ka .itn,.frow .it.kv .itn{color:var(--kc)}
+.frow .it.kp+.it,.frow .it.ka+.it,.frow .it.kv+.it{border-top-color:transparent}
+.sy[data-s=P],.sy[data-s=Pb]{border-bottom:2px solid var(--hp)}.sy[data-s=A],.sy[data-s=Ab],.sy[data-s=AT]{border-bottom:2px solid var(--ha)}.sy[data-s=V]{border-bottom:2px solid var(--hv)}
+.mag{display:grid;gap:10px;margin:6px 0 22px}
+.mag>div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 18px;padding:12px 16px;border-left:4px solid var(--kc);border-radius:2px;background:linear-gradient(90deg,var(--kt),transparent 80%)}
+.mag .mk{font:700 15px var(--fu);color:var(--kc)}.mag .mk small{display:block;font:600 13px var(--fu);color:var(--mut)}
+.mag p{margin:0;font:400 16px/1.5 var(--fs)}.mag .me{font-size:1.15em;margin-top:2px}
+@media (max-width:620px){.mag>div{grid-template-columns:1fr}}
+.mag .l{--kc:var(--rule);--kt:var(--box)}.mag .pp{--kc:var(--hp);--kt:var(--tp)}.mag .aa{--kc:var(--ha);--kt:var(--ta)}.mag .vv{--kc:var(--hv);--kt:var(--tv)}
 .rel{margin:0;padding:0;list-style:none}
 .rel li{padding:12px 0;border-bottom:1px dotted var(--line);display:flex;gap:8px 20px;flex-wrap:wrap;align-items:baseline}
 .rel li b{font:600 14px var(--fu);min-width:210px;color:var(--mut)}
@@ -490,7 +503,8 @@ addEventListener('hashchange',()=>show(location.hash.slice(1)));
  matchMedia('(prefers-color-scheme:dark)').addEventListener&&matchMedia('(prefers-color-scheme:dark)').addEventListener('change',sync)})();
 function initForm(){const p=$('#p-formulari');
  const legH=f=>`<div class="leg">${f.leg.map(([k,t,d])=>`<span class="sy" data-s="${k}" tabindex="0">${K(t)}<span>: ${tx(d)}</span></span>`).join('')}</div>`;
- const itemsH=its=>its.map(it=>`<div class="it"><span class="itn">${it.n}</span><span class="itf">${K(it.f)}</span></div>`).join('');
+ const kcl=n=>/^Per[ií]metre/.test(n)?' kp':/^[ÀA]rea|^Àrea/.test(n)?' ka':/^Volum/.test(n)?' kv':'';
+ const itemsH=its=>its.map(it=>`<div class="it${kcl(it.n)}"><span class="itn">${it.n}</span><span class="itf">${K(it.f)}</span></div>`).join('');
  const rows=g=>FIG.filter(f=>f.g===g).map(f=>f.id==='poligon'?`<div class="frow" id="poly-row"></div>`:f.id==='triangle'?`<div class="frow" id="tri-row"></div>`:`<div class="frow"><div class="fig">${svg(f.id)}</div><div><h3>${f.nom}</h3>${legH(f)}${itemsH(f.items.map(it=>({n:iname(f,it),f:it.f})).concat(f.extra||[]))}</div></div>`).join('');
  const UN=[['Longitud',r`1\ \text{m}=100\ \text{cm}\quad 1\ \text{cm}=10\ \text{mm}\quad 1\ \text{km}=1000\ \text{m}`],['Superfície',r`1\ \text{m}^2=10\,000\ \text{cm}^2\quad 1\ \text{dm}^2=100\ \text{cm}^2\quad 1\ \text{ha}=10\,000\ \text{m}^2`],['Volum',r`1\ \text{m}^3=10^6\ \text{cm}^3\quad 1\ \text{dm}^3=1000\ \text{cm}^3`],['Capacitat',r`1\ \text{L}=1\ \text{dm}^3=1000\ \text{cm}^3\quad 1\ \text{m}^3=1000\ \text{L}`]];
  const rel=[['Teorema de Pitàgores',r`c^{2}=a^{2}+b^{2}`],['Raons trigonomètriques',r`\sin\alpha=\dfrac{\text{oposat}}{\text{hipotenusa}}\quad\cos\alpha=\dfrac{\text{adjacent}}{\text{hipotenusa}}\quad\operatorname{tg}\alpha=\dfrac{\text{oposat}}{\text{adjacent}}`],['Relacions fonamentals',r`\sin^{2}\alpha+\cos^{2}\alpha=1\qquad\operatorname{tg}\alpha=\dfrac{\sin\alpha}{\cos\alpha}`],['Graus i radiants',r`180^\circ=\pi\ \text{rad}\qquad 360^\circ=2\pi\ \text{rad}`]];
@@ -498,7 +512,7 @@ function initForm(){const p=$('#p-formulari');
  <h2 id="sec-pla"><span class="n">1</span>Figures planes</h2>${rows('pla')}
  <h2 id="sec-cos"><span class="n">2</span>Cossos geomètrics</h2>${rows('cos')}
  <h2 id="sec-rel"><span class="n">3</span>Relacions per trobar dades que falten</h2><ul class="rel">${rel.map(([a,f])=>{const st=/^(Raons|Relacions|Graus)/.test(a);return `<li><b>${tx(a)}</b><span class="k">${f.split(/\\q?quad/).map(z=>`<span style="display:${st?'block':'inline-block'};margin:${st?'0 0 14px':'0 1.2em 4px 0'}">${K(z)}</span>`).join('')}</span></li>`}).join('')}</ul>
- <h2 id="sec-uni"><span class="n">4</span>Unitats i conversions</h2><ul class="rel">${UN.map(([a,f])=>`<li><b>${tx(a)}</b><span class="k">${f.split(/\\q?quad/).map(z=>`<span style="display:inline-block;margin:0 1.2em 4px 0">${K(z)}</span>`).join('')}</span></li>`).join('')}</ul>
+ <h2 id="sec-uni"><span class="n">4</span>Unitats i conversions</h2><div class="mag"><div class="pp"><div class="mk">Perímetre<small>és una longitud</small></div><div><p>Suma de longituds (costats): es mesura en <b>cm</b>, <b>m</b>… També són longituds els costats, l'altura, el radi, l'apotema, la generatriu i les diagonals.</p><p class="me">${K(r`P=4\cdot c\ \ \text{(cm)}`)}</p></div></div><div class="aa"><div class="mk">Àrea<small>és una superfície</small></div><div><p>Producte de dues longituds: es mesura en <b>cm²</b>, <b>m²</b>… Val per a l'àrea, l'àrea lateral, l'àrea total i l'àrea de la base.</p><p class="me">${K(r`A=c\cdot c=c^{2}\ \ \text{(cm}^2\text{)}`)}</p></div></div><div class="vv"><div class="mk">Volum<small>és un espai</small></div><div><p>Producte de tres longituds: es mesura en <b>cm³</b>, <b>m³</b>… Compta només les longituds: π i els nombres (2, 4, ½, ⅓…) no tenen unitats.</p><p class="me">${K(r`V=c\cdot c\cdot c=c^{3}\ \ \text{(cm}^3\text{)}`)}</p></div></div></div><h3 style="font:700 18px var(--fs);margin:6px 0 0">Conversions</h3><ul class="rel">${UN.map(([a,f])=>`<li><b>${tx(a)}</b><span class="k">${f.split(/\\q?quad/).map(z=>`<span style="display:inline-block;margin:0 1.2em 4px 0">${K(z)}</span>`).join('')}</span></li>`).join('')}</ul>
  <p class="lead">${tx(String.raw`Si les longituds es multipliquen per $k$, les àrees es multipliquen per $k^2$ i els volums per $k^3$. Per això $1\ \text{m}^2=100^2\ \text{cm}^2$ i $1\ \text{m}^3=100^3\ \text{cm}^3$.`)}</p>`;
  const pf=FB.poligon,t3=x=>String(Math.round(x*1000)/1000).replace('.','{,}');
  function polyItems(n){const tg=Math.tan(Math.PI/n),ang=180/n,ai=Number.isInteger(ang),at=ai?`${ang}^\\circ`:`\\dfrac{180^\\circ}{${n}}`;
