@@ -3,7 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fórmules de geometria</title>
+<title>Perímetres, àrees i volums · Fórmules de geometria</title>
+<meta name="description" content="Eina d'estudi per aprendre i repassar les fórmules de perímetres, àrees i volums de figures planes i cossos geomètrics, amb Pitàgores i trigonometria. 4t d'ESO.">
+<meta property="og:type" content="website"><meta property="og:locale" content="ca_ES"><meta property="og:title" content="Perímetres, àrees i volums"><meta property="og:description" content="Formulari, exercicis de memòria, problemes i examen de geometria per a 4t d'ESO.">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="Perímetres, àrees i volums"><meta name="twitter:description" content="Formulari, exercicis de memòria, problemes i examen de geometria per a 4t d'ESO.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#121722" media="(prefers-color-scheme: dark)">
 <meta name="claude:search" content="Eina d'estudi en català sobre perímetres, àrees i volums de figures planes i cossos geomètrics, per a 4t d'ESO. Inclou un formulari amb notació de llibre de text, exercicis d'associació, problemes aleatoris per apartats amb Pitàgores i trigonometria, i un examen amb solucionari. Aspecte sobri de llibre de text, serifa i fons blanc.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Source+Sans+3:wght@400;600&display=swap">
@@ -11,10 +15,10 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <style>
 :root{/* disseny: pàgina de llibre de text, una columna de 960px, filets fins, un sol color d'èmfasi */
---bg:#fff;--ink:#17181a;--mut:#5c6068;--line:#cfd3d9;--rule:#1d3557;--box:#f3f4f6;--ok:#176b3a;--bad:#a61b1b;--hl:#fff6dd;--hi:#d9480f;--rowh:#f7f8fa;--hp:#1c7ed6;--hv:#7048e8;--ha:#2f9e44;--fig:#fff;--panel:#f3f6fb;--tp:#eaf3fd;--ta:#e9f6ec;--tv:#f0ecfd;
+--bg:#fff;--ink:#161a22;--mut:#586274;--line:#ccd4e0;--rule:#1d3557;--box:#f1f4f8;--ok:#176b3a;--bad:#a61b1b;--hl:#fff6dd;--hi:#d9480f;--rowh:#f4f7fb;--hp:#1c7ed6;--hv:#7048e8;--ha:#2f9e44;--ang:#6f7a8b;--fig:#fff;--panel:#f3f6fb;--tp:#eaf3fd;--ta:#e9f6ec;--tv:#f0ecfd;
 --fs:'Source Serif 4','Times New Roman',Georgia,serif;--fu:'Source Sans 3','Segoe UI',system-ui,sans-serif;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171c;--ink:#e8e9ec;--mut:#a0a5ae;--line:#323842;--rule:#8fb0e0;--box:#1c2129;--ok:#6fd19a;--bad:#ff9a9a;--hl:#2b2713;--hi:#ff9f5a;--rowh:#191d24;--fig:#1f2631;--hp:#74c0fc;--hv:#b197fc;--ha:#69db7c;--panel:#181d26;--tp:#17263a;--ta:#16291e;--tv:#221e38;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#14171c;--ink:#e8e9ec;--mut:#a0a5ae;--line:#323842;--rule:#8fb0e0;--box:#1c2129;--ok:#6fd19a;--bad:#ff9a9a;--hl:#2b2713;--hi:#ff9f5a;--rowh:#191d24;--fig:#1f2631;--hp:#74c0fc;--hv:#b197fc;--ha:#69db7c;--panel:#181d26;--tp:#17263a;--ta:#16291e;--tv:#221e38;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121722;--ink:#e6eaf1;--mut:#9ba7ba;--line:#2f3a4c;--rule:#8fb0e0;--box:#1a2230;--ok:#6fd19a;--bad:#ff9a9a;--hl:#2b2713;--hi:#ff9f5a;--rowh:#171f2b;--fig:#1f2631;--hp:#74c0fc;--hv:#b197fc;--ha:#69db7c;--panel:#161e2b;--ang:#a3afc2;--tp:#17263a;--ta:#16291e;--tv:#221e38;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121722;--ink:#e6eaf1;--mut:#9ba7ba;--line:#2f3a4c;--rule:#8fb0e0;--box:#1a2230;--ok:#6fd19a;--bad:#ff9a9a;--hl:#2b2713;--hi:#ff9f5a;--rowh:#171f2b;--fig:#1f2631;--hp:#74c0fc;--hv:#b197fc;--ha:#69db7c;--panel:#161e2b;--ang:#a3afc2;--tp:#17263a;--ta:#16291e;--tv:#221e38;color-scheme:dark}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -32,15 +36,15 @@ header::after{content:'';display:block;height:4px;margin-top:10px;border-radius:
 .tabinfo{font:400 15px/1.5 var(--fs);color:var(--mut);margin:16px 0 0;max-width:68ch}
 .kick{margin:0}
 .tools{display:flex;gap:6px}
-.tb{width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);background:var(--bg);color:var(--mut);border-radius:2px;cursor:pointer;padding:0}
+.tb{position:relative;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);background:var(--bg);color:var(--mut);border-radius:2px;cursor:pointer;padding:0}
 .tb:hover,.tb:focus-visible{color:var(--ink);border-color:var(--mut)}
-.kick{font:600 12px var(--fu);letter-spacing:.12em;text-transform:uppercase;color:var(--rule);margin:0 0 6px}
+.kick{font:600 14px var(--fu);letter-spacing:.12em;text-transform:uppercase;color:var(--rule);margin:0 0 6px}
 h1{font:700 clamp(28px,5vw,40px)/1.1 var(--fs);margin:0 0 10px;text-wrap:balance}
 .stamp{font:400 12px var(--fu);color:var(--mut);margin:0 0 10px}
 nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
 nav::-webkit-scrollbar{display:none}
-nav button{flex:0 0 auto;font:600 15px var(--fu);padding:13px 18px;border:0;border-bottom:3px solid transparent;background:none;color:var(--mut);cursor:pointer}
-nav button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--rule)}
+nav button{flex:0 0 auto;position:relative;white-space:nowrap;font:600 15px var(--fu);padding:13px 18px;border:0;background:none;color:var(--mut);cursor:pointer}
+nav button:hover,nav button[aria-selected="true"]{color:var(--ink)}
 button,select,input{font-family:var(--fu)}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--rule);outline-offset:2px}
 section.pane{display:none;padding-top:22px}
@@ -48,7 +52,7 @@ section.pane.on{display:block}
 h2{font:700 24px/1.2 var(--fs);margin:30px 0 4px;padding-bottom:6px;border-bottom:1px solid var(--line)}
 h2 .n{color:var(--rule);margin-right:10px}
 .lead{color:var(--mut);margin:0 0 16px;font-size:16px}
-.btn{font:600 15px var(--fu);padding:9px 18px;border:1px solid var(--rule);background:var(--rule);color:#fff;border-radius:2px;cursor:pointer;min-height:42px}
+.btn{font:600 15px var(--fu);padding:9px 18px;border:1px solid var(--rule);background:var(--rule);color:#fff;border-radius:2px;cursor:pointer;min-height:44px;white-space:nowrap}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn{color:#0e1620}}
 :root[data-theme="dark"] .btn{color:#0e1620}
 .btn.sec{background:transparent;color:var(--rule)}
@@ -63,18 +67,22 @@ h2 .n{color:var(--rule);margin-right:10px}
 .ctl select{max-width:100%;min-width:0}
 select,input[type=text]{font:400 16px var(--fu);padding:8px 10px;border:1px solid var(--line);border-radius:2px;background:var(--bg);color:var(--ink)}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:2px;overflow:hidden}
-.seg button{border:0;background:var(--bg);color:var(--mut);padding:8px 14px;font:600 14px var(--fu);cursor:pointer}
+@media (max-width:480px){.seg{flex-wrap:wrap;max-width:100%}.seg button{flex:1 1 auto}}
+.seg button{border:0;background:var(--bg);color:var(--mut);min-height:44px;white-space:nowrap;padding:8px 14px;font:600 14px var(--fu);cursor:pointer}
 .seg button[aria-pressed="true"]{background:var(--rule);color:#fff}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .seg button[aria-pressed="true"]{color:#0e1620}}
 :root[data-theme="dark"] .seg button[aria-pressed="true"]{color:#0e1620}
-.note{font:400 13px var(--fu);color:var(--mut)}
+.note{font:400 14px var(--fu);color:var(--mut)}
 .box{border:1px solid var(--line);border-left:4px solid var(--rule);padding:16px 18px;background:var(--bg)}
 .fig svg{width:100%;height:auto;display:block}
 svg .ln{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
 svg .fl{fill:var(--fig,var(--box));stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round}
 svg .ds{fill:none;stroke:var(--ink);stroke-width:1.1;stroke-dasharray:4 3;opacity:.75}
 svg .dm{fill:none;stroke:var(--rule);stroke-width:1.2;stroke-dasharray:5 3}
-svg .dl{fill:none;stroke:var(--rule);stroke-width:1.2}
+svg .dl{fill:none;stroke:var(--ang);stroke-width:1.3}
+svg .lb[data-s=ang],svg .lb[data-s=al],svg .lb[data-s=n]{fill:var(--ang);font-weight:600}
+svg .lb.hl[data-s=ang],svg .lb.hl[data-s=al],svg .lb.hl[data-s=n]{fill:var(--hi)}
+.sy[data-s=ang],.sy[data-s=al]{border-bottom:2px solid var(--ang)}
 svg .lb{fill:var(--ink);font:italic 400 14px var(--fs)}
 svg .lb tspan{font-size:9px}
 svg .hs{fill:none;stroke:var(--hi);stroke-opacity:0;stroke-width:9;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;transition:stroke-opacity .15s,fill-opacity .15s}
@@ -88,9 +96,9 @@ svg text.hl[data-s=Ab],svg text.hl[data-s=A]{fill:var(--ha)}
 .sy[data-s=A]:hover,.sy.hl[data-s=A],.sy.pin[data-s=A],.sy[data-s=Ab]:hover,.sy.hl[data-s=Ab],.sy.pin[data-s=Ab]{background:color-mix(in srgb,var(--ha) 16%,transparent);border-bottom-color:var(--ha)}
 svg .hs.f.e{stroke:var(--ha);stroke-opacity:0;stroke-width:5}
 svg .hs.f.e.hl{stroke-opacity:.6}
-svg .hs.f[data-s=AT]{fill:var(--ha)}
+svg .hs.f[data-s=AT],svg .hs.f[data-s=AL]{fill:var(--ha)}
 svg .hs.f[data-s=V]{fill:var(--hv)}
-.sy[data-s=AT]:hover,.sy.hl[data-s=AT],.sy.pin[data-s=AT]{background:color-mix(in srgb,var(--ha) 16%,transparent);border-bottom-color:var(--ha)}
+.sy[data-s=AT]:hover,.sy.hl[data-s=AT],.sy.pin[data-s=AT],.sy[data-s=AL]:hover,.sy.hl[data-s=AL],.sy.pin[data-s=AL]{background:color-mix(in srgb,var(--ha) 16%,transparent);border-bottom-color:var(--ha)}
 .sy[data-s=V]:hover,.sy.hl[data-s=V],.sy.pin[data-s=V]{background:color-mix(in srgb,var(--hv) 16%,transparent);border-bottom-color:var(--hv)}
 svg text[data-s]{cursor:default}
 svg text.hl{fill:var(--hi);font-weight:600}
@@ -100,16 +108,35 @@ svg text.hl{fill:var(--hi);font-weight:600}
 .msg.ok{border-color:var(--ok)}.msg.ok b{color:var(--ok)}
 .msg.bad{border-color:var(--bad)}.msg.bad b{color:var(--bad)}
 .msg.hint{border-color:#b7791f;background:var(--hl)}
+.tb .ic{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transition:opacity .28s,transform .28s,filter .28s}
+.tb .ic.b,.tb[data-d="1"] .ic.a{opacity:0;transform:scale(.4) rotate(-40deg);filter:blur(5px)}
+.tb[data-d="1"] .ic.b{opacity:1;transform:none;filter:none}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ok) 45%,transparent)}100%{box-shadow:0 0 0 20px transparent}}
+.msg.ok,.cell.ok{animation:pulse .8s cubic-bezier(.2,.8,.2,1)}
+.msg.ok b::before{content:"\2713\00a0"}
+.btn:active{scale:.96}
+@keyframes accg{from{grid-template-rows:0fr;opacity:0}to{grid-template-rows:1fr;opacity:1}}
+.acc{display:grid;grid-template-rows:1fr;animation:accg .45s cubic-bezier(.2,.8,.2,1)}
+.acc.noa{animation:none}
+.acc>div{min-height:0;overflow:hidden}
+@keyframes pop{0%{scale:.3;opacity:0}55%{scale:1.15;opacity:1}100%{scale:1}}
+.grade{transform-origin:left center;animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+
 
  #ps{display:none}
 .fnav{position:sticky;top:var(--nh,46px);z-index:4;background:var(--bg);display:flex;gap:4px 18px;padding:8px 0;border-bottom:1px solid var(--line);margin:0 0 10px;overflow-x:auto;scrollbar-width:none}
 .fnav::-webkit-scrollbar{display:none}
-.fnav a{flex:0 0 auto;font:600 13px var(--fu);color:var(--mut);text-decoration:none;padding:4px 0;border-bottom:2px solid transparent}
-.fnav a:hover{color:var(--ink)}
-.fnav a.on{color:var(--ink);border-bottom-color:var(--rule)}
-h2[id^=sec-]{scroll-margin-top:calc(var(--nh,46px) + 52px)}
-@media (hover:hover){.frow{transition:background .25s,box-shadow .25s}.frow:hover{background:var(--rowh);box-shadow:-16px 0 0 var(--rowh),16px 0 0 var(--rowh)}}
-.plink{font:500 13px var(--fu);color:var(--mut);background:none;border:0;padding:4px 0;cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}
+.fnav a{flex:0 0 auto;position:relative;font:600 14px var(--fu);color:var(--mut);text-decoration:none;padding:11px 0}
+.fnav a:hover,.fnav a:focus-visible{color:var(--ink)}
+.fnav a.on{color:var(--ink)}
+.fnav a::after,nav button::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--rule);transform:scaleX(0);transform-origin:right;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+nav button::after{height:3px}
+.fnav a:hover::after,.fnav a:focus-visible::after,.fnav a.on::after,nav button:hover::after,nav button:focus-visible::after,nav button[aria-selected="true"]::after{transform:scaleX(1);transform-origin:left}
+h2[id^=sec-]{scroll-margin-top:calc(var(--nh,46px) + 68px)}
+.frow{position:relative;isolation:isolate}
+.frow::before{content:"";position:absolute;inset:0 -16px;background:var(--rowh);opacity:0;transition:opacity .25s;z-index:-1;pointer-events:none}
+@media (hover:hover){.frow:hover::before{opacity:1}}
+.plink{font:500 14px var(--fu);color:var(--mut);background:none;border:0;padding:4px 0;cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}
 .plink:hover,.plink:focus-visible{color:var(--ink)}
 @media print{
  @page{size:A4;margin:11mm}
@@ -141,7 +168,7 @@ h2[id^=sec-]{scroll-margin-top:calc(var(--nh,46px) + 52px)}
 .sy:hover,.sy.hl,.sy.pin{background:var(--hl);color:var(--ink);border-bottom-color:var(--hi)}
 .polyctl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:0 0 10px;font:400 14px var(--fu);color:var(--mut)}
 .nsel{display:flex;flex-wrap:wrap;gap:5px}
-.nsel button{min-width:40px;padding:7px 0;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px var(--fu);border-radius:2px;cursor:pointer}
+.nsel button{min-width:44px;min-height:44px;padding:7px 0;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px var(--fu);border-radius:2px;cursor:pointer}
 .nsel button:hover{border-color:var(--rule)}
 .nsel button[aria-pressed="true"]{background:var(--rule);color:#fff;border-color:var(--rule)}
 :root[data-theme="dark"] .nsel button[aria-pressed="true"]{color:#0e1620}
@@ -150,21 +177,26 @@ h2[id^=sec-]{scroll-margin-top:calc(var(--nh,46px) + 52px)}
 .polyctl output{font:600 15px var(--fu);color:var(--ink);min-width:150px}
 .frow .it{display:flex;gap:6px 16px;align-items:baseline;flex-wrap:wrap;padding:6px 0;border-top:1px dotted var(--line)}
 .frow .it:first-of-type{border-top:0}
-.frow .itn{font:600 13px var(--fu);color:var(--mut);min-width:150px;text-transform:none}
+.frow .itn{font:600 14px var(--fu);color:var(--mut);min-width:150px;text-transform:none}
 .frow .itf{font-size:1.3em;overflow-x:auto;max-width:100%}
 .frow .it.kp,.frow .it.ka,.frow .it.kv{border-left:4px solid var(--kc);padding-left:12px;margin-left:-16px;border-radius:2px;background:linear-gradient(90deg,var(--kt),transparent 70%)}
 .frow .it.kp{--kc:var(--hp);--kt:var(--tp)}.frow .it.ka{--kc:var(--ha);--kt:var(--ta)}.frow .it.kv{--kc:var(--hv);--kt:var(--tv)}
 .frow .it.kp .itn,.frow .it.ka .itn,.frow .it.kv .itn{color:var(--kc)}
 .frow .it.kp+.it,.frow .it.ka+.it,.frow .it.kv+.it{border-top-color:transparent}
-.sy[data-s=P],.sy[data-s=Pb]{border-bottom:2px solid var(--hp)}.sy[data-s=A],.sy[data-s=Ab],.sy[data-s=AT]{border-bottom:2px solid var(--ha)}.sy[data-s=V]{border-bottom:2px solid var(--hv)}
+.sy[data-s=P],.sy[data-s=Pb]{border-bottom:2px solid var(--hp)}.sy[data-s=A],.sy[data-s=Ab],.sy[data-s=AL],.sy[data-s=AT]{border-bottom:2px solid var(--ha)}.sy[data-s=V]{border-bottom:2px solid var(--hv)}
 .mag{display:grid;gap:10px;margin:6px 0 22px}
 .mag>div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 18px;padding:12px 16px;border-left:4px solid var(--kc);border-radius:2px;background:linear-gradient(90deg,var(--kt),transparent 80%)}
-.mag .mk{font:700 15px var(--fu);color:var(--kc)}.mag .mk small{display:block;font:600 13px var(--fu);color:var(--mut)}
+.mag .mk{font:700 15px var(--fu);color:var(--kc)}.mag .mk small{display:block;font:600 14px var(--fu);color:var(--mut)}
 .mag p{margin:0;font:400 16px/1.5 var(--fs)}.mag .me{font-size:1.15em;margin-top:2px}
 @media (max-width:620px){.mag>div{grid-template-columns:1fr}}
 .mag .l{--kc:var(--rule);--kt:var(--box)}.mag .pp{--kc:var(--hp);--kt:var(--tp)}.mag .aa{--kc:var(--ha);--kt:var(--ta)}.mag .vv{--kc:var(--hv);--kt:var(--tv)}
 .rel{margin:0;padding:0;list-style:none}
 .rel li{padding:12px 0;border-bottom:1px dotted var(--line);display:flex;gap:8px 20px;flex-wrap:wrap;align-items:baseline}
+.rel li.rf{align-items:center}
+.rfig{flex:0 0 auto;line-height:0;margin-left:auto}
+.rfig svg .lb:not(.rw){font-size:18px}.rfig svg{display:block}
+svg .lb.ga{fill:var(--ang);font-weight:600}
+svg .lb.rw{font:400 14px var(--fu);font-style:normal}
 .rel li b{font:600 14px var(--fu);min-width:210px;color:var(--mut)}
 .rel .k{font-size:1.2em}
 .pairs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 18px}
@@ -180,7 +212,7 @@ h2[id^=sec-]{scroll-margin-top:calc(var(--nh,46px) + 52px)}
 .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:14px}
 .ex{border:1px solid var(--line);padding:24px 26px;margin-bottom:20px}
 @media (max-width:620px){.ex{padding:18px 16px}}
-.exh{display:flex;justify-content:space-between;gap:10px;font:600 12px var(--fu);letter-spacing:.08em;text-transform:uppercase;color:var(--rule);margin-bottom:10px}
+.exh{display:flex;justify-content:space-between;gap:10px;font:600 14px var(--fu);letter-spacing:.08em;text-transform:uppercase;color:var(--rule);margin-bottom:10px}
 .stm{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px 28px;align-items:center}
 @media (max-width:620px){.stm{grid-template-columns:1fr}.stm .fig{max-width:320px;margin:0 auto 4px;order:-1}}
 .stm p{margin:0;font-size:19px;line-height:1.55}
@@ -193,7 +225,7 @@ h2[id^=sec-]{scroll-margin-top:calc(var(--nh,46px) + 52px)}
 .part.dn .v{color:var(--ok);font-weight:600}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
 .sol{margin-top:16px;border-top:2px solid var(--rule);padding-top:8px}
-.sol h4{font:700 12px var(--fu);letter-spacing:.1em;text-transform:uppercase;color:var(--rule);margin:0 0 4px}
+.sol h4{font:700 14px var(--fu);letter-spacing:.1em;text-transform:uppercase;color:var(--rule);margin:0 0 4px}
 .stp{overflow-x:auto;padding:2px 0}
 .stp .katex-display{margin:.3em 0;text-align:left}
 .stp .katex-display>.katex{text-align:left}
@@ -247,9 +279,9 @@ const FIG=[
 {id:'triangle',nom:'Triangle',de:'del triangle',g:'pla',leg:[["a",r`a`,"costat"],["b",r`b`,"base"],["c",r`c`,"costat"],["h",r`h`,"altura corresponent a la base $b$"],["ang",r`\alpha,\beta,\gamma`,"angles interiors"]],extra:[{n:"Suma dels angles interiors",f:r`\alpha+\beta+\gamma=180^\circ`}],items:[
  {m:'P',f:r`P=a+b+c`,h:'Suma dels tres costats.'},
  {m:'A',f:r`A=\dfrac{b\cdot h}{2}`,h:'La meitat del rectangle de la mateixa base i altura.'}]},
-{id:'paral',nom:'Paral·lelogram',de:'del paral·lelogram',g:'pla',leg:[["b",r`b`,"base"],["c",r`c`,"costat obliqu"],["h",r`h`,"altura (perpendicular a la base)"]],items:[
- {m:'P',f:r`P=2\cdot b+2\cdot c`,h:'Dos costats de la base i dos d\'obliqus.'},
- {m:'A',f:r`A=b\cdot h`,h:'Base per altura, no pas pel costat obliqu.'}]},
+{id:'paral',nom:'Paral·lelogram',de:'del paral·lelogram',g:'pla',leg:[["b",r`b`,"base"],["c",r`c`,"costat oblic"],["h",r`h`,"altura (perpendicular a la base)"]],items:[
+ {m:'P',f:r`P=2\cdot b+2\cdot c`,h:'Dos costats de la base i dos d\'oblics.'},
+ {m:'A',f:r`A=b\cdot h`,h:'Base per altura, no pas pel costat oblic.'}]},
 {id:'rombe',nom:'Rombe',de:'del rombe',g:'pla',leg:[["l",r`l`,"costat"],["D",r`D`,"diagonal major"],["d",r`d`,"diagonal menor"]],items:[
  {m:'P',f:r`P=4\cdot l`,h:'Quatre costats iguals.'},
  {m:'A',f:r`A=\dfrac{D\cdot d}{2}`,h:'Producte de les diagonals dividit per 2.'}]},
@@ -258,7 +290,7 @@ const FIG=[
  {m:'A',f:r`A=\dfrac{(B+b)\cdot h}{2}`,h:'Mitjana de les bases per l\'altura.'}]},
 {id:'cercle',nom:'Cercle',de:'del cercle',g:'pla',leg:[["r",r`r`,"radi"]],items:[
  {m:'L',nom:'Longitud de la circumferència',f:r`L=2\cdot\pi\cdot r`,h:'Dos radis per π.'},
- {m:'A',f:r`A=\pi\cdot r^{2}`,h:'π per el radi al quadrat.'}]},
+ {m:'A',f:r`A=\pi\cdot r^{2}`,h:'π pel radi al quadrat.'}]},
 {id:'sector',nom:'Sector circular',de:'del sector circular',g:'pla',leg:[["r",r`r`,"radi"],["n",r`n^\circ`,"amplitud de l'angle central"],["L",r`L`,"longitud de l'arc"]],items:[
  {m:'L',nom:'Longitud de l\'arc',f:r`L=\dfrac{2\cdot\pi\cdot r\cdot n^\circ}{360^\circ}`,h:'Fracció n/360 de la circumferència.'},
  {m:'A',f:r`A=\dfrac{\pi\cdot r^{2}\cdot n^\circ}{360^\circ}`,h:'Fracció n/360 del cercle.'}]},
@@ -271,25 +303,27 @@ const FIG=[
 {id:'ortoedre',nom:'Ortoedre',de:'de l\'ortoedre',g:'cos',leg:[["a",r`a`,"aresta llarga"],["b",r`b`,"aresta d'ample"],["c",r`c`,"aresta d'alçada"]],items:[
  {m:'AT',f:r`A_T=2\cdot(a\cdot b+a\cdot c+b\cdot c)`,h:'Tres parells de cares rectangulars.'},
  {m:'V',f:r`V=a\cdot b\cdot c`,h:'Llarg per ample per alt.'}]},
-{id:'prisma',nom:'Prisma',de:'del prisma',g:'cos',leg:[["Pb",r`P_b`,"perímetre de la base"],["Ab",r`A_b`,"àrea de la base"],["h",r`h`,"altura"]],items:[
+{id:'prisma',nom:'Prisma',de:'del prisma',g:'cos',leg:[["Pb",r`P_b`,"perímetre de la base"],["Ab",r`A_b`,"àrea de la base"],["h",r`h`,"altura"],["AL",r`A_L`,"àrea lateral"]],items:[
  {m:'AL',f:r`A_L=P_b\cdot h`,h:'Perímetre de la base per l\'altura.'},
  {m:'AT',f:r`A_T=A_L+2\cdot A_b`,h:'Àrea lateral més les dues bases.'},
  {m:'V',f:r`V=A_b\cdot h`,h:'Àrea de la base per l\'altura.'}]},
-{id:'piramide',nom:'Piràmide',de:'de la piràmide',g:'cos',leg:[["Pb",r`P_b`,"perímetre de la base"],["Ab",r`A_b`,"àrea de la base"],["ap",r`a_p`,"apotema de la piràmide (altura d'una cara lateral)"],["h",r`h`,"altura"]],items:[
+{id:'piramide',nom:'Piràmide',de:'de la piràmide',g:'cos',leg:[["Pb",r`P_b`,"perímetre de la base"],["Ab",r`A_b`,"àrea de la base"],["ap",r`a_p`,"apotema de la piràmide (altura d'una cara lateral)"],["h",r`h`,"altura"],["AL",r`A_L`,"àrea lateral"]],items:[
  {m:'AL',f:r`A_L=\dfrac{P_b\cdot a_p}{2}`,h:'Suma de triangles: perímetre de la base per apotema de la piràmide, dividit per 2.'},
  {m:'AT',f:r`A_T=A_L+A_b`,h:'Àrea lateral més una sola base.'},
  {m:'V',f:r`V=\dfrac{A_b\cdot h}{3}`,h:'Un terç del prisma de la mateixa base i altura.'}]},
-{id:'cilindre',nom:'Cilindre',de:'del cilindre',g:'cos',leg:[["r",r`r`,"radi de la base"],["h",r`h`,"altura"]],items:[
+{id:'cilindre',nom:'Cilindre',de:'del cilindre',g:'cos',leg:[["r",r`r`,"radi de la base"],["h",r`h`,"altura"],["Ab",r`A_b`,"àrea de la base"],["AL",r`A_L`,"àrea lateral"]],items:[
  {m:'AL',f:r`A_L=2\cdot\pi\cdot r\cdot h`,h:'Rectangle: longitud de la base per l\'altura.'},
- {m:'AT',f:r`A_T=2\cdot\pi\cdot r\cdot h+2\cdot\pi\cdot r^{2}`,h:'Àrea lateral més dos cercles.'},
+ {m:'A',nom:'Àrea de la base del cilindre',f:r`A_b=\pi\cdot r^{2}`,h:'Àrea del cercle.'},
+ {m:'AT',f:r`A_T=A_L+2\cdot A_b`,h:'Àrea lateral més les dues bases.'},
  {m:'V',f:r`V=\pi\cdot r^{2}\cdot h`,h:'Àrea del cercle per l\'altura.'}]},
-{id:'con',nom:'Con',de:'del con',g:'cos',leg:[["r",r`r`,"radi de la base"],["g",r`g`,"generatriu"],["h",r`h`,"altura"]],items:[
- {m:'AL',f:r`A_L=\pi\cdot r\cdot g`,h:'π per el radi per la generatriu.'},
- {m:'AT',f:r`A_T=\pi\cdot r\cdot g+\pi\cdot r^{2}`,h:'Àrea lateral més un cercle.'},
+{id:'con',nom:'Con',de:'del con',g:'cos',leg:[["r",r`r`,"radi de la base"],["g",r`g`,"generatriu"],["h",r`h`,"altura"],["Ab",r`A_b`,"àrea de la base"],["AL",r`A_L`,"àrea lateral"]],items:[
+ {m:'AL',f:r`A_L=\pi\cdot r\cdot g`,h:'π pel radi per la generatriu.'},
+ {m:'A',nom:'Àrea de la base del con',f:r`A_b=\pi\cdot r^{2}`,h:'Àrea del cercle.'},
+ {m:'AT',f:r`A_T=A_L+A_b`,h:'Àrea lateral més la base.'},
  {m:'V',f:r`V=\dfrac{\pi\cdot r^{2}\cdot h}{3}`,h:'Un terç del cilindre de la mateixa base i altura.'}]},
 {id:'esfera',nom:'Esfera',de:'de l\'esfera',g:'cos',leg:[["r",r`r`,"radi"]],items:[
  {m:'AT',nom:'Àrea de l\'esfera',f:r`A=4\cdot\pi\cdot r^{2}`,h:'Quatre cercles màxims.'},
- {m:'V',f:r`V=\dfrac{4}{3}\cdot\pi\cdot r^{3}`,h:'Quatre terços de π per el radi al cub.'}]}
+ {m:'V',f:r`V=\dfrac{4}{3}\cdot\pi\cdot r^{3}`,h:'Quatre terços de π pel radi al cub.'}]}
 ];
 const FB=Object.fromEntries(FIG.map(f=>[f.id,f]));
 const iname=(fg,it)=>it.nom||(M[it.m].n+' '+fg.de);
@@ -314,12 +348,14 @@ function prismSvg(){const b=pent(100,120,64,17),t=pent(100,46,64,17);
  +`<path class="ln" d="M${t[1]}L${b[1]}L${b[2]}L${b[3]}L${b[4]}L${t[4]}M${t[2]}L${b[2]}M${t[3]}L${b[3]}"/>`
  +pg('fl',P2(t))+T(100,50,sb('A','b'),'middle','Ab')+dimV(b[1][0]+18,t[1][1],b[1][1])+T(b[1][0]+26,86,'h','start','h')
  +H('Pb',PL(b))+HF('Ab',P2(t))+H('h',`M${b[1][0]+18},${t[1][1]}V${b[1][1]}`)
+ +HA('AL',[1,2,3].map(k=>`M${t[k]}L${t[k+1]}L${b[k+1]}L${b[k]}Z`).join(''))
  +HE('AT',PL(t)+[1,2,3].map(k=>`M${t[k]}L${t[k+1]}L${b[k+1]}L${b[k]}Z`).join(''))+HV('V',`M${t[4]}L${t[0]}L${t[1]}L${b[1]}L${b[2]}L${b[3]}L${b[4]}Z`)}
 function pyrSvg(){const b=pent(100,124,64,17),A=[100,12];
  return `<path class="ds" d="M${b[4]}L${b[0]}L${b[1]}M${A}L${b[0]}M${A}L100,124"/>`
  +`<path class="ln" d="M${A}L${b[1]}M${A}L${b[2]}M${A}L${b[3]}M${A}L${b[4]}M${b[1]}L${b[2]}L${b[3]}L${b[4]}"/>`
  +`<path class="dm" d="M${A}L146,114"/>`+T(92,100,'h','end','h')+T(130,62,sb('a','p'),'start','ap')+`<circle cx="100" cy="124" r="1.8" fill="var(--ink)"/>`
  +HF('Ab',P2(b))+H('Pb',PL(b))+H('ap','M100,12L146,114')+H('h','M100,12V124')
+ +HA('AL',[1,2,3].map(k=>`M${A}L${b[k]}L${b[k+1]}Z`).join(''))
  +HE('AT',PL(b)+[1,2,3].map(k=>`M${A}L${b[k]}L${b[k+1]}Z`).join(''))+HV('V',`M${A}L${b[1]}L${b[2]}L${b[3]}L${b[4]}Z`)}
 const POLYNAME={3:'Triangle equilàter',4:'Quadrat',5:'Pentàgon regular',6:'Hexàgon regular',7:'Heptàgon regular',8:'Octàgon regular',9:'Eneàgon regular',10:'Decàgon regular',11:'Endecàgon regular',12:'Dodecàgon regular'};
 function polySvg(n=6){n=Math.max(3,Math.min(12,n|0));const cx=100,cy=74,Rr=58,th=k=>(-90+180/n+360*k/n)*Math.PI/180;
@@ -344,10 +380,10 @@ function triSvg(t){const f1=v=>+v.toFixed(1),un=(p,q)=>{const dx=q[0]-p[0],dy=q[
   o=pg('fl',P2([A,B,C]))+`<path class="dl" d="${al}"/>`+lab(A,B,C,'α',16)+lab(B,C,A,'β')+lab(C,A,B,'γ')
    +T(122,144,'b','middle','b')+T(42,106,'a','end','a')+T(108,74,'c','start','c')
    +H('a','M70,126L25,40')+H('b','M70,126H175')+H('c','M175,126L25,40')+H('ang',al)}
- else if(t==='iso'){A=[30,126];B=[170,126];C=[100,22];al=arc(A,B,C)+arc(B,C,A)+arc(C,A,B);
-  o=pg('fl',P2([A,B,C]))+Ln('dm',100,22,100,126)+ra(100,126,9,-1)+`<path class="dl" d="${al}"/>`+lab(A,B,C,'α')+lab(B,C,A,'β')+lab(C,A,B,'γ',18,9)
-   +T(100,144,'b','middle','b')+T(54,68,'c','end','c')+T(148,68,'c','start','c')+T(106,92,'h','start','h')
-   +H('b','M30,126H170')+H('c','M170,126L100,22')+H('h','M100,22V126')+H('ang',al)}
+ else if(t==='iso'){A=[55,126];B=[145,126];C=[100,10];al=arc(A,B,C)+arc(B,C,A)+arc(C,A,B,34);
+  o=pg('fl',P2([A,B,C]))+Ln('dm',100,10,100,126)+ra(100,126,9,-1)+`<path class="dl" d="${al}"/>`+lab(A,B,C,'α')+lab(B,C,A,'β')+lab(C,A,B,'γ',34,9)
+   +T(100,144,'b','middle','b')+T(70,72,'c','end','c')+T(131,72,'c','start','c')+T(106,100,'h','start','h')
+   +H('b','M55,126H145')+H('c','M145,126L100,10')+H('h','M100,10V126')+H('ang',al)}
  else{A=[35,126];B=[165,126];C=[100,13.4];al=arc(A,B,C)+arc(B,C,A)+arc(C,A,B);
   o=pg('fl',P2([A,B,C]))+Ln('dm',100,13.4,100,126)+ra(100,126,9,-1)+`<path class="dl" d="${al}"/>`+lab(A,B,C,'α')+lab(B,C,A,'β')+lab(C,A,B,'γ',18,9)
    +T(100,144,'l','middle','l')+T(56,62,'l','end','l')+T(106,92,'h','start','h')
@@ -367,8 +403,8 @@ poligon:n=>polySvg(n)+(()=>{n=Math.max(3,Math.min(12,n|0));const th=k=>(-90+180/
 cub:()=>`<path class="ds" d="M80,100L40,136M80,100L80,20M80,100L160,100"/>`+pg('fl','40,56 80,20 160,20 120,56')+pg('fl','120,56 160,20 160,100 120,136')+pg('fl','40,56 120,56 120,136 40,136')+T(80,148,'a','middle','a')+T(172,84,'a','start','a')+H('a','M40,136H120'),
 ortoedre:()=>`<path class="ds" d="M75,96L25,136M75,96L75,22M75,96L175,96"/>`+pg('fl','25,62 75,22 175,22 125,62')+pg('fl','125,62 175,22 175,96 125,136')+pg('fl','25,62 125,62 125,136 25,136')+T(75,148,'a','middle','a')+T(164,128,'b','start','b')+T(16,104,'c','end','c')+H('a','M25,136H125')+H('b','M125,136L175,96')+H('c','M25,62V136'),
 prisma:prismSvg,piramide:pyrSvg,
-cilindre:()=>`<path class="ds" d="M45,120A55,15 0 0 1 155,120"/>`+`<path class="fl" d="M45,38V120A55,15 0 0 0 155,120V38Z"/>`+`<ellipse class="fl" cx="100" cy="38" rx="55" ry="15"/>`+Ln('ln',100,38,155,38)+`<circle cx="100" cy="38" r="2.2" fill="var(--ink)"/>`+T(128,54,'r','middle','r')+dimV(176,38,120)+T(182,84,'h','start','h')+H('r','M100,38H155')+H('h','M176,38V120'),
-con:()=>`<path class="ds" d="M45,120A55,15 0 0 1 155,120"/>`+`<path class="fl" d="M100,12L45,120A55,15 0 0 0 155,120Z"/>`+Ln('dm',100,12,100,120)+Ln('dm',100,120,155,120)+ra(100,120,8,1,-1)+T(94,72,'h','end','h')+T(128,114,'r','middle','r')+T(138,62,'g','start','g')+H('r','M100,120H155')+H('g','M100,12L155,120')+H('h','M100,12V120'),
+cilindre:()=>`<path class="ds" d="M45,120A55,15 0 0 1 155,120"/>`+`<path class="fl" d="M45,38V120A55,15 0 0 0 155,120V38Z"/>`+`<ellipse class="fl" cx="100" cy="38" rx="55" ry="15"/>`+Ln('ln',100,38,155,38)+`<circle cx="100" cy="38" r="2.2" fill="var(--ink)"/>`+T(128,54,'r','middle','r')+dimV(176,38,120)+T(182,84,'h','start','h')+H('r','M100,38H155')+H('h','M176,38V120')+HA('Ab','M45,38A55,15 0 1 0 155,38A55,15 0 1 0 45,38Z')+HA('AL','M45,38V120A55,15 0 0 0 155,120V38A55,15 0 0 1 45,38Z'),
+con:()=>`<path class="ds" d="M45,120A55,15 0 0 1 155,120"/>`+`<path class="fl" d="M100,12L45,120A55,15 0 0 0 155,120Z"/>`+Ln('dm',100,12,100,120)+Ln('dm',100,120,155,120)+ra(100,120,8,1,-1)+T(94,72,'h','end','h')+T(128,114,'r','middle','r')+T(138,62,'g','start','g')+H('r','M100,120H155')+H('g','M100,12L155,120')+H('h','M100,12V120')+HA('Ab','M45,120A55,15 0 1 0 155,120A55,15 0 1 0 45,120Z')+HA('AL','M100,12L45,120A55,15 0 0 0 155,120Z'),
 esfera:()=>`<circle class="fl" cx="100" cy="75" r="58"/>`+`<path class="ds" d="M42,75A58,16 0 0 1 158,75"/>`+`<path class="ln" d="M42,75A58,16 0 0 0 158,75"/>`+Ln('dm',100,75,158,75)+`<circle cx="100" cy="75" r="2.4" fill="var(--ink)"/>`+T(130,69,'r','middle','r')+H('r','M100,75H158')
 };
 {const CS={cub:['M40,56L80,20H160L120,56ZM120,56L160,20V100L120,136ZM40,56H120V136H40Z','M40,56L80,20H160V100L120,136H40Z'],
@@ -400,7 +436,7 @@ const L1=[
 ()=>{const c=R(3,15),m=pick(['A','P']);return mk('quadrat',m,`Un quadrat té ${c} cm de costat. Calcula'n ${m=='A'?"l'àrea":"el perímetre"}.`,m=='A'?c*c:4*c,[m=='A'?r`A=c^{2}=${c}^{2}=${bx(c*c,2)}`:r`P=4\cdot c=4\cdot ${c}=${bx(4*c,1)}`])},
 ()=>{const b=R(4,18),h=R(3,12),m=pick(['A','P']);return mk('rectangle',m,`Un rectangle fa ${b} cm de base i ${h} cm d'altura. Calcula'n ${m=='A'?"l'àrea":"el perímetre"}.`,m=='A'?b*h:2*b+2*h,[m=='A'?r`A=b\cdot h=${b}\cdot ${h}=${bx(b*h,2)}`:r`P=2\cdot b+2\cdot h=2\cdot ${b}+2\cdot ${h}=${bx(2*b+2*h,1)}`])},
 ()=>{const b=R(4,20),h=R(3,14);return mk('triangle','A',`Un triangle té una base de ${b} cm i una altura de ${h} cm. Calcula'n l'àrea.`,b*h/2,[r`A=\dfrac{b\cdot h}{2}=\dfrac{${b}\cdot ${h}}{2}=${bx(b*h/2,2)}`])},
-()=>{const b=R(5,18),h=R(3,10),c=h+R(1,5);return mk('paral','A',`Un paral·lelogram té una base de ${b} cm, un costat obliqu de ${c} cm i una altura de ${h} cm. Calcula'n l'àrea.`,b*h,[r`A=b\cdot h=${b}\cdot ${h}=${bx(b*h,2)}`],`L'àrea es calcula amb l'altura, no amb el costat obliqu.`)},
+()=>{const b=R(5,18),h=R(3,10),c=h+R(1,5);return mk('paral','A',`Un paral·lelogram té una base de ${b} cm, un costat oblic de ${c} cm i una altura de ${h} cm. Calcula'n l'àrea.`,b*h,[r`A=b\cdot h=${b}\cdot ${h}=${bx(b*h,2)}`],`L'àrea es calcula amb l'altura, no amb el costat oblic.`)},
 ()=>{const Dg=R(6,20),d=R(4,14);return mk('rombe','A',`Un rombe té diagonals de ${Dg} cm i ${d} cm. Calcula'n l'àrea.`,Dg*d/2,[r`A=\dfrac{D\cdot d}{2}=\dfrac{${Dg}\cdot ${d}}{2}=${bx(Dg*d/2,2)}`])},
 ()=>{const B=R(9,18),b=R(3,8),h=R(3,9);return mk('trapezi','A',`Un trapezi té bases de ${B} cm i ${b} cm, i una altura de ${h} cm. Calcula'n l'àrea.`,(B+b)*h/2,[r`A=\dfrac{(B+b)\cdot h}{2}=\dfrac{(${B}+${b})\cdot ${h}}{2}=${bx((B+b)*h/2,2)}`])},
 ()=>{const rr=R(2,12),m=pick(['A','L']);return mk('cercle',m,`Un cercle té ${rr} cm de radi. Calcula'n ${m=='A'?"l'àrea":"la longitud de la circumferència"}.`,m=='A'?Math.PI*rr*rr:2*Math.PI*rr,[m=='A'?r`A=\pi\cdot r^{2}=\pi\cdot ${rr}^{2}=${bx(Math.PI*rr*rr,2)}`:r`L=2\cdot\pi\cdot r=2\cdot\pi\cdot ${rr}=${bx(2*Math.PI*rr,1)}`])},
@@ -431,7 +467,7 @@ const TG=r`\operatorname{tg}`;
 const L2=[
 ()=>{const b=R(5,12),d=b+R(3,8),h=Math.sqrt(d*d-b*b);return {...mk('rectangle','A',`Un rectangle té una base de ${b} cm i una diagonal de ${d} cm. Calcula'n l'àrea.`,b*h,[S(r`h=\sqrt{d^{2}-b^{2}}=\sqrt{${d}^{2}-${b}^{2}}=${q1(h,1)}`,`Troba l'altura $h$ amb el teorema de Pitàgores.`,h,1),r`A=b\cdot h=${b}\cdot ${tn(h)}=${bx(b*h,2)}`],`Pitàgores: la diagonal és la hipotenusa, $d^2=b^2+h^2$.`),tag:'pla'}},
 ()=>{const Dg=R(8,16),l=R(Math.ceil(Dg/2)+1,Math.ceil(Dg/2)+6),d=2*Math.sqrt(l*l-sq(Dg/2));return {...mk('rombe','A',`Un rombe té una diagonal de ${Dg} cm i els costats de ${l} cm. Calcula'n l'àrea.`,Dg*d/2,[S(r`\dfrac{d}{2}=\sqrt{l^{2}-\left(\dfrac{D}{2}\right)^{2}}=\sqrt{${l}^{2}-${tn(Dg/2)}^{2}}=${q1(d/2,1)}\;\Rightarrow\; d=${q1(d,1)}`,`Troba la diagonal menor $d$.`,d,1),r`A=\dfrac{D\cdot d}{2}=\dfrac{${Dg}\cdot ${tn(d)}}{2}=${bx(Dg*d/2,2)}`],`Les diagonals formen triangles rectangles de catets $D/2$ i $d/2$ i hipotenusa $l$.`),tag:'pla'}},
-()=>{const B=R(12,20),b=R(4,9),x=(B-b)/2,c=R(Math.ceil(x)+1,Math.ceil(x)+5),h=Math.sqrt(c*c-x*x);return {...mk('trapezi','A',`Un trapezi isòsceles té bases de ${B} cm i ${b} cm, i els costats no paral·lels de ${c} cm. Calcula'n l'àrea.`,(B+b)*h/2,[S(r`h=\sqrt{c^{2}-\left(\dfrac{B-b}{2}\right)^{2}}=\sqrt{${c}^{2}-${tn(x)}^{2}}=${q1(h,1)}`,`Troba l'altura $h$.`,h,1),r`A=\dfrac{(B+b)\cdot h}{2}=\dfrac{(${B}+${b})\cdot ${tn(h)}}{2}=${bx((B+b)*h/2,2)}`],`Cada costat obliqu forma un triangle rectangle amb catet $(B-b)/2$.`),tag:'pla'}},
+()=>{const B=R(12,20),b=R(4,9),x=(B-b)/2,c=R(Math.ceil(x)+1,Math.ceil(x)+5),h=Math.sqrt(c*c-x*x);return {...mk('trapezi','A',`Un trapezi isòsceles té bases de ${B} cm i ${b} cm, i els costats no paral·lels de ${c} cm. Calcula'n l'àrea.`,(B+b)*h/2,[S(r`h=\sqrt{c^{2}-\left(\dfrac{B-b}{2}\right)^{2}}=\sqrt{${c}^{2}-${tn(x)}^{2}}=${q1(h,1)}`,`Troba l'altura $h$.`,h,1),r`A=\dfrac{(B+b)\cdot h}{2}=\dfrac{(${B}+${b})\cdot ${tn(h)}}{2}=${bx((B+b)*h/2,2)}`],`Cada costat oblic forma un triangle rectangle amb catet $(B-b)/2$.`),tag:'pla'}},
 ()=>{const b=2*R(3,8),c=R(b/2+2,b/2+8),h=Math.sqrt(c*c-sq(b/2));return {...mk('triangle','A',`Un triangle isòsceles té una base de ${b} cm i els costats iguals de ${c} cm. Calcula'n l'àrea.`,b*h/2,[S(r`h=\sqrt{c^{2}-\left(\dfrac{b}{2}\right)^{2}}=\sqrt{${c}^{2}-${b/2}^{2}}=${q1(h,1)}`,`Troba l'altura $h$.`,h,1),r`A=\dfrac{b\cdot h}{2}=\dfrac{${b}\cdot ${tn(h)}}{2}=${bx(b*h/2,2)}`],`L'altura divideix la base en dos trossos iguals.`),tag:'pla'}},
 ()=>{const L=R(12,60),rr=L/(2*Math.PI);return {...mk('cercle','A',`La circumferència d'una pista rodona fa ${L} cm de longitud. Calcula l'àrea del cercle.`,Math.PI*rr*rr,[S(r`r=\dfrac{L}{2\cdot\pi}=\dfrac{${L}}{2\cdot\pi}=${q1(rr,1)}`,`Troba el radi $r$.`,rr,1),r`A=\pi\cdot r^{2}=\pi\cdot ${tn(rr)}^{2}=${bx(Math.PI*rr*rr,2)}`],`Primer aïlla el radi de $L=2\\pi r$.`),tag:'pla'}},
 ()=>{const Dd=2*R(2,10),m=pick(['L','A']),rr=Dd/2,ans=m=='A'?Math.PI*rr*rr:Math.PI*Dd;return {...mk('cercle',m,`Una taula rodona té ${Dd} cm de diàmetre. Calcula'n ${m=='A'?"l'àrea":"la longitud de la vora"}.`,ans,[S(r`r=\dfrac{D}{2}=\dfrac{${Dd}}{2}=${q1(rr,1)}`,`Troba el radi $r$.`,rr,1),m=='A'?r`A=\pi\cdot r^{2}=\pi\cdot ${rr}^{2}=${bx(ans,2)}`:r`L=2\cdot\pi\cdot r=2\cdot\pi\cdot ${rr}=${bx(ans,1)}`],`El radi és la meitat del diàmetre.`),tag:'pla'}},
@@ -453,7 +489,7 @@ const L3=[
 ()=>{const n=pick([5,6,8]),l=R(3,8),h=R(4,12),ap=AP(n,l),Ab=n*l*ap/2,ans=Ab*h;return {...mk('prisma','V',`Un prisma regular ${RP[n]} té ${l} cm d'aresta de la base i ${h} cm d'altura. Calcula'n el volum.`,ans,[S(r`a_p=\dfrac{l/2}{${TG}(180^\circ/${n})}=\dfrac{${tn(l/2)}}{${TG}\,${tn(180/n)}^\circ}=${q1(ap,1)}`,`Troba l'apotema $a_p$ de la base.`,ap,1),S(r`A_b=\dfrac{n\cdot l\cdot a_p}{2}=\dfrac{${n}\cdot ${l}\cdot ${tn(ap)}}{2}=${tn(Ab)}\,\text{cm}^{2}`,`Calcula l'àrea de la base $A_b$.`,Ab,2),r`V=A_b\cdot h=${tn(Ab)}\cdot ${h}=${bx(ans,3)}`],`$a_p=\\dfrac{l/2}{\\operatorname{tg}(180^\\circ/n)}$.`),tag:'cos'}},
 ()=>{const n=pick([5,6,8]),l=R(3,8),h=R(4,12),ap=AP(n,l),Ab=n*l*ap/2,AL=n*l*h,ans=AL+2*Ab;return {...mk('prisma','AT',`Un prisma regular ${RP[n]} té ${l} cm d'aresta de la base i ${h} cm d'altura. Calcula'n l'àrea total.`,ans,[S(r`a_p=\dfrac{l/2}{${TG}(180^\circ/${n})}=${q1(ap,1)}`,`Troba l'apotema $a_p$ de la base.`,ap,1),S(r`A_b=\dfrac{n\cdot l\cdot a_p}{2}=${tn(Ab)}\,\text{cm}^{2}`,`Calcula l'àrea de la base $A_b$.`,Ab,2),r`A_L=P_b\cdot h=${n*l}\cdot ${h}=${AL}\,\text{cm}^{2}`,r`A_T=A_L+2\cdot A_b=${AL}+2\cdot ${tn(Ab)}=${bx(ans,2)}`],`$a_p=\\dfrac{l/2}{\\operatorname{tg}(180^\\circ/n)}$.`),tag:'cos'}},
 ()=>{const n=pick([5,6,8]),l=R(3,8),h=R(5,14),ap=AP(n,l),Ab=n*l*ap/2,ans=Ab*h/3;return {...mk('piramide','V',`Una piràmide regular ${RP[n]} té ${l} cm d'aresta de la base i ${h} cm d'altura. Calcula'n el volum.`,ans,[S(r`a_p=\dfrac{l/2}{${TG}(180^\circ/${n})}=${q1(ap,1)}`,`Troba l'apotema $a_p$ de la base.`,ap,1),S(r`A_b=\dfrac{n\cdot l\cdot a_p}{2}=${tn(Ab)}\,\text{cm}^{2}`,`Calcula l'àrea de la base $A_b$.`,Ab,2),r`V=\dfrac{A_b\cdot h}{3}=\dfrac{${tn(Ab)}\cdot ${h}}{3}=${bx(ans,3)}`],`L'apotema de la base surt del triangle rectangle de catet $l/2$ i angle $180^\\circ/n$.`),tag:'cos'}},
-()=>{const g=R(8,18),b=pick([30,40,50,60,70]),rr=g*Math.cos(rad(b)),h=g*Math.sin(rad(b)),ans=Math.PI*rr*rr*h/3;return {...mk('con','V',`Un con té una generatriu de ${g} cm que forma un angle de ${b}° amb la base. Calcula'n el volum.`,ans,[S(r`r=g\cdot\cos ${b}^\circ=${g}\cdot ${tn(Math.cos(rad(b)))}=${q1(rr,1)}`,`Troba el radi $r$.`,rr,1),S(r`h=g\cdot\sin ${b}^\circ=${g}\cdot ${tn(Math.sin(rad(b)))}=${q1(h,1)}`,`Troba l'altura $h$.`,h,1),r`V=\dfrac{\pi\cdot r^{2}\cdot h}{3}=\dfrac{\pi\cdot ${tn(rr)}^{2}\cdot ${tn(h)}}{3}=${bx(ans,3)}`],`El radi i l'altura són els catets del triangle rectangle de hipotenusa $g$.`),tag:'cos'}},
+()=>{const g=R(8,18),b=pick([30,40,50,60,70]),rr=g*Math.cos(rad(b)),h=g*Math.sin(rad(b)),ans=Math.PI*rr*rr*h/3;return {...mk('con','V',`Un con té una generatriu de ${g} cm que forma un angle de ${b}° amb la base. Calcula'n el volum.`,ans,[S(r`r=g\cdot\cos ${b}^\circ=${g}\cdot ${tn(Math.cos(rad(b)))}=${q1(rr,1)}`,`Troba el radi $r$.`,rr,1),S(r`h=g\cdot\sin ${b}^\circ=${g}\cdot ${tn(Math.sin(rad(b)))}=${q1(h,1)}`,`Troba l'altura $h$.`,h,1),r`V=\dfrac{\pi\cdot r^{2}\cdot h}{3}=\dfrac{\pi\cdot ${tn(rr)}^{2}\cdot ${tn(h)}}{3}=${bx(ans,3)}`],`El radi i l'altura són els catets del triangle rectangle d'hipotenusa $g$.`),tag:'cos'}},
 ()=>{const c=2*R(3,8),f=pick([50,55,60,65]),h=(c/2)*Math.tan(rad(f)),ans=c*c*h/3;return {...mk('piramide','V',`Una piràmide regular de base quadrada té ${c} cm de costat de la base. Les cares laterals formen un angle de ${f}° amb la base. Calcula'n el volum.`,ans,[S(r`h=\dfrac{c}{2}\cdot ${TG}\,${f}^\circ=${tn(c/2)}\cdot ${tn(Math.tan(rad(f)))}=${q1(h,1)}`,`Troba l'altura $h$.`,h,1),r`V=\dfrac{A_b\cdot h}{3}=\dfrac{${c}^{2}\cdot ${tn(h)}}{3}=${bx(ans,3)}`],`$\\operatorname{tg}\\varphi=\\dfrac{h}{c/2}$.`),tag:'cos'}},
 ()=>{const l=R(3,8),e=l+R(2,6),h=Math.sqrt(e*e-l*l),ap=l*Math.cos(rad(30)),Ab=6*l*ap/2,ans=Ab*h/3;return {...mk('piramide','V',`Una piràmide regular hexagonal té ${l} cm d'aresta de la base i ${e} cm d'aresta lateral. Calcula'n el volum.`,ans,[S(r`h=\sqrt{e^{2}-l^{2}}=\sqrt{${e}^{2}-${l}^{2}}=${q1(h,1)}`,`Troba l'altura $h$ (el radi de l'hexàgon val $l$).`,h,1),S(r`a_p=l\cdot\cos 30^\circ=${l}\cdot ${tn(Math.cos(rad(30)))}=${q1(ap,1)}`,`Troba l'apotema $a_p$ de la base.`,ap,1),S(r`A_b=\dfrac{6\cdot l\cdot a_p}{2}=\dfrac{6\cdot ${l}\cdot ${tn(ap)}}{2}=${tn(Ab)}\,\text{cm}^{2}`,`Calcula l'àrea de la base $A_b$.`,Ab,2),r`V=\dfrac{A_b\cdot h}{3}=\dfrac{${tn(Ab)}\cdot ${tn(h)}}{3}=${bx(ans,3)}`],`En un hexàgon regular el radi és igual al costat.`),tag:'cos'}}
 ];
@@ -498,7 +534,8 @@ addEventListener('hashchange',()=>show(location.hash.slice(1)));
  const eff=()=>root.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
  const MOON='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>',
   SUN='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
- const sync=()=>{const d=eff()==='dark';b.innerHTML=d?SUN:MOON;b.title=d?'Mode clar':'Mode fosc'};sync();
+ b.innerHTML='<span class="ic a">'+MOON+'</span><span class="ic b">'+SUN+'</span>';
+ const sync=()=>{const d=eff()==='dark';b.dataset.d=d?'1':'0';b.title=d?'Mode clar':'Mode fosc'};sync();
  b.onclick=()=>{const n=eff()==='dark'?'light':'dark';root.dataset.theme=n;store.set('theme',n);sync()};
  matchMedia('(prefers-color-scheme:dark)').addEventListener&&matchMedia('(prefers-color-scheme:dark)').addEventListener('change',sync)})();
 function initForm(){const p=$('#p-formulari');
@@ -507,13 +544,15 @@ function initForm(){const p=$('#p-formulari');
  const itemsH=its=>its.map(it=>`<div class="it${kcl(it.n)}"><span class="itn">${it.n}</span><span class="itf">${K(it.f)}</span></div>`).join('');
  const rows=g=>FIG.filter(f=>f.g===g).map(f=>f.id==='poligon'?`<div class="frow" id="poly-row"></div>`:f.id==='triangle'?`<div class="frow" id="tri-row"></div>`:`<div class="frow"><div class="fig">${svg(f.id)}</div><div><h3>${f.nom}</h3>${legH(f)}${itemsH(f.items.map(it=>({n:iname(f,it),f:it.f})).concat(f.extra||[]))}</div></div>`).join('');
  const UN=[['Longitud',r`1\ \text{m}=100\ \text{cm}\quad 1\ \text{cm}=10\ \text{mm}\quad 1\ \text{km}=1000\ \text{m}`],['Superfície',r`1\ \text{m}^2=10\,000\ \text{cm}^2\quad 1\ \text{dm}^2=100\ \text{cm}^2\quad 1\ \text{ha}=10\,000\ \text{m}^2`],['Volum',r`1\ \text{m}^3=10^6\ \text{cm}^3\quad 1\ \text{dm}^3=1000\ \text{cm}^3`],['Capacitat',r`1\ \text{L}=1\ \text{dm}^3=1000\ \text{cm}^3\quad 1\ \text{m}^3=1000\ \text{L}`]];
+ const relPit=`<svg viewBox="0 0 160 120" width="160" height="120" role="img" aria-label="Triangle rectangle de catets a i b i hipotenusa c"><polygon class="fl" points="30,100 140,100 30,20"/><path class="dl" style="stroke:var(--ink)" d="M30,91H39V100"/><text class="lb" x="20" y="64" text-anchor="end">a</text><text class="lb" x="85" y="117" text-anchor="middle">b</text><text class="lb" x="100" y="52" text-anchor="middle">c</text></svg>`,
+ relTrig=`<svg viewBox="0 0 220 126" width="220" height="126" role="img" aria-label="Triangle rectangle amb l'angle alfa, el catet oposat, l'adjacent i la hipotenusa"><polygon class="fl" points="62,104 196,104 62,18"/><path class="dl" style="stroke:var(--ink)" d="M62,95H71V104"/><path class="dl" d="M174,104A22,22 0 0 1 177.7,91.7"/><text class="lb ga" x="164" y="99" text-anchor="middle">α</text><text class="lb rw" x="54" y="66" text-anchor="end">oposat</text><text class="lb rw" x="129" y="122" text-anchor="middle">adjacent</text><text class="lb rw" x="143" y="52" text-anchor="start">hipotenusa</text></svg>`;
  const rel=[['Teorema de Pitàgores',r`c^{2}=a^{2}+b^{2}`],['Raons trigonomètriques',r`\sin\alpha=\dfrac{\text{oposat}}{\text{hipotenusa}}\quad\cos\alpha=\dfrac{\text{adjacent}}{\text{hipotenusa}}\quad\operatorname{tg}\alpha=\dfrac{\text{oposat}}{\text{adjacent}}`],['Relacions fonamentals',r`\sin^{2}\alpha+\cos^{2}\alpha=1\qquad\operatorname{tg}\alpha=\dfrac{\sin\alpha}{\cos\alpha}`],['Graus i radiants',r`180^\circ=\pi\ \text{rad}\qquad 360^\circ=2\pi\ \text{rad}`]];
  p.innerHTML=`<div class="fnav" id="fnav" role="navigation" aria-label="Seccions del formulari"><a href="#sec-pla" data-sec="sec-pla">Figures planes</a><a href="#sec-cos" data-sec="sec-cos">Cossos</a><a href="#sec-rel" data-sec="sec-rel">Relacions</a><a href="#sec-uni" data-sec="sec-uni">Unitats</a></div><p class="lead" style="margin-top:0">Totes les magnituds es donen en centímetres. Les àrees s'expressen en cm² i els volums en cm³.</p>
  <h2 id="sec-pla"><span class="n">1</span>Figures planes</h2>${rows('pla')}
  <h2 id="sec-cos"><span class="n">2</span>Cossos geomètrics</h2>${rows('cos')}
- <h2 id="sec-rel"><span class="n">3</span>Relacions per trobar dades que falten</h2><ul class="rel">${rel.map(([a,f])=>{const st=/^(Raons|Relacions|Graus)/.test(a);return `<li><b>${tx(a)}</b><span class="k">${f.split(/\\q?quad/).map(z=>`<span style="display:${st?'block':'inline-block'};margin:${st?'0 0 14px':'0 1.2em 4px 0'}">${K(z)}</span>`).join('')}</span></li>`}).join('')}</ul>
+ <h2 id="sec-rel"><span class="n">3</span>Relacions per trobar dades que falten</h2><ul class="rel">${rel.map(([a,f])=>{const st=/^(Raons|Relacions|Graus)/.test(a),fg=a.startsWith('Teorema')?relPit:a.startsWith('Raons')?relTrig:'';return `<li${fg?' class="rf"':''}><b>${tx(a)}</b><span class="k">${f.split(/\\q?quad/).map(z=>`<span style="display:${st?'block':'inline-block'};margin:${st?'0 0 14px':'0 1.2em 4px 0'}">${K(z)}</span>`).join('')}</span>${fg?`<span class="rfig">${fg}</span>`:''}</li>`}).join('')}</ul>
  <h2 id="sec-uni"><span class="n">4</span>Unitats i conversions</h2><div class="mag"><div class="pp"><div class="mk">Perímetre<small>és una longitud</small></div><div><p>Suma de longituds (costats): es mesura en <b>cm</b>, <b>m</b>… També són longituds els costats, l'altura, el radi, l'apotema, la generatriu i les diagonals.</p><p class="me">${K(r`P=4\cdot c\ \ \text{(cm)}`)}</p></div></div><div class="aa"><div class="mk">Àrea<small>és una superfície</small></div><div><p>Producte de dues longituds: es mesura en <b>cm²</b>, <b>m²</b>… Val per a l'àrea, l'àrea lateral, l'àrea total i l'àrea de la base.</p><p class="me">${K(r`A=c\cdot c=c^{2}\ \ \text{(cm}^2\text{)}`)}</p></div></div><div class="vv"><div class="mk">Volum<small>és un espai</small></div><div><p>Producte de tres longituds: es mesura en <b>cm³</b>, <b>m³</b>… Compta només les longituds: π i els nombres (2, 4, ½, ⅓…) no tenen unitats.</p><p class="me">${K(r`V=c\cdot c\cdot c=c^{3}\ \ \text{(cm}^3\text{)}`)}</p></div></div></div><h3 style="font:700 18px var(--fs);margin:6px 0 0">Conversions</h3><ul class="rel">${UN.map(([a,f])=>`<li><b>${tx(a)}</b><span class="k">${f.split(/\\q?quad/).map(z=>`<span style="display:inline-block;margin:0 1.2em 4px 0">${K(z)}</span>`).join('')}</span></li>`).join('')}</ul>
- <p class="lead">${tx(String.raw`Si les longituds es multipliquen per $k$, les àrees es multipliquen per $k^2$ i els volums per $k^3$. Per això $1\ \text{m}^2=100^2\ \text{cm}^2$ i $1\ \text{m}^3=100^3\ \text{cm}^3$.`)}</p>`;
+ `;
  const pf=FB.poligon,t3=x=>String(Math.round(x*1000)/1000).replace('.','{,}');
  function polyItems(n){const tg=Math.tan(Math.PI/n),ang=180/n,ai=Number.isInteger(ang),at=ai?`${ang}^\\circ`:`\\dfrac{180^\\circ}{${n}}`;
   return [{n:'Perímetre del polígon regular',f:`P=${n}\\cdot l`},{n:'Àrea del polígon regular',f:r`A=\dfrac{P\cdot a_p}{2}`},
@@ -640,7 +679,7 @@ function initEmp(pid,modes){const p=document.getElementById(pid);const $=(q,r)=>
 
 /* ---------- PRÀCTICA ---------- */
 const stmt=o=>`<div class="stm"><p>${esc(o.q)}</p><div class="fig">${svg(o.fid,o.n)}</div></div>`;
-const solBlock=o=>`<div class="sol"><h4>Solució</h4>${o.steps.map(s=>`<div class="stp">${K(s.s,true)}</div>`).join('')}</div>`;
+const solBlock=o=>`<div class="acc"><div><div class="sol"><h4>Solució</h4>${o.steps.map(s=>`<div class="stp">${K(s.s,true)}</div>`).join('')}</div></div></div>`;
 const cmp=(txt,val,u)=>{const x=parseNum(txt);return isNaN(x)?{e:'nan'}:close(x,val)?{ok:1}:{e:near(x,val)?'near':'no'}};
 function checkAns(inp,sel,part){const x=parseNum(inp),u=sel;
  if(isNaN(x))return{ok:false,msg:'Escriu un nombre (pots fer servir la coma decimal).'};
@@ -649,7 +688,7 @@ function checkAns(inp,sel,part){const x=parseNum(inp),u=sel;
  return{ok:true}}
 function initPrac(){const p=$('#p-practica');
  p.innerHTML=`<div class="ctl"><label>Nivell <select id="pr-n"><option value="0">Tots</option><option value="1">1 · Fórmula directa</option><option value="2">2 · Amb Pitàgores</option><option value="3">3 · Amb trigonometria</option></select></label>${GRP('pr-g')}<span class="seg"><button id="pr-m1" aria-pressed="true">Per apartats</button><button id="pr-m2" aria-pressed="false">Només el resultat</button></span></div><article class="ex" id="pr-card"></article>`;
- const ST=store.get('prac',{a:0,b:0});let o,mode='ap',pi,hint,helped,state,fb,vals;
+ const ST=store.get('prac',{a:0,b:0});let o,mode='ap',pi,hint,helped,state,fb,vals,hAnim=false;
  const stl=()=>{store.set('prac',ST)};
  const parts=()=>{const all=o.steps.map((s,i)=>({...s,i}));return mode==='ap'?all.filter(s=>s.val!==undefined):[all[all.length-1]]};
  function nx(){o=nextEx(+$('#pr-n').value,$('#pr-g').value);pi=0;hint=0;helped=false;state='open';fb='';vals=[];draw()}
@@ -657,7 +696,7 @@ function initPrac(){const p=$('#p-practica');
   if(hint>=1)out.push(`<b>Pista 1.</b> ${last?(mode==='ap'||!o.rel?o.h1:o.h1+' '+tx(o.rel)):tx(o.rel||'Dibuixa el triangle rectangle que apareix i identifica catets i hipotenusa.')}`);
   if(hint>=2)out.push(`<b>Pista 2.</b> ${last?K(o.h2)+(o.rel&&mode!=='ap'?'<br>'+tx(o.rel):''):K(cur.s.split('=').slice(0,2).join('='))}`);
   if(hint>=3)out.push(`<b>Pista 3.</b> ${K(mode==='ap'||!o.steps.some(s=>s.val!==undefined&&!s.final)?cur.s:o.steps.find(s=>s.val!==undefined).s)}`);
-  return out.length?`<div class="msg hint">${out.join('<br>')}</div>`:''}
+  return out.length?`<div class="acc${hAnim?'':' noa'}"><div><div class="msg hint">${out.join('<br>')}</div></div></div>`:''}
  function draw(){const c=$('#pr-card'),P=parts();const L=i=>mode==='ap'&&P.length>1?String.fromCharCode(97+i)+')':'';
   let h=`<div class="exh"><span>Problema · Nivell ${o.niv}</span><span>${o.tag==='pla'?'Figura plana':'Cos geomètric'}</span></div>${stmt(o)}`;
   const done=P.slice(0,state==='open'?pi:P.length);
@@ -669,7 +708,7 @@ function initPrac(){const p=$('#p-practica');
   c.innerHTML=h;
   const inp=$('#pr-i');if(inp){inp.onkeydown=e=>{if(e.key==='Enter')chk()};}
   const b=id=>$(id);if(b('#pr-ok'))b('#pr-ok').onclick=chk;
-  if(b('#pr-h'))b('#pr-h').onclick=()=>{hint++;helped=true;fb='';draw();$('#pr-i')&&$('#pr-i').focus()};
+  if(b('#pr-h'))b('#pr-h').onclick=()=>{hint++;helped=true;fb='';hAnim=true;draw();hAnim=false;$('#pr-i')&&$('#pr-i').focus()};
   if(b('#pr-s'))b('#pr-s').onclick=()=>{state='shown';draw()};
   if(b('#pr-nx'))b('#pr-nx').onclick=nx}
  function chk(){const P=parts(),s=P[pi],r=checkAns($('#pr-i').value,$('#pr-u').value,s);
